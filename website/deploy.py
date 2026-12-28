@@ -18,7 +18,7 @@ LIVE = BASE / 'current'
 RELEASES = BASE / 'releases'
 STATE = BASE / 'lumisign'
 SITE_REF = 'release/rf27-lumisign'
-SITE_SHA = '30a671c524d7ed98e8509986a9c281447656483a'
+SITE_SHA = 'da957cb412634c2b0d8eeb20d8631f62a81a1f07'
 TYPE_FILES = ('assets/css/fonts.css', 'assets/fonts/OFL-Sofia-Sans.txt',
               'assets/fonts/sofia-sans-cyrillic-wght-normal.woff2',
               'assets/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2')
@@ -150,6 +150,8 @@ def verify(folder):
     for lang in ('','lv/','nl/','sv/','de/','ru/'):
         tests.append(('/'+lang+'lumisign-control/',b'data-pane="remote"'))
         tests.append(('/'+lang+'led-glass-neon/', b'rf27-neon-detail-614.webp'))
+        for page in ('product-profiles/', 'led-glass-neon/', 'profile-2-neon-ng/'):
+            tests.append(('/'+lang+page, b'Profile LED Glass Neon'))
     tests.append(('/led-glass-neon/', b'Cube Laboratory'))
     tests.append(('/', b'aria-current="page">Home</a>'))
     allowed = {Path(f).name.encode() for f in PHOTO_FILES}
@@ -200,7 +202,7 @@ def main():
             return
         if a.action=='install':
             require((old/'lumisign.commit').read_text().strip() ==
-                    '70057c9b78bb0d678c2cb1a50e5bf2e146af6c3e', 'Base release has changed')
+                    '9e2375a400c79627d86023879c6022b467013c89', 'Base release has changed')
         folder=RELEASES/('lumisign-'+a.revision[:12]+'-'+os.urandom(3).hex())
         stage(old,folder,a.revision,a.action=='install')
         verify(folder)
