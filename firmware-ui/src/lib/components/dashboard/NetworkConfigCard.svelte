@@ -416,7 +416,7 @@
             id="net-ap-name"
             class="input-field"
             type="text"
-            placeholder="LumiGrid-Recovery"
+            placeholder="LumiSign-Recovery"
             maxlength={32}
             bind:value={apName}
             disabled={inputsDisabled}

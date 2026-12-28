@@ -18,7 +18,7 @@ for part in blanks:
 
 
 def package(name, entries):
-    target = root / ("LumiGrid-" + name + ".zip")
+    target = root / ("LumiSign-" + name + ".zip")
     with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as out:
         for folder in entries:
             src = root / folder
@@ -32,7 +32,7 @@ def package(name, entries):
 
 package("prototypes", ["stl"])
 package("tooling", ["cad", "review", "README.md", "stl/PRINT.md"])
-files = list(root.glob("*.zip")) + [root / "README.md", root / "LumiGrid.blend"]
+files = list(root.glob("*.zip")) + [root / "README.md", root / "LumiSign-Control.blend"]
 for folder in ("website", "cad", "stl", "review"):
     files.extend(f for f in (root / folder).rglob("*") if f.is_file())
 with (root / "SHA256SUMS").open("w", newline="\n") as out:

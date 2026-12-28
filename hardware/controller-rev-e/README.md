@@ -1,4 +1,4 @@
-# LumiGrid Compact • Rev E
+# LumiSign Control Compact • Rev E
 
 **PCA-free hardware prototype. Do not flash the Rev D application.** GPIO23, GPIO26 and GPIO27 have moved from pixel data to PWM. Use only the dedicated `rev-e` firmware build with five RMT and five LEDC outputs. Use [the Rev E interface and qualification plan](FIRMWARE.md) before attaching loads. The firmware is ready for bench testing. Physical measurements and production approval are pending.
 
@@ -6,10 +6,10 @@
 
 | Step | File | Instructions |
 |---|---|---|
-| PCB | [Gerbers and drill files](LumiGrid-RevE-JLCPCB.zip) | Check the 50 × 71 mm preview and [four-layer stack](fabrication/build-notes.txt). |
+| PCB | [Gerbers and drill files](LumiSign-Control-RevE-JLCPCB.zip) | Check the 50 × 71 mm preview and [four-layer stack](fabrication/build-notes.txt). |
 | JLCPCB BOM | [JLCPCB-BOM.csv](assembly/JLCPCB-BOM.csv) | Match all 37 part numbers. |
 | JLCPCB placement | [CPL.csv](assembly/CPL.csv) | Check 83 top placements against the [assembly guide](assembly/README.txt). Six require through-hole assembly. Leave J5 empty. |
-| Programming | [Firmware 1.0.0-rev-e.1](LumiGrid-RevE-firmware.zip) | Follow the [installation and Wi-Fi test guide](../../LumigridLedNode/REV_E.md). Attach the antenna before first boot. |
+| Programming | [Firmware 1.0.0-rev-e.1](LumiSign-Control-RevE-firmware.zip) | Follow the [installation and Wi-Fi test guide](../../LumiSignControlLedNode/REV_E.md). Attach the antenna before first boot. |
 
 The full [engineering BOM](assembly/bom.csv) is separate from the JLCPCB upload pair. [SHA-256 checksums](verification/SHA256SUMS) cover the project and archives.
 
@@ -56,7 +56,7 @@ Start with a shield drawing at most 20 mA at 3.3 V and 10 mA at 5 V simultaneous
 
 ## Build and verification
 
-- [Build notes](fabrication/build-notes.txt), [assembly instructions](assembly/README.txt), [BOM](assembly/bom.csv), [CPL](assembly/CPL.csv) and [JLCPCB matching BOM](assembly/JLCPCB-BOM.csv) go together. Use [fabrication ZIP](LumiGrid-RevE-JLCPCB.zip) for the PCB preview. Keep [assembly](LumiGrid-RevE-assembly.zip) separate.
+- [Build notes](fabrication/build-notes.txt), [assembly instructions](assembly/README.txt), [BOM](assembly/bom.csv), [CPL](assembly/CPL.csv) and [JLCPCB matching BOM](assembly/JLCPCB-BOM.csv) go together. Use [fabrication ZIP](LumiSign-Control-RevE-JLCPCB.zip) for the PCB preview. Keep [assembly](LumiSign-Control-RevE-assembly.zip) separate.
 - [KiCad DRC](verification/kicad-drc.json) passed with configured rules. [Net check](verification/netlist-parity.json) compares Rev D's reference netlist plus explicit channel, inhibit, connector and shield changes with the board. The reference export has passive pin types. No schematic ERC was performed.
 - [CAM review](verification/cam-audit.json) compares plotted connectivity, drills, paste and placements to the board. Independent supplier DFM and actual JLCPCB matching and rotation review remain open.
 - Start with a current-limited pilot and the [bring-up tests](POWER.md). Full-load operation requires physical qualification.

@@ -1,6 +1,6 @@
 # M1 and R2 enclosure fit studies
 
-[Blender scene](LumiGrid-Mini.blend) with packed artwork and approximate board envelopes. Frame 1 is assembled. Frame 70 separates the covers and power board for inspection. Use the individual STEP files for geometry and the matching STL files in mm for unpowered prototypes. The STLs have been oriented with the exterior face on the bed. Check bridging and add supports around openings and plunger flanges as needed. Print one of each housing part and two R2 stems.
+[Blender scene](LumiSign-Control-Mini.blend) with packed artwork and approximate board envelopes. Frame 1 is assembled. Frame 70 separates the covers and power board for inspection. Use the individual STEP files for geometry and the matching STL files in mm for unpowered prototypes. The STLs have been oriented with the exterior face on the bed. Check bridging and add supports around openings and plunger flanges as needed. Print one of each housing part and two R2 stems.
 
 | Product | Parts | Body dimensions |
 |---|---|---|

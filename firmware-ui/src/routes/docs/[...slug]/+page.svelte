@@ -4,8 +4,8 @@
 </script>
 
 <svelte:head>
-  <title>{data.title} · LumiGrid docs</title>
-  <meta name="description" content={`LumiGrid guide: ${data.title}`} />
+  <title>{data.title} · LumiSign Control docs</title>
+  <meta name="description" content={`LumiSign Control guide: ${data.title}`} />
   {#if data.historical}<meta name="robots" content="noindex" />{/if}
 </svelte:head>
 

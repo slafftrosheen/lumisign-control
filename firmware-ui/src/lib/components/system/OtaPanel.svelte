@@ -149,7 +149,7 @@
 
   {#if phase === 'select'}
     <p class="instruction">
-      Select a LumiGrid application image (.bin). Use the application binary, not a merged installation image. Keep this page open until startup verification finishes.
+      Select a LumiSign Control application image (.bin). Use the application binary, not a merged installation image. Keep this page open until startup verification finishes.
     </p>
 
     {#if error}

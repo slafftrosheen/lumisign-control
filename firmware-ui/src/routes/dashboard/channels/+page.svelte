@@ -410,7 +410,7 @@
   });
 </script>
 
-<svelte:head><title>Channels — LumiGrid</title></svelte:head>
+<svelte:head><title>Channels — LumiSign Control</title></svelte:head>
 
 <div class="page">
   {#if toast}

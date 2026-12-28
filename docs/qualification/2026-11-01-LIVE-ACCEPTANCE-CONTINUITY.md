@@ -100,4 +100,4 @@ Electrical output behavior, measured current, RF/EMC, thermal endurance, physica
 
 No signing keys, secure boot, eFuses or physical hardware were provisioned. Internal accepted evidence and software test success do not constitute CE approval.
 
-The latest hosted workflow observed on the source baseline, [41291057549](https://github.com/slafftrosheen/lumigrid/actions/runs/41291057549), ended in `startup_failure` with zero jobs/checks. Its cause was not available through the connector. The new source commit's hosted outcome is checked separately after publication; local results are not reported as hosted CI success.
+The latest hosted workflow observed on the source baseline, [41291057549](https://github.com/slafftrosheen/lumisign-control/actions/runs/41291057549), ended in `startup_failure` with zero jobs/checks. Its cause was not available through the connector. The new source commit's hosted outcome is checked separately after publication; local results are not reported as hosted CI success.

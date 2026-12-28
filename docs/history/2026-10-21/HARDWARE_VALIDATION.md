@@ -1,10 +1,10 @@
 > Historical document preserved on 2026-10-21. Use the [current documentation](../../README.md) for current behavior. Results below apply only to their recorded revision.
 
-# LumiGrid Hardware Validation Matrix & Physical Bench Status
+# LumiSign Control Hardware Validation Matrix & Physical Bench Status
 
 > **Baseline Commit**: `ea586e39aca19df0d051e2534cf336c73316f582`
 > **Date**: October 2026
-> **Scope**: Physical hardware validation for LumiGrid LED Node v1.0 (A1–A8, P1–P8, power, thermal, sync, and recovery).
+> **Scope**: Physical hardware validation for LumiSign Control LED Node v1.0 (A1–A8, P1–P8, power, thermal, sync, and recovery).
 
 ---
 

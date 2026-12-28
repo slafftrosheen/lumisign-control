@@ -2,7 +2,7 @@
 
 # Runtime Hardening Stack Audit
 
-Compiler stack usage source: `LumigridLedNode\.pio\build-lgp0-final\test\main\RuntimeHardeningTests.cpp.su` (`-fstack-usage`, env:test).
+Compiler stack usage source: `LumiSignControlLedNode\.pio\build-lgp0-final\test\main\RuntimeHardeningTests.cpp.su` (`-fstack-usage`, env:test).
 
 Large fixtures listed below are `LG_TEST_HEAP` RAII-owned allocations. Test buffers use checked heap allocation and are included in peak fixture pressure.
 
@@ -24,7 +24,7 @@ Large fixtures listed below are `LG_TEST_HEAP` RAII-owned allocations. Test buff
 | `Sequence` | 568 |
 | `CueList` | 616 |
 | `CalendarSchedule` | 68 |
-| `LumigridRuntime` | 100344 |
+| `LumiSignControlRuntime` | 100344 |
 | `RuntimeSnapshot` | 1440 |
 
 ## Test function source/build audit
@@ -84,7 +84,7 @@ Large fixtures listed below are `LG_TEST_HEAP` RAII-owned allocations. Test buff
 | `test_lg025_fleet_sync_and_show_deployment` | `CalendarSchedule`, `CueList`, `CueSyncSnapshot`, `DeviceConfig`, `LightingRuntime`, `OutputController`, `SceneConfig`, `SceneMotionConfig`, `Sequence` | 2160 | checked heap + RAII |
 | `test_lg026_show_transport_and_cue_sync` | (none) | 2784 | small locals / compiler frame |
 | `test_lg027_network_settings_and_commissioning` | (none) | 48 | small locals / compiler frame |
-| `test_lg028_network_commissioning_and_lifecycle` | `LumigridRuntime`, `OutputController` | 1248 | checked heap + RAII |
+| `test_lg028_network_commissioning_and_lifecycle` | `LumiSignControlRuntime`, `OutputController` | 1248 | checked heap + RAII |
 | `test_lg029_node_backed_authentication` | `DeviceConfig` | 2880 | checked heap + RAII |
 | `test_lg030_fleet_discovery_and_identity` | (none) | 8048 | small locals / compiler frame |
 | `test_lg031_runtime_snapshot_and_api_cutover` | `RuntimeSnapshot`, `char[8192] (http_buf)`, `char[8192] (ws_buf)` | 8368 | checked heap + RAII |
@@ -95,7 +95,7 @@ Large fixtures listed below are `LG_TEST_HEAP` RAII-owned allocations. Test buff
 | `test_lg036_configuration_recovery_and_ota` | `DeviceConfig` | 896 | checked heap + RAII |
 | `test_lg037_hardware_certification` | `DeviceConfig` | 7392 | checked heap + RAII |
 | `test_lg0383_fresh_protocol_defaults` | `DeviceConfig` | 64 | checked heap + RAII |
-| `test_lg0383_lazy_workers` | `LumigridRuntime`, `OutputController` | 1152 | checked heap + RAII |
+| `test_lg0383_lazy_workers` | `LumiSignControlRuntime`, `OutputController` | 1152 | checked heap + RAII |
 | `test_lg0383_runtime_memory_helpers` | `RuntimeMemorySnapshot` | 432 | checked heap + RAII |
 | `test_lg0383_service_plan` | `DeviceConfig` | 80 | checked heap + RAII |
 | `test_lg0386_physical_output_integrity_and_safety` | `DeviceConfig`, `OutputController`, `RenderFrame` | 1056 | checked heap + RAII |

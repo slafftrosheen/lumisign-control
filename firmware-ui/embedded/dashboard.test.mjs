@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 
-const source = fs.readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
+const source = fs.readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const script = [...source.matchAll(/<script>([\s\S]*?)<\/script>/g)]
   .map(match => match[1]).find(code => code.includes('window.lg = (() =>'));
 const plain = value => JSON.parse(JSON.stringify(value));

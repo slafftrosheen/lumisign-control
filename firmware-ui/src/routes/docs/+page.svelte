@@ -27,12 +27,12 @@
 </script>
 
 <svelte:head>
-  <title>LumiGrid LED Node guides</title>
-  <meta name="description" content="Setup, lighting control and advanced reference guides for LumiGrid LED Node." />
+  <title>LumiSign Control LED Node guides</title>
+  <meta name="description" content="Setup, lighting control and advanced reference guides for LumiSign Control LED Node." />
 </svelte:head>
 
 <div class="container section" lang="en">
-  <a href={`${base}/`}>← LumiGrid</a>
+  <a href={`${base}/`}>← LumiSign Control</a>
   <h1>LED Node guides</h1>
   <p class="lead">Start with the first-time setup guide in your own language. Installation and engineering references are available in the advanced section below; these references are maintained in English.</p>
   {#each sections as section, index}

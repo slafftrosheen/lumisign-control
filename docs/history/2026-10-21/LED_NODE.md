@@ -4,7 +4,7 @@
 
 > **Status:** **IMPLEMENTED** (Unless explicitly marked as PLANNED, PARTIALLY IMPLEMENTED, or CONCEPTUAL)
 
-The LumiGrid LED Node is the core hardware controller in the ecosystem.
+The LumiSign Control LED Node is the core hardware controller in the ecosystem.
 
 ## Hardware Output Contracts
 

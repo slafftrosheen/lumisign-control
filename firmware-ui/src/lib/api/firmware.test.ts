@@ -62,7 +62,7 @@ describe('firmware & OTA contracts (LG-036.1)', () => {
 
   describe('Transport & Endpoint Invariants (Requirements Y, Z, AA, AB, AC)', () => {
     it('AA & AB: OTA URL uses getNodeHttpBase and never promotes HTTP node to HTTPS based on page origin', async () => {
-      // Simulate dashboard running on https://cloud.lumigrid.io
+      // Simulate dashboard running on https://example.com
       const mockBase = 'http://192.168.1.100';
       vi.spyOn(transport, 'getNodeHttpBase').mockReturnValue(mockBase);
 
@@ -160,7 +160,7 @@ describe('OTA receipt and candidate ownership', () => {
   it('pins the expected node in the request and requires it in the receipt', async () => {
     const xhr = xhrFixture();
     const pending = uploadFirmware(ip, new Blob(['bin']), undefined, { expectedNodeId: 'lg-01' });
-    expect(xhr.setRequestHeader).toHaveBeenCalledWith('X-LumiGrid-Node-Id', 'lg-01');
+    expect(xhr.setRequestHeader).toHaveBeenCalledWith('X-LumiSign-Node-Id', 'lg-01');
     xhr.onload(); await expect(pending).resolves.toEqual(receipt);
   });
 

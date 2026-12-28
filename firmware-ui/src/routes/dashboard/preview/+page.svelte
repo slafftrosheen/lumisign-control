@@ -152,7 +152,7 @@
 </script>
 
 <svelte:head>
-  <title>Animation Preview — LumiGrid</title>
+  <title>Animation Preview — LumiSign Control</title>
 </svelte:head>
 
 <div class="page">

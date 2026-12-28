@@ -45,60 +45,60 @@ jobs:
         run: |
           echo "=== Checking runtime lifecycle and architectural invariants ==="
           # 1. No ESP_ERROR_CHECK in runtime lifecycle code
-          if grep -rn "ESP_ERROR_CHECK(" LumigridLedNode/main/LumigridRuntime.cpp LumigridLedNode/components/signage/LightingRuntime.cpp LumigridLedNode/components/factory/FactoryRunner.cpp; then
+          if grep -rn "ESP_ERROR_CHECK(" LumiSignControlLedNode/main/LumiSignControlRuntime.cpp LumiSignControlLedNode/components/signage/LightingRuntime.cpp LumiSignControlLedNode/components/factory/FactoryRunner.cpp; then
             echo "ERROR: Found forbidden ESP_ERROR_CHECK in runtime lifecycle code!"
             exit 1
           fi
           # 2. No uncontrolled external vTaskDelete targeting runtime tasks (only vTaskDelete(NULL) permitted)
-          if grep -rn "vTaskDelete(" LumigridLedNode/components/signage/LightingRuntime.cpp LumigridLedNode/components/factory/FactoryRunner.cpp | grep -v "vTaskDelete(NULL)"; then
+          if grep -rn "vTaskDelete(" LumiSignControlLedNode/components/signage/LightingRuntime.cpp LumiSignControlLedNode/components/factory/FactoryRunner.cpp | grep -v "vTaskDelete(NULL)"; then
             echo "ERROR: Found uncontrolled external vTaskDelete targeting runtime tasks!"
             exit 1
           fi
           # 3. No static bool services_started
-          if grep -rn "static bool services_started" LumigridLedNode/; then
+          if grep -rn "static bool services_started" LumiSignControlLedNode/; then
             echo "ERROR: Found process-global static bool services_started!"
             exit 1
           fi
           # 4. No hardcoded development password in network component definitions
-          if grep -rn "lumigrid123" LumigridLedNode/components/network/; then
+          if grep -rn "lumigrid123" LumiSignControlLedNode/components/network/; then
             echo "ERROR: Found hardcoded development password in network component definitions!"
             exit 1
           fi
           # 5. Dedicated invariant checker
-          python LumigridLedNode/scripts/test_boot_config.py
-          python LumigridLedNode/scripts/test_boot_stack.py
-          python LumigridLedNode/scripts/test_partition_layout.py
-          python LumigridLedNode/scripts/test_firmware_release_manifest.py
-          python LumigridLedNode/scripts/test_output_drivers.py
-          python LumigridLedNode/scripts/test_effects.py
-          python LumigridLedNode/scripts/test_effect_catalog_api.py
-          python LumigridLedNode/scripts/test_wifi_recovery.py
-          python LumigridLedNode/scripts/test_config_strings.py
-          python LumigridLedNode/scripts/test_config_persistence.py
-          python LumigridLedNode/scripts/test_backup_recovery.py
-          python LumigridLedNode/scripts/test_restore_transaction.py
-          python LumigridLedNode/scripts/test_runtime_recovery.py
-          python LumigridLedNode/scripts/test_control_jobs.py
-          python LumigridLedNode/scripts/test_factory_jobs.py
-          python LumigridLedNode/scripts/test_factory_cancellation_api.py
-          python LumigridLedNode/scripts/test_lighting_state.py
-          python LumigridLedNode/scripts/test_cue_runner.py
-          python LumigridLedNode/scripts/test_scheduler.py
-          python LumigridLedNode/scripts/test_clock_discipline.py
-          python LumigridLedNode/scripts/test_node_sync.py
-          python LumigridLedNode/scripts/test_node_sync_threads.py
-          python LumigridLedNode/scripts/test_sync_runtime_integration.py
-          python LumigridLedNode/scripts/test_sync_dependency_order.py
-          python LumigridLedNode/scripts/test_ota_boot_verifier.py
-          python LumigridLedNode/scripts/test_ota_upload.py
-          python LumigridLedNode/scripts/test_board_bootstrap.py
-          python LumigridLedNode/scripts/test_certification_service.py
-          python LumigridLedNode/scripts/test_certification_api.py
-          python LumigridLedNode/scripts/test_certification_store.py
+          python LumiSignControlLedNode/scripts/test_boot_config.py
+          python LumiSignControlLedNode/scripts/test_boot_stack.py
+          python LumiSignControlLedNode/scripts/test_partition_layout.py
+          python LumiSignControlLedNode/scripts/test_firmware_release_manifest.py
+          python LumiSignControlLedNode/scripts/test_output_drivers.py
+          python LumiSignControlLedNode/scripts/test_effects.py
+          python LumiSignControlLedNode/scripts/test_effect_catalog_api.py
+          python LumiSignControlLedNode/scripts/test_wifi_recovery.py
+          python LumiSignControlLedNode/scripts/test_config_strings.py
+          python LumiSignControlLedNode/scripts/test_config_persistence.py
+          python LumiSignControlLedNode/scripts/test_backup_recovery.py
+          python LumiSignControlLedNode/scripts/test_restore_transaction.py
+          python LumiSignControlLedNode/scripts/test_runtime_recovery.py
+          python LumiSignControlLedNode/scripts/test_control_jobs.py
+          python LumiSignControlLedNode/scripts/test_factory_jobs.py
+          python LumiSignControlLedNode/scripts/test_factory_cancellation_api.py
+          python LumiSignControlLedNode/scripts/test_lighting_state.py
+          python LumiSignControlLedNode/scripts/test_cue_runner.py
+          python LumiSignControlLedNode/scripts/test_scheduler.py
+          python LumiSignControlLedNode/scripts/test_clock_discipline.py
+          python LumiSignControlLedNode/scripts/test_node_sync.py
+          python LumiSignControlLedNode/scripts/test_node_sync_threads.py
+          python LumiSignControlLedNode/scripts/test_sync_runtime_integration.py
+          python LumiSignControlLedNode/scripts/test_sync_dependency_order.py
+          python LumiSignControlLedNode/scripts/test_ota_boot_verifier.py
+          python LumiSignControlLedNode/scripts/test_ota_upload.py
+          python LumiSignControlLedNode/scripts/test_board_bootstrap.py
+          python LumiSignControlLedNode/scripts/test_certification_service.py
+          python LumiSignControlLedNode/scripts/test_certification_api.py
+          python LumiSignControlLedNode/scripts/test_certification_store.py
           python -m unittest discover -s tests/qualification -v
-          python LumigridLedNode/scripts/check_invariants.py
+          python LumiSignControlLedNode/scripts/check_invariants.py
           # 6. Runtime mathematical and protocol simulation tests
-          python LumigridLedNode/scripts/verify_runtime_math.py
+          python LumiSignControlLedNode/scripts/verify_runtime_math.py
           echo "=== Static Architecture & Lifecycle Sanity Checks PASSED ==="
 
       # The project uses PlatformIO with the official ESP-IDF framework (espressif32 @ 6.7.0, ESP-IDF 5.2.1)
@@ -106,7 +106,7 @@ jobs:
       - name: Build Firmware (Factory and Test environments)
         id: pio_build
         run: |
-          cd LumigridLedNode
+          cd LumiSignControlLedNode
           echo "=== Building Factory Environment ==="
           pio run -e factory
           python scripts/check_invariants.py
@@ -131,20 +131,20 @@ jobs:
 
       - name: Merge Binaries
         run: |
-          cd LumigridLedNode
+          cd LumiSignControlLedNode
           python "$PLATFORMIO_CORE_DIR/packages/tool-esptoolpy/esptool.py" --chip esp32 merge_bin -o .pio/build/merged_firmware.bin --flash_mode dio --flash_freq 40m --flash_size 8MB 0x1000 .pio/build/factory/bootloader.bin 0x8000 .pio/build/factory/partitions.bin 0x10000 .pio/build/factory/firmware.bin
 
       - name: Validate and package traceable firmware candidate
         run: |
-          python LumigridLedNode/scripts/firmware_release_manifest.py \
-            --merged-firmware LumigridLedNode/.pio/build/merged_firmware.bin \
-            --output LumigridLedNode/.pio/release-candidate
+          python LumiSignControlLedNode/scripts/firmware_release_manifest.py \
+            --merged-firmware LumiSignControlLedNode/.pio/build/merged_firmware.bin \
+            --output LumiSignControlLedNode/.pio/release-candidate
 
       - name: Upload Firmware Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: lumigrid-firmware-candidate-${{ github.sha }}
-          path: LumigridLedNode/.pio/release-candidate/
+          path: LumiSignControlLedNode/.pio/release-candidate/
           if-no-files-found: error
           include-hidden-files: true
 

@@ -99,7 +99,7 @@ def main() -> int:
     all_websockets = scan_source_files(WEBSOCKET, exclude={WEBSOCKET_FILE})
     route_websockets = [m for m in all_websockets if ROUTES_DIR.resolve() in m[0].resolve().parents or m[0].resolve() == ROUTES_DIR.resolve()]
 
-    print("LumiGrid dashboard surface audit")
+    print("LumiSign Control dashboard surface audit")
     print(f"source: {DASHBOARD_SRC.relative_to(ROOT)}")
     print(f"mode: {'strict' if strict else 'report-only'}")
     print()

@@ -125,7 +125,7 @@ def make_request(url: str, admin_key: str, method: str = "GET", data: Optional[b
     headers = {
         "Authorization": f"Bearer {admin_key}",
         "X-API-Key": admin_key,
-        "User-Agent": "LumiGrid-HW002-Soak/2.0",
+        "User-Agent": "LumiSign Control-HW002-Soak/2.0",
         "Accept": "application/json",
     }
     if data is not None:
@@ -197,7 +197,7 @@ def main():
 
     base_url = f"http://{args.host}:{args.port}"
     print("==================================================================")
-    print("   LumiGrid LG-HW-002 — Hardware Coexistence Soak Lifecycle")
+    print("   LumiSign Control LG-HW-002 — Hardware Coexistence Soak Lifecycle")
     print("==================================================================")
     print(f"Target:          {base_url}")
     print(f"Duration:        {args.duration}s ({args.duration / 60:.1f} minutes)")

@@ -91,7 +91,7 @@ export function parseTimelineDocument(input: unknown, requireChecksum = false): 
   }
   const raw = input as TimelineDocument & { type?: unknown };
   if (raw.schema !== 2 || (raw.type !== undefined && raw.type !== 'lumigrid-timeline')) {
-    throw new Error('Expected a schema 2 Lumigrid timeline document.');
+    throw new Error('Expected a schema 2 LumiSign Control timeline document.');
   }
   if ((requireChecksum || raw.checksum !== undefined) &&
       (!Number.isInteger(raw.checksum) || raw.checksum < 0 || raw.checksum > 0xffffffff)) {

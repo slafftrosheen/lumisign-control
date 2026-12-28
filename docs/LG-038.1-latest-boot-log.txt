@@ -60,7 +60,7 @@ I (2617) lumigrid: Step 4: factory_runner.start()...
 I (2624) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2645) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3160) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3161) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3161) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3172) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3184) wifi:wifi firmware version: a9f5b59
 I (3185) wifi:wifi certification version: v7.0
@@ -82,7 +82,7 @@ I (3240) wifi_init: tcp rx win: 5760
 I (3245) wifi_init: tcp mss: 1440
 I (3249) wifi_init: WiFi IRAM OP enabled
 I (3253) wifi_init: WiFi RX IRAM OP enabled
-I (3258) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3258) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3274) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3353) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3359) wifi:Total power save buffer number: 8
@@ -90,10 +90,10 @@ I (3360) wifi:Init max length of beacon: 752/752
 I (3362) wifi:Init max length of beacon: 752/752
 I (3364) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3366) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3378) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3378) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3386) lumigrid: ==================================================
 W (3393) lumigrid:   ACCESS POINT READY
-W (3398) lumigrid:   SSID:     LumiGrid-Factory
+W (3398) lumigrid:   SSID:     LumiSign-Factory
 W (3403) lumigrid:   Security: WPA2 configured
 W (3408) lumigrid:   Web UI:   http://192.168.4.1
 W (3413) lumigrid: ==================================================
@@ -210,7 +210,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -232,7 +232,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3351) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3357) wifi:Total power save buffer number: 8
@@ -240,10 +240,10 @@ I (3359) wifi:Init max length of beacon: 752/752
 I (3360) wifi:Init max length of beacon: 752/752
 I (3363) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3365) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3376) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3376) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3385) lumigrid: ==================================================
 W (3391) lumigrid:   ACCESS POINT READY
-W (3396) lumigrid:   SSID:     LumiGrid-Factory
+W (3396) lumigrid:   SSID:     LumiSign-Factory
 W (3401) lumigrid:   Security: WPA2 configured
 W (3406) lumigrid:   Web UI:   http://192.168.4.1
 W (3412) lumigrid: ==================================================
@@ -360,7 +360,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -382,7 +382,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3351) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3358) wifi:Total power save buffer number: 8
@@ -390,10 +390,10 @@ I (3359) wifi:Init max length of beacon: 752/752
 I (3360) wifi:Init max length of beacon: 752/752
 I (3363) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3365) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3377) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3377) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3385) lumigrid: ==================================================
 W (3391) lumigrid:   ACCESS POINT READY
-W (3396) lumigrid:   SSID:     LumiGrid-Factory
+W (3396) lumigrid:   SSID:     LumiSign-Factory
 W (3401) lumigrid:   Security: WPA2 configured
 W (3406) lumigrid:   Web UI:   http://192.168.4.1
 W (3412) lumigrid: ==================================================
@@ -510,7 +510,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -532,7 +532,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3351) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3358) wifi:Total power save buffer number: 8
@@ -540,10 +540,10 @@ I (3359) wifi:Init max length of beacon: 752/752
 I (3360) wifi:Init max length of beacon: 752/752
 I (3363) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3365) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3377) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3377) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3385) lumigrid: ==================================================
 W (3391) lumigrid:   ACCESS POINT READY
-W (3396) lumigrid:   SSID:     LumiGrid-Factory
+W (3396) lumigrid:   SSID:     LumiSign-Factory
 W (3401) lumigrid:   Security: WPA2 configured
 W (3406) lumigrid:   Web UI:   http://192.168.4.1
 W (3412) lumigrid: ==================================================
@@ -660,7 +660,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -682,7 +682,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3351) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3357) wifi:Total power save buffer number: 8
@@ -690,10 +690,10 @@ I (3359) wifi:Init max length of beacon: 752/752
 I (3360) wifi:Init max length of beacon: 752/752
 I (3363) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3365) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3376) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3376) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3384) lumigrid: ==================================================
 W (3391) lumigrid:   ACCESS POINT READY
-W (3396) lumigrid:   SSID:     LumiGrid-Factory
+W (3396) lumigrid:   SSID:     LumiSign-Factory
 W (3401) lumigrid:   Security: WPA2 configured
 W (3406) lumigrid:   Web UI:   http://192.168.4.1
 W (3412) lumigrid: ==================================================
@@ -810,7 +810,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -832,7 +832,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3351) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3357) wifi:Total power save buffer number: 8
@@ -840,10 +840,10 @@ I (3358) wifi:Init max length of beacon: 752/752
 I (3360) wifi:Init max length of beacon: 752/752
 I (3362) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3364) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3376) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3376) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3384) lumigrid: ==================================================
 W (3391) lumigrid:   ACCESS POINT READY
-W (3396) lumigrid:   SSID:     LumiGrid-Factory
+W (3396) lumigrid:   SSID:     LumiSign-Factory
 W (3401) lumigrid:   Security: WPA2 configured
 W (3406) lumigrid:   Web UI:   http://192.168.4.1
 W (3411) lumigrid: ==================================================
@@ -960,7 +960,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -982,7 +982,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3350) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3357) wifi:Total power save buffer number: 8
@@ -990,10 +990,10 @@ I (3358) wifi:Init max length of beacon: 752/752
 I (3359) wifi:Init max length of beacon: 752/752
 I (3362) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3364) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3375) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3375) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3384) lumigrid: ==================================================
 W (3390) lumigrid:   ACCESS POINT READY
-W (3395) lumigrid:   SSID:     LumiGrid-Factory
+W (3395) lumigrid:   SSID:     LumiSign-Factory
 W (3400) lumigrid:   Security: WPA2 configured
 W (3405) lumigrid:   Web UI:   http://192.168.4.1
 W (3411) lumigrid: ==================================================
@@ -1110,7 +1110,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -1132,7 +1132,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3351) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3357) wifi:Total power save buffer number: 8
@@ -1140,10 +1140,10 @@ I (3358) wifi:Init max length of beacon: 752/752
 I (3359) wifi:Init max length of beacon: 752/752
 I (3362) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3364) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3376) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3376) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3384) lumigrid: ==================================================
 W (3391) lumigrid:   ACCESS POINT READY
-W (3395) lumigrid:   SSID:     LumiGrid-Factory
+W (3395) lumigrid:   SSID:     LumiSign-Factory
 W (3400) lumigrid:   Security: WPA2 configured
 W (3406) lumigrid:   Web UI:   http://192.168.4.1
 W (3411) lumigrid: ==================================================
@@ -1260,7 +1260,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -1282,7 +1282,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3351) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3357) wifi:Total power save buffer number: 8
@@ -1290,10 +1290,10 @@ I (3359) wifi:Init max length of beacon: 752/752
 I (3360) wifi:Init max length of beacon: 752/752
 I (3363) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3364) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3376) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3376) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3384) lumigrid: ==================================================
 W (3391) lumigrid:   ACCESS POINT READY
-W (3396) lumigrid:   SSID:     LumiGrid-Factory
+W (3396) lumigrid:   SSID:     LumiSign-Factory
 W (3401) lumigrid:   Security: WPA2 configured
 W (3406) lumigrid:   Web UI:   http://192.168.4.1
 W (3411) lumigrid: ==================================================
@@ -1410,7 +1410,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -1432,7 +1432,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3351) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3357) wifi:Total power save buffer number: 8
@@ -1440,10 +1440,10 @@ I (3358) wifi:Init max length of beacon: 752/752
 I (3359) wifi:Init max length of beacon: 752/752
 I (3362) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3364) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3376) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3376) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3384) lumigrid: ==================================================
 W (3391) lumigrid:   ACCESS POINT READY
-W (3395) lumigrid:   SSID:     LumiGrid-Factory
+W (3395) lumigrid:   SSID:     LumiSign-Factory
 W (3401) lumigrid:   Security: WPA2 configured
 W (3406) lumigrid:   Web UI:   http://192.168.4.1
 W (3411) lumigrid: ==================================================
@@ -1560,7 +1560,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -1582,7 +1582,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3352) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3358) wifi:Total power save buffer number: 8
@@ -1590,10 +1590,10 @@ I (3359) wifi:Init max length of beacon: 752/752
 I (3360) wifi:Init max length of beacon: 752/752
 I (3363) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3365) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3377) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3377) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3385) lumigrid: ==================================================
 W (3392) lumigrid:   ACCESS POINT READY
-W (3396) lumigrid:   SSID:     LumiGrid-Factory
+W (3396) lumigrid:   SSID:     LumiSign-Factory
 W (3402) lumigrid:   Security: WPA2 configured
 W (3407) lumigrid:   Web UI:   http://192.168.4.1
 W (3412) lumigrid: ==================================================
@@ -1710,7 +1710,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -1732,7 +1732,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3351) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3357) wifi:Total power save buffer number: 8
@@ -1740,10 +1740,10 @@ I (3358) wifi:Init max length of beacon: 752/752
 I (3359) wifi:Init max length of beacon: 752/752
 I (3362) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3364) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3376) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3376) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3384) lumigrid: ==================================================
 W (3391) lumigrid:   ACCESS POINT READY
-W (3396) lumigrid:   SSID:     LumiGrid-Factory
+W (3396) lumigrid:   SSID:     LumiSign-Factory
 W (3401) lumigrid:   Security: WPA2 configured
 W (3406) lumigrid:   Web UI:   http://192.168.4.1
 W (3411) lumigrid: ==================================================
@@ -1860,7 +1860,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -1882,7 +1882,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3351) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3357) wifi:Total power save buffer number: 8
@@ -1890,10 +1890,10 @@ I (3358) wifi:Init max length of beacon: 752/752
 I (3360) wifi:Init max length of beacon: 752/752
 I (3362) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3364) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3376) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3376) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3384) lumigrid: ==================================================
 W (3391) lumigrid:   ACCESS POINT READY
-W (3396) lumigrid:   SSID:     LumiGrid-Factory
+W (3396) lumigrid:   SSID:     LumiSign-Factory
 W (3401) lumigrid:   Security: WPA2 configured
 W (3406) lumigrid:   Web UI:   http://192.168.4.1
 W (3411) lumigrid: ==================================================
@@ -2010,7 +2010,7 @@ I (2616) lumigrid: Step 4: factory_runner.start()...
 I (2623) cert_store: CertificationStore starting fresh (no previous certification record)
 I (2644) lumigrid: HEAP stage=certification free=134492 largest=86016
 W (3159) config: Restoring NetworkSettings from backup slot 'network_b'...
-I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiGrid-Factory', STA SSID: ''...
+I (3160) lumigrid: Step 5: wifi.start() - Mode: AP, AP SSID: 'LumiSign-Factory', STA SSID: ''...
 I (3171) wifi:wifi driver task: 3ffef924, prio:23, stack:6656, core=0
 I (3183) wifi:wifi firmware version: a9f5b59
 I (3184) wifi:wifi certification version: v7.0
@@ -2032,7 +2032,7 @@ I (3239) wifi_init: tcp rx win: 5760
 I (3244) wifi_init: tcp mss: 1440
 I (3248) wifi_init: WiFi IRAM OP enabled
 I (3252) wifi_init: WiFi RX IRAM OP enabled
-I (3257) wifi: Configuring SoftAP: SSID='LumiGrid-Factory', channel=1, authmode=WPA2_PSK
+I (3257) wifi: Configuring SoftAP: SSID='LumiSign-Factory', channel=1, authmode=WPA2_PSK
 I (3273) phy_init: phy_version 4791,2c4672b,Dec 20 2023,16:06:06
 I (3351) wifi:mode : softAP (88:f1:55:25:3e:ed)
 I (3357) wifi:Total power save buffer number: 8
@@ -2040,10 +2040,10 @@ I (3358) wifi:Init max length of beacon: 752/752
 I (3359) wifi:Init max length of beacon: 752/752
 I (3362) lumigrid: HEAP stage=wifi free=85980 largest=45056
 I (3364) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1
-I (3376) wifi: SoftAP started successfully (SSID: LumiGrid-Factory, Channel: 1)
+I (3376) wifi: SoftAP started successfully (SSID: LumiSign-Factory, Channel: 1)
 W (3384) lumigrid: ==================================================
 W (3391) lumigrid:   ACCESS POINT READY
-W (3395) lumigrid:   SSID:     LumiGrid-Factory
+W (3395) lumigrid:   SSID:     LumiSign-Factory
 W (3400) lumigrid:   Security: WPA2 configured
 W (3406) lumigrid:   Web UI:   http://192.168.4.1
 W (3411) lumigrid: ==================================================

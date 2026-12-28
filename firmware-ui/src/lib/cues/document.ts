@@ -265,7 +265,7 @@ export function importCueList(json: unknown, targetIndex: number): ImportResult 
   }
   const raw = json as Record<string, unknown>;
   if (raw.type !== undefined && raw.type !== 'lumigrid-cue-list') {
-    return { ok: false, error: 'Not a LumiGrid cue list export' };
+    return { ok: false, error: 'Not a LumiSign Control cue list export' };
   }
   if (typeof raw.name !== 'string' || raw.name.length === 0) {
     return { ok: false, error: 'Missing name' };

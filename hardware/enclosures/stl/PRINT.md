@@ -1,4 +1,4 @@
-# LumiGrid fit prototypes · 02
+# LumiSign Control fit prototypes · 02
 
 Import each binary STL in **mm at 100%**, with its existing orientation. Verify the size in the slicer. Each file contains one finished part. All case openings are already present.
 

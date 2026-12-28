@@ -1,6 +1,6 @@
-# LumiGrid prototype fabrication and assembly
+# LumiSign Control prototype fabrication and assembly
 
-Upload one LumiGrid-…-JLCPCB.zip per PCB. Wait for the four-layer board preview and check the dimensions below before uploading the extracted JLCPCB-BOM.csv and CPL.csv separately. Each PCB archive contains four copper layers, two masks, one closed outline and Excellon drills. P40 has only a top legend. All other boards have both legends. Only the two remotes have a separate NPTH drill file. Confirm hole types, layer order, dimensions, copper and finish with the fabricator. Do not mix the two controller families or combine their placement lists.
+Upload one LumiSign Control-…-JLCPCB.zip per PCB. Wait for the four-layer board preview and check the dimensions below before uploading the extracted JLCPCB-BOM.csv and CPL.csv separately. Each PCB archive contains four copper layers, two masks, one closed outline and Excellon drills. P40 has only a top legend. All other boards have both legends. Only the two remotes have a separate NPTH drill file. Confirm hole types, layer order, dimensions, copper and finish with the fabricator. Do not mix the two controller families or combine their placement lists.
 
 | PCB | Outline | Proposed copper in µm from front | Placements | Assembly |
 |---|---|---|---:|---|

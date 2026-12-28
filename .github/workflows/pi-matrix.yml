@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'lumigrid-pi-display/**'
+      - 'lumisign-control-pi-display/**'
       - '.github/workflows/pi-matrix.yml'
   pull_request:
     paths:
-      - 'lumigrid-pi-display/**'
+      - 'lumisign-control-pi-display/**'
       - '.github/workflows/pi-matrix.yml'
   workflow_dispatch:
 
@@ -25,7 +25,7 @@ jobs:
         python: ['3.11', '3.13']
     defaults:
       run:
-        working-directory: lumigrid-pi-display
+        working-directory: lumisign-control-pi-display
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

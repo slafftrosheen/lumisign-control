@@ -7,7 +7,7 @@
   // ── Feature 2: Thermal Dashboard (LG-031 Canonical Handling) ───────────────
   // Per LG-031 Requirement 25:
   // "There is no clear canonical firmware temperature sensor path in current runtime.
-  // Do not keep pretending /json/info provides reliable LumiGrid thermal telemetry.
+  // Do not keep pretending /json/info provides reliable LumiSign Control thermal telemetry.
   // 'Temperature sensor unavailable on this hardware/configuration' is the correct UI."
 
   let nodeIp = $state('');
@@ -30,7 +30,7 @@
 </script>
 
 <svelte:head>
-  <title>Thermal Monitor — LumiGrid</title>
+  <title>Thermal Monitor — LumiSign Control</title>
 </svelte:head>
 
 <div class="page">

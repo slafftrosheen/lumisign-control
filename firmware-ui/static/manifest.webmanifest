@@ -1,6 +1,6 @@
 {
-  "name": "LumiGrid LED Node Control",
-  "short_name": "LumiGrid",
+  "name": "LumiSign Control",
+  "short_name": "LumiSign Control",
   "description": "Control LED Node lights, create scenes and schedule changes on your local network.",
   "start_url": "/dashboard",
   "scope": "/",

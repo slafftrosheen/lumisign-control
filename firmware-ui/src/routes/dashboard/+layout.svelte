@@ -78,9 +78,9 @@
 
   const wizardIdentity = $derived<NodeIdentity>({
     id: liveState.nodeId || 'unknown',
-    name: 'LumiGrid Node',
+    name: 'LumiSign Control Node',
     family: 'led-node',
-    model: 'LumiGrid LED Node',
+    model: 'LumiSign Control LED Node',
     hardwareRevision: 'v1.0',
     firmwareVersion: '1.0.0',
   });
@@ -430,7 +430,7 @@
 
     const onRegistryChanged = () => refreshNodeList();
     window.addEventListener(NODE_REGISTRY_CHANGED_EVENT, onRegistryChanged);
-    window.addEventListener('lumigrid:open-access', openAccessControl);
+    window.addEventListener('lumisign-control:open-access', openAccessControl);
 
     const recInterval = setInterval(() => {
       if (nodeIp) pollRecovery(nodeIp);
@@ -445,7 +445,7 @@
       unsubAuth();
       unsubLive();
       window.removeEventListener(NODE_REGISTRY_CHANGED_EVENT, onRegistryChanged);
-      window.removeEventListener('lumigrid:open-access', openAccessControl);
+      window.removeEventListener('lumisign-control:open-access', openAccessControl);
     };
   });
 
@@ -507,7 +507,7 @@
 <div class="pin-wall">
   <div class="pin-card">
     <div class="pin-logo">⬡</div>
-    <h1>LumiGrid Controller</h1>
+    <h1>LumiSign Control</h1>
 
     {#if !nodeIp}
       <p class="pin-sub">Select or enter a target node to begin</p>
@@ -526,9 +526,9 @@
       <button class="pin-btn secondary" onclick={() => checkNodeAuth(nodeIp)}>Retry Connection</button>
     {:else if authStatus && !authStatus.provisioned && authStatus.bootstrapAllowed}
       <!-- First-Boot Provisioning Surface -->
-      <p class="pin-sub">New LumiGrid detected — Set Up Node</p>
-      <h2>Secure your LumiGrid</h2>
-      <p class="auth-desc">Wi-Fi: <strong>LumiGrid-Setup</strong> (use per-device Wi-Fi key printed on serial console)<br />Open http://192.168.4.1<br />Create an Admin Access Key (16–64 characters) to secure your node.</p>
+      <p class="pin-sub">New LumiSign Control detected — Set Up Node</p>
+      <h2>Secure your LumiSign Control</h2>
+      <p class="auth-desc">Wi-Fi: <strong>LumiSign-Setup</strong> (use per-device Wi-Fi key printed on serial console)<br />Open http://192.168.4.1<br />Create an Admin Access Key (16–64 characters) to secure your node.</p>
       
       <div class="key-input-row">
         <input
@@ -601,7 +601,7 @@
   <nav class="dash-nav" aria-label="Dashboard navigation">
     <a class="dash-brand" href="/dashboard">
       <span class="brand-hex">⬡</span>
-      <span>LumiGrid</span>
+      <span>LumiSign Control</span>
     </a>
 
     <div class="node-section">
@@ -672,7 +672,7 @@
   </nav>
 
   <div class="mobile-topbar">
-    <a class="mobile-brand" href="/dashboard" aria-label="LumiGrid fleet">⬡</a>
+    <a class="mobile-brand" href="/dashboard" aria-label="LumiSign Control fleet">⬡</a>
     <select
       class="mobile-node-select"
       aria-label="Active node"

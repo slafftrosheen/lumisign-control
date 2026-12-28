@@ -2,9 +2,9 @@
 
 > Design guidance, not an implementation or hardware acceptance report. Check the active Svelte components and [current firmware documentation](../docs/README.md) for implemented behavior.
 
-## The LumiGrid Aesthetic
+## The LumiSign Control Aesthetic
 
-LumiGrid is a lighting engine. Its interface should reflect light.
+LumiSign Control is a lighting engine. Its interface should reflect light.
 
 ### Glassmorphism (Use with Hierarchy)
 
@@ -33,4 +33,4 @@ Instead of using generic UI styles, use live light previews. For example, a scen
 └────────────────────────────┘
 ```
 
-This ensures the interface feels specific to LumiGrid, rather than feeling like a generic dashboard.
+This ensures the interface feels specific to LumiSign Control, rather than feeling like a generic dashboard.

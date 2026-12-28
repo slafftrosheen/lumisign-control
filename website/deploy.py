@@ -1,0 +1,175 @@
+"""Install the public LumiSign Control site module from a reviewed main commit.
+Use a trusted local copy of this script on the RFWS host. No GitHub secrets required.
+"""
+import argparse
+import fcntl
+import grp
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess as sp
+import tempfile
+import zipfile
+
+BASE = Path('/var/www/rfws')
+LIVE = BASE / 'current'
+RELEASES = BASE / 'releases'
+STATE = BASE / 'lumisign'
+SITE_REF = 'release/rf27-lumisign'
+SITE_SHA = '0b461a188de56229c21acd939392f84d2257dc4d'
+PRODUCT = 'slafftrosheen/lumisign-control'
+FILES = ('index.php', 'app/core.php', 'admin/schema.php', 'admin/lib.php',
+         'app/views.php', 'data/settings.json', 'data/pages/home.json',
+         'data/pages/product-profiles.json', 'data/media.json', 'data/ui.json',
+         'data/redirects.json')
+PRODUCT_PAGES = ('data/pages/lumisign-control.json', 'data/pages/signage-research.json')
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+def git(root, *args):
+    return sp.check_output(['git', '-C', root, *args], text=True, timeout=180).strip()
+
+def fetch(repo, ref, sha, paths):
+    require(re.fullmatch('[0-9a-f]{40}', sha), 'Expected a full commit ID')
+    remote = 'https://github.com/' + repo + '.git'
+    root = STATE / repo.split('/')[1]
+    if not root.exists():
+        root.mkdir(mode=0o700)
+        git(root, 'init', '-q')
+        git(root, 'remote', 'add', 'origin', remote)
+        git(root, 'config', 'remote.origin.promisor', 'true')
+        git(root, 'config', 'remote.origin.partialclonefilter', 'blob:none')
+    require(git(root, 'remote', 'get-url', 'origin') == remote, 'Unexpected origin')
+    git(root, 'fetch', '--quiet', '--depth=1', '--filter=blob:none', 'origin', 'refs/heads/'+ref)
+    require(git(root, 'rev-parse', 'FETCH_HEAD') == sha, 'Remote changed. Review the current revision')
+    # Materialise only the selected site sources, never firmware or user data.
+    git(root, 'restore', '--source='+sha, '--staged', '--worktree', '--', *paths)
+    for line in git(root, 'ls-tree', '-r', sha, '--', *paths).splitlines():
+        require(line.startswith(('100644 blob ', '100755 blob ')), 'Unexpected object in release')
+    print(repo, sha, flush=True)
+    return root
+
+def write_static(target, rel, src):
+    dst = target/'public'/rel
+    require(dst.resolve().is_relative_to(target.resolve()) and not src.is_symlink(), str(rel))
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_bytes(src.read_bytes())
+    dst.chmod(0o644)
+
+def stage(old, folder, rev, install):
+    source = fetch(PRODUCT, 'main', rev, ['website/site','website/page.php'])/'website'
+    data = source/'site'
+    updates = {f:(data/f).read_bytes() for f in PRODUCT_PAGES}
+    module = (source/'page.php').read_text('utf8')
+    require(module.startswith('<?php\nconst LG_PWM_OK') and 'function page_lumisign_control()' in module, 'Incomplete template')
+    if install:
+        site = fetch('slafftrosheen/RFWS', SITE_REF, SITE_SHA,
+                     ['site/'+f for f in FILES]+['site/data/profiles','site/assets/css/site.css',
+                      'site/assets/css/site.min.css', 'site/uploads/rf27-p-*.webp'])/'site'
+        updates.update({f:(site/f).read_bytes() for f in FILES})
+        updates.update({str(f.relative_to(site)):f.read_bytes() for f in (site/'data/profiles').glob('*.json')})
+    shutil.copytree(old, folder, symlinks=True)
+    with zipfile.ZipFile(old/'rfws-app.zip') as before, zipfile.ZipFile(folder/'rfws-app.zip','w',zipfile.ZIP_DEFLATED) as after:
+        views = (updates.get('app/views.php') or before.read('app/views.php')).decode()
+        require(views.count('const LG_PWM_OK') == 1, 'RFWS integration required')
+        views = views[:views.index('const LG_PWM_OK')] + module[len('<?php\n'):]
+        updates['app/views.php'] = views.replace('lsstudio2',rev[:12]).encode()
+        for item in before.infolist():
+            if item.filename not in updates and item.filename!='data/pages/lumigrid.json':
+                after.writestr(item,before.read(item))
+        for key,value in updates.items():
+            if key.endswith('.json'):
+                json.loads(value)
+            if key.endswith('.php'):
+                sp.run(['php','-l'],input=value,check=True,stdout=sp.DEVNULL)
+            after.writestr(key,value)
+    for f in ('rfws-app.zip','entry.php'):
+        require((folder/f).resolve().parent==folder,'Invalid release file')
+        os.chown(folder/f,0,grp.getgrnam('rfws').gr_gid)
+        (folder/f).chmod(0o640)
+    if install:
+        for css in ['site.css','site.min.css']:
+            write_static(folder,'assets/css/'+css,site/'assets/css'/css)
+        photos = list((site/'uploads').glob('rf27-p-*.webp'))
+        require(len(photos)==45, 'Incomplete profile media')
+        for f in photos:
+            write_static(folder,'uploads/'+f.name,f)
+    for f in (data/'assets').rglob('*'):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(data)
+        require(rel.parts[1] in ('lumisign-control','lottie','css','js') and f.suffix in ('.glb','.webp','.css','.js','.json'),str(rel))
+        write_static(folder,rel,f)
+    (folder/'lumisign.commit').write_text(rev+'\n')
+    (folder/'lumisign.previous').write_text(old.name+'\n')
+    print('Staged',folder,flush=True)
+
+def verify(folder):
+    tests = [('/',b'Sign Product Range'),('/signage-research/',b'id="led-glass-neon"'),
+             ('/product-profiles/',b'profile-7b'),('/profile-4/',b'an-frame'),
+             ('/profile-5/',b'GemTrim'),('/profile-8/',b'profile-section'),
+             ('/profile-7b/',b'RAL 7016'),('/profile-anl/',b'rf27-p-anl-1'),
+             ('/search.json',b'lumisign-control'),('/admin/',b'password'),('/contact/',b'id="quote"')]
+    for lang in ('','lv/','nl/','sv/','de/','ru/'):
+        tests.append(('/'+lang+'lumisign-control/',b'data-pane="remote"'))
+    for path,match in tests:
+        env = dict(SCRIPT_FILENAME=str(folder/'entry.php'),REQUEST_METHOD='GET',SCRIPT_NAME='/entry.php',
+                   SERVER_NAME='reclamefabriek.eu',HTTP_HOST='reclamefabriek.eu',SERVER_PORT='443',
+                   SERVER_PROTOCOL='HTTP/1.1',REDIRECT_STATUS='200',HTTPS='on',REMOTE_ADDR='127.0.0.1',
+                   REQUEST_URI=path,DOCUMENT_ROOT=str(folder/'public'),QUERY_STRING='')
+        res=sp.check_output(['/usr/bin/cgi-fcgi','-bind','-connect','/run/php/rfws.sock'],
+                            env=env,stdin=sp.DEVNULL,timeout=30)
+        hdr,_,body=res.partition(b'\r\n\r\n')
+        require(match in body and not re.search(b'Status: [45]',hdr) and not re.search(b'lumigrid|cube[ -]led[ -]digi',body,re.I),path)
+    print(len(tests),'PHP-FPM checks passed', flush=True)
+
+def switch(folder):
+    require(folder.resolve().parent==RELEASES and folder.is_dir(), 'Bad target')
+    link = BASE/('.next-'+str(os.getpid()))
+    link.symlink_to(folder)
+    os.replace(link,LIVE)
+    sp.run(['systemctl','reload','php8.3-fpm'],check=True)
+
+def smoke():
+    for path,match in [('/lumisign-control/',b'data-pane="effects"'),('/product-profiles/',b'profile-5s'),
+                       ('/uploads/rf27-p-5s-1-400.webp',b'RIFF'),('/assets/lumisign-control/R10.glb',b'glTF')]:
+        response=sp.check_output(['curl','-fsS','--max-time','15','--resolve','reclamefabriek.eu:443:127.0.0.1','https://reclamefabriek.eu'+path])
+        require(match in response,path)
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('action',choices=['install','publish','rollback'])
+    parser.add_argument('revision')
+    a=parser.parse_args()
+    require(re.fullmatch('[0-9a-f]{40}', a.revision),'Expected full SHA')
+    STATE.mkdir(mode=0o700,exist_ok=True)
+    with (STATE/'deploy.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        old=LIVE.resolve()
+        require(old.parent==RELEASES and LIVE.is_symlink(),'Unexpected active path')
+        if a.action=='rollback':
+            require((old/'lumisign.commit').read_text().strip()==a.revision,'Active revision mismatch')
+            switch(RELEASES/(old/'lumisign.previous').read_text().strip())
+            return
+        if a.action=='install':
+            require(old.name=='20261228-rf27','Base release has changed')
+        folder=RELEASES/('lumisign-'+a.revision[:12]+'-'+os.urandom(3).hex())
+        stage(old,folder,a.revision,a.action=='install')
+        verify(folder)
+        require(LIVE.resolve()==old,'Active release changed during verification')
+        try:
+            switch(folder)
+            smoke()
+        except BaseException:
+            if LIVE.resolve()==folder:
+                switch(old)
+            raise
+        print('Published',folder)
+
+if __name__=='__main__':
+    main()
+

@@ -1,4 +1,4 @@
-"""LumiGrid injection mould study • mm • F.Cu z0 • North = +Y.
+"""LumiSign Control injection mould study • mm • F.Cu z0 • North = +Y.
 Run from hardware/enclosures. The mould blanks carry drafted pulls.
 Check cad/mould/*.step along -z for fronts and +z for rears, ABS.
 The finished solids include secondary end machining. All STLs use finished parts.

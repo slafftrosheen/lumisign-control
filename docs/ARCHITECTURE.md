@@ -1,6 +1,6 @@
 # Architecture
 
-`main/main.cpp` enters the application; `main/LumigridRuntime.cpp` coordinates services. `RuntimeServices.hpp` computes the service plan from safe mode, commissioning, network and device configuration. Observed state is reported separately from requested state.
+`main/main.cpp` enters the application; `main/LumiSignControlRuntime.cpp` coordinates services. `RuntimeServices.hpp` computes the service plan from safe mode, commissioning, network and device configuration. Observed state is reported separately from requested state.
 
 | Component | Ownership |
 | --- | --- |
@@ -26,6 +26,6 @@ The SvelteKit project contains public content, docs and the external operator da
 
 `auth/nodeAuth.ts` and `fleet/registry.ts` use the guarded helpers in `auth/storage.ts`. Both storage-property lookup and operations tolerate denied persistence; authentication keeps tab-scoped session credentials in memory when session storage is unavailable. The strict API/storage boundary audit passes.
 
-`embedded/dashboard.html` is a separate device interface. `scripts/build-embedded.mjs` minifies/compresses it into `LumigridLedNode/generated/dashboard_assets.hpp`.
+`embedded/dashboard.html` is a separate device interface. `scripts/build-embedded.mjs` minifies/compresses it into `LumiSignControlLedNode/generated/dashboard_assets.hpp`.
 
 Root `docs/` is the current documentation source. `scripts/sync_documentation.py` extracts route registrations/limits and bundles guides for the site, avoiding deployment-working-directory file reads.

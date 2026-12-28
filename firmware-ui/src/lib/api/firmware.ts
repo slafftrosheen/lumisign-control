@@ -1,5 +1,5 @@
 /**
- * LumiGrid Firmware / OTA API client.
+ * LumiSign Control Firmware / OTA API client.
  *
  * Canonical OTA endpoint: POST /api/v1/ota
  *
@@ -166,7 +166,7 @@ export function uploadFirmware(
       xhr.open('POST', `${base}/api/v1/ota`, true);
       xhr.setRequestHeader('Content-Type', 'application/octet-stream');
       if (session?.sessionToken) xhr.setRequestHeader('Authorization', `Bearer ${session.sessionToken}`);
-      if (options.expectedNodeId) xhr.setRequestHeader('X-LumiGrid-Node-Id', options.expectedNodeId);
+      if (options.expectedNodeId) xhr.setRequestHeader('X-LumiSign-Node-Id', options.expectedNodeId);
       xhr.send(binary);
     } catch (error) {
       finish(undefined, error instanceof Error ? error : new Error(String(error)));

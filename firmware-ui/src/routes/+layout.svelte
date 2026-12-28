@@ -11,7 +11,7 @@
 
 <svelte:head>
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="LumiGrid" />
+  <meta property="og:site_name" content="LumiSign Control" />
   <meta name="twitter:card" content="summary" />
   <link rel="stylesheet" href="{base}/print.css" media="print">
 </svelte:head>

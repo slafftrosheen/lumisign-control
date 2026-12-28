@@ -12,7 +12,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / 'docs'
 GENERATED = ROOT / 'firmware-ui/src/lib/generated'
-API = ROOT / 'LumigridLedNode/components/factory/FactoryApi.cpp'
+API = ROOT / 'LumiSignControlLedNode/components/factory/FactoryApi.cpp'
 
 
 def read(path):
@@ -43,7 +43,7 @@ def extract_routes(source):
 
 
 def capacity_facts():
-    directory = ROOT / 'LumigridLedNode/components/config/include'
+    directory = ROOT / 'LumiSignControlLedNode/components/config/include'
     specs = {
         'addressable': ('OutputCapabilities.hpp', 'kRmtLanes'),
         'pwm': ('OutputCapabilities.hpp', 'kPwmChannels'),
@@ -79,13 +79,13 @@ def capacity_facts():
         if not match:
             raise ValueError(f'Cannot extract {symbol}; do not publish stale limits')
         values[key] = int(match[1])
-        sources[key] = f'LumigridLedNode/components/config/include/{file}#{symbol}'
+        sources[key] = f'LumiSignControlLedNode/components/config/include/{file}#{symbol}'
     return {'limits': values, 'sources': sources, 'revEOutputs': rev_e, 'miniM1Outputs': mini}
 
 
 API_INTRO = '''# HTTP API reference
 
-This inventory is generated from `LumigridLedNode/components/factory/FactoryApi.cpp`.
+This inventory is generated from `LumiSignControlLedNode/components/factory/FactoryApi.cpp`.
 It lists registered methods, routes and handler guards, not guessed endpoints.
 For request/response fields, read the named handler and its matching adapter in
 `firmware-ui/src/lib/api/`. The original detailed reference is retained
@@ -135,7 +135,7 @@ the server response rather than turning every error into a connectivity message.
 OTA is Admin-only, checks image/storage conditions and requires post-reboot
 verification. `GET /api/v1/ota/status` includes `nodeId`, `targetBinding`,
 `runningPartition`, `nextPartition`, `targetPartition` and `maxFirmwareBytes`.
-When `targetBinding` is true, send `X-LumiGrid-Node-Id` with the selected node's
+When `targetBinding` is true, send `X-LumiSign-Node-Id` with the selected node's
 immutable identity; an invalid or mismatched value is rejected before image
 reads or flash writes. Successful full receipts include `nodeId` and
 `targetPartition` alongside the accepted version and command/job IDs.

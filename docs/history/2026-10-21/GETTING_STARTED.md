@@ -3,7 +3,7 @@
 FIRST POWER-ON
 
 1. Connect to Wi-Fi:
-   LumiGrid-Setup
+   LumiSign-Setup
 
 2. Password:
    See serial console on first boot (random per-device WPA2 key)

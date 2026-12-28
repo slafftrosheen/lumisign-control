@@ -1,5 +1,5 @@
 /**
- * LumiGrid Recovery API client.
+ * LumiSign Control Recovery API client.
  *
  * Covers:
  *   GET  /api/v1/recovery/status
@@ -99,7 +99,7 @@ export async function downloadBackup(ip: string): Promise<{ blob: Blob; filename
   // Fallback filename uses node ID from URL, not IP address.
   if (!filename) {
     // Try to extract a node ID from the transport layer (best-effort).
-    filename = `lumigrid-backup.lgbak`;
+    filename = `lumisign-control-backup.lgbak`;
   }
 
   return { blob, filename };
@@ -129,7 +129,7 @@ export async function saveBackupFile(ip: string, nodeId: string): Promise<void> 
 
   if (!filename) {
     // Immutable node ID in filename — never the IP address.
-    filename = `lumigrid-${nodeId}-backup.lgbak`;
+    filename = `lumisign-control-${nodeId}-backup.lgbak`;
   }
 
   const blob = await response.blob();

@@ -1,4 +1,4 @@
-# LumiGrid documentation
+# LumiSign Control documentation
 
 These guides describe the current implementation and are published by the website from the same files. Firmware code is authoritative when behavior and prose disagree.
 

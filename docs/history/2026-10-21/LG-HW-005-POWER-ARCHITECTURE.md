@@ -4,7 +4,7 @@
 
 ## 1. Executive Summary
 
-Batch **LG-HW-005** upgrades LumiGrid from a legacy 16-bit / 60,000 mW single-rail power estimator to a production-grade **32-bit milliwatt electrical power architecture with multi-supply domain integrity and authoritative hardware commit guarding**.
+Batch **LG-HW-005** upgrades LumiSign Control from a legacy 16-bit / 60,000 mW single-rail power estimator to a production-grade **32-bit milliwatt electrical power architecture with multi-supply domain integrity and authoritative hardware commit guarding**.
 
 Prior to LG-HW-005, the system suffered from several key electrical and architectural limitations:
 1. **16-Bit Power Ceiling**: Global and per-channel power limits were stored as `uint16_t` milliwatts, artificially capping configuration and calculations at 60,000 mW (60 W). For high-density architectural installations (e.g., 8 channels × 256 WS2812/SK6812 pixels exceeding 1,800 W), the 16-bit type experienced integer overflow, causing erratic clamping or silent bypass.
@@ -33,7 +33,7 @@ It is critical to distinguish between **software data-model ceilings** and **phy
   - `kMaxSupplyVoltageMv = 60,000 mV` (60 V)
   - `kMaxSupplyCurrentMa = 200,000 mA` (200 A)
 - **Physical Board Qualification**:
-  - The LumiGrid PCB contains logic buffers, the ESP32-WROOM-32E MCU, and PCA9685 I2C driver.
+  - The LumiSign Control PCB contains logic buffers, the ESP32-WROOM-32E MCU, and PCA9685 I2C driver.
   - **High-current LED power is NOT routed through the ESP32 mainboard traces**.
   - Power injection must be wired directly from qualified external power supplies to LED strips and fixtures, with shared DC ground return.
 
@@ -83,7 +83,7 @@ struct ChannelConfig {
 ```
 
 ### 3.3 Multi-Supply Domain Configuration (`PowerSupplyConfig`)
-LumiGrid supports up to 4 independent external logical power-supply domains (`kMaxPowerSupplies = 4`):
+LumiSign Control supports up to 4 independent external logical power-supply domains (`kMaxPowerSupplies = 4`):
 ```cpp
 struct PowerSupplyConfig {
     bool enabled = false;

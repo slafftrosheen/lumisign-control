@@ -1,4 +1,4 @@
-"""LumiGrid presentation scene. Dimensions are mm. bpy 4.5, Python 3.11."""
+"""LumiSign Control presentation scene. Dimensions are mm. bpy 4.5, Python 3.11."""
 from pathlib import Path
 import bpy as b,bmesh, math, json,sys
 from math import sin,cos,pi,radians
@@ -326,7 +326,7 @@ cam=new('Product camera',b.data.cameras.new('Studio 85 mm'),(0,0,500))
 cam.data.lens=85;cam.data.clip_end=5000;S.camera=cam
 S.frame_end=70
 S.timeline_markers.new('Assembled',frame=1);S.timeline_markers.new('Exploded • unplug first',frame=70)
-def shoot(name='LumiGrid',draft=False):
+def shoot(name='LumiSign-Control',draft=False):
     for c in [E,R]:
         c.hide_render=False
         for g in c.children:g.hide_render=False
@@ -392,9 +392,9 @@ S.timeline_markers[0].camera=cam
 S.timeline_markers[1].camera=detail
 shoot()
 S.camera=cam
-S.render.filepath='//website/LumiGrid.png'
+S.render.filepath='//website/LumiSign-Control.png'
 b.ops.file.pack_all()
-b.ops.wm.save_as_mainfile(filepath=str(D/'LumiGrid.blend'),compress=True)
+b.ops.wm.save_as_mainfile(filepath=str(D/'LumiSign-Control.blend'),compress=True)
 for nm in sys.argv[1:]:
     shoot(nm.strip('~'),nm.startswith('~'))
     b.ops.render.render(write_still=True)

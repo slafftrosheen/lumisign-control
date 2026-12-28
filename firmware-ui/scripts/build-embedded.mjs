@@ -1,7 +1,7 @@
 /**
  * Single-source embedded dashboard asset generator.
  * Reads the embedded UI source, compresses it with gzip level 9,
- * and generates LumigridLedNode/generated/dashboard_assets.hpp with C++ byte array.
+ * and generates LumiSignControlLedNode/generated/dashboard_assets.hpp with C++ byte array.
  */
 
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ const __dirname = path.dirname(__filename);
 
 const workspaceRoot = path.resolve(__dirname, '../..');
 const embeddedHtmlSource = path.resolve(__dirname, '../embedded/dashboard.html');
-const fallbackHtmlSource = path.resolve(workspaceRoot, 'LumigridLedNode/main/dashboard.html');
+const fallbackHtmlSource = path.resolve(workspaceRoot, 'LumiSignControlLedNode/main/dashboard.html');
 
 let inputHtmlPath = embeddedHtmlSource;
 if (!fs.existsSync(inputHtmlPath)) {
@@ -62,8 +62,8 @@ static const size_t dashboard_html_gz_len = ${compressed.length};
 `;
 
 const targets = [
-  path.resolve(workspaceRoot, 'LumigridLedNode/generated/dashboard_assets.hpp'),
-  path.resolve(workspaceRoot, 'LumigridLedNode/components/factory/include/dashboard_assets.hpp'),
+  path.resolve(workspaceRoot, 'LumiSignControlLedNode/generated/dashboard_assets.hpp'),
+  path.resolve(workspaceRoot, 'LumiSignControlLedNode/components/factory/include/dashboard_assets.hpp'),
 ];
 
 for (const target of targets) {

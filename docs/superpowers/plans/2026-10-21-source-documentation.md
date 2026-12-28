@@ -1,6 +1,6 @@
 # Source-backed documentation implementation plan
 
-**Goal:** Rewrite the firmware guides and public LumiGrid site from the current implementation, with one shared documentation source.
+**Goal:** Rewrite the firmware guides and public LumiSign Control site from the current implementation, with one shared documentation source.
 
 **Architecture:** Root `docs/` owns current guides. The site bundles those files at build time. A generated endpoint inventory and capability data keep public facts traceable to firmware. Historical reports retain their original text and are clearly marked as historical.
 

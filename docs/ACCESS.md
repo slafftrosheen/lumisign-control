@@ -18,4 +18,4 @@ First boot prints a generated AP key and offers Admin creation. Do not infer a p
 
 The runtime watches GPIO0 after a three-second startup grace period. A button held at startup must first be released; a subsequent approximately five-second hold triggers the factory-reset/recovery path. This is a destructive action, not routine login. Preserve configuration and installation records first. Safe/recovery plans keep lighting off and retain API/mDNS.
 
-Sources under `LumigridLedNode/`: `components/auth/AuthManager.cpp`, `components/auth/include/AuthManager.hpp`, `AuthTypes.hpp`, `components/api/ApiAuth.cpp`, `main/LumigridRuntime.cpp`. See [API reference](API_REFERENCE.md) for handler-specific roles.
+Sources under `LumiSignControlLedNode/`: `components/auth/AuthManager.cpp`, `components/auth/include/AuthManager.hpp`, `AuthTypes.hpp`, `components/api/ApiAuth.cpp`, `main/LumiSignControlRuntime.cpp`. See [API reference](API_REFERENCE.md) for handler-specific roles.

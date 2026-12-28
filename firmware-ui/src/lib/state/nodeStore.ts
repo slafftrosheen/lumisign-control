@@ -402,7 +402,7 @@ export async function refreshHealth(nodeIp = latestState.route || latestState.no
     if (isTransportBlockedError(err)) {
       publish({
         connection: 'transport-blocked',
-        error: 'Direct local-node access is blocked by this browser context. Open the dashboard directly from a LumiGrid node.',
+        error: 'Direct local-node access is blocked by this browser context. Open the dashboard directly from a LumiSign Control node.',
       });
       return null;
     }
@@ -451,7 +451,7 @@ export async function recoverStateViaHttp(ip: string): Promise<RuntimeSnapshotV3
     if (isTransportBlockedError(err)) {
       publish({
         connection: 'transport-blocked',
-        error: 'Direct local-node access is blocked by this browser context. Open the dashboard directly from a LumiGrid node.',
+        error: 'Direct local-node access is blocked by this browser context. Open the dashboard directly from a LumiSign Control node.',
       });
     }
     return null;
@@ -698,7 +698,7 @@ export async function connect(nodeIp = getSelectedNodeIp()): Promise<void> {
     if (isTransportBlockedError(err)) {
       publish({
         connection: 'transport-blocked',
-        error: 'Direct local-node access is blocked by this browser context. Open the dashboard directly from a LumiGrid node.',
+        error: 'Direct local-node access is blocked by this browser context. Open the dashboard directly from a LumiSign Control node.',
       });
       return;
     }

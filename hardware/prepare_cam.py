@@ -88,7 +88,7 @@ def export(name,count,tmp):
     run('drc','--refill-zones','--all-track-errors','--exit-code-violations',*([] if rev else ['--schematic-parity']),'-o',tmp/'drc.txt',pcb)
     run('export','gerbers','--no-x2','--no-netlist','--subtract-soldermask','-l','F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts','-o',str(tmp)+'/',pcb)
     run('export','drill','--excellon-separate-th','-o',str(tmp)+'/',pcb)
-    archive=folder/f'LumiGrid-{name}-JLCPCB.zip'
+    archive=folder/f'LumiSign Control-{name}-JLCPCB.zip'
     with zipfile.ZipFile(tmp/'pcb.zip','w',zipfile.ZIP_DEFLATED) as z:
         for ext in ['gtl','g1','g2','gbl','gts','gbs','gto','gbo','gm1','drl']:
             f=next(tmp.glob('*-PTH.drl' if ext=='drl' else '*.'+ext))
@@ -97,11 +97,11 @@ def export(name,count,tmp):
                 if (name,ext) != ('P40','gbo'):
                     raise ValueError(f'Unexpected blank legend on {name} {ext}')
                 continue
-            filename = name+('-PTH' if ext=='drl' else '')+'.'+ext if rev else 'LumiGrid-'+f.name
+            filename = name+('-PTH' if ext=='drl' else '')+'.'+ext if rev else 'LumiSign-'+f.name
             data = continuous_profile(f) if not rev and ext=='gm1' else f.read_bytes()
             z.writestr(filename,data)
         holes=next(tmp.glob('*-NPTH.drl'))
-        if any(s.startswith('X') for s in commands(holes)):z.writestr('LumiGrid-'+holes.name,holes.read_bytes())
+        if any(s.startswith('X') for s in commands(holes)):z.writestr('LumiSign-'+holes.name,holes.read_bytes())
     with zipfile.ZipFile(tmp/'pcb.zip') as z:assert not z.testzip()
     archive.write_bytes((tmp/'pcb.zip').read_bytes())
     print(name,archive.name,flush=True)
@@ -141,7 +141,7 @@ def export(name,count,tmp):
     assert len(set(refs))==len(refs)==len(cpl)==count and sorted(refs)==sorted(r['Designator'] for r in cpl)
     assert [r['Designator'] for r in cpl if r['Layer']=='Bottom']==(['J3'] if remote else [])
     if not rev:
-        with zipfile.ZipFile(folder/f'LumiGrid-{name}-assembly.zip','w',zipfile.ZIP_DEFLATED) as z:
+        with zipfile.ZipFile(folder/f'LumiSign Control-{name}-assembly.zip','w',zipfile.ZIP_DEFLATED) as z:
             for f in ('CPL.csv','JLCPCB-BOM.csv'):z.writestr(f,(a/f).read_bytes())
             z.writestr('Assembly.md',(root/'ASSEMBLY.md').read_bytes())
     print(name,len(refs),'unique fitted references',flush=True)

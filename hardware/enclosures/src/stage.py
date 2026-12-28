@@ -2,7 +2,7 @@
 from pathlib import Path
 import bpy as b
 D=Path(__file__).resolve().parents[1]
-b.ops.wm.open_mainfile(filepath=str(D/'LumiGrid.blend'))
+b.ops.wm.open_mainfile(filepath=str(D/'LumiSign-Control.blend'))
 b.context.preferences.filepaths.save_version=0
 s=b.context.scene
 s.frame_set(1)
@@ -21,5 +21,5 @@ s.frame_set(70)
 s.camera.data.lens=69
 s.frame_set(1)
 notes=b.data.texts.new('START HERE')
-notes.write('LumiGrid   /   Reclame Fabriek\nFrame 1   •   complete pair\nFrame 70   •   exploded presentation\nF12   •   Cycles render\nCollections separate the two products. Move each with its assembly root.\nUse the STEP files and fit notes for engineering. Purchased items, display imagery and cables are illustrative.\n')
-b.ops.wm.save_as_mainfile(filepath=str(D/'LumiGrid.blend'),compress=True)
+notes.write('LumiSign Control   /   Reclame Fabriek\nFrame 1   •   complete pair\nFrame 70   •   exploded presentation\nF12   •   Cycles render\nCollections separate the two products. Move each with its assembly root.\nUse the STEP files and fit notes for engineering. Purchased items, display imagery and cables are illustrative.\n')
+b.ops.wm.save_as_mainfile(filepath=str(D/'LumiSign-Control.blend'),compress=True)

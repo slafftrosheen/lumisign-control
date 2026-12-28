@@ -1,7 +1,7 @@
 @echo off
-cd /d "%~dp0LumigridLedNode"
+cd /d "%~dp0LumiSignControlLedNode"
 echo ===================================================================
-echo  LumiGrid - Flashing Production Firmware to ESP32 (COM3)
+echo  LumiSign Control - Flashing Production Firmware to ESP32 (COM3)
 echo ===================================================================
 echo.
 echo  If esptool waits for connection:

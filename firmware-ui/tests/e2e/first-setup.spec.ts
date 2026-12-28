@@ -30,7 +30,7 @@ async function nodeFixture(page: Page, provisioned = false, allowed = true) {
     const body = request.postData() ? request.postDataJSON() : undefined;
     calls.push({ path, body, headers: request.headers() });
     if (path === '/') {
-      const asset = readFileSync(resolve('../LumigridLedNode/generated/dashboard_assets.hpp'), 'utf8');
+      const asset = readFileSync(resolve('../LumiSignControlLedNode/generated/dashboard_assets.hpp'), 'utf8');
       const bytes = asset.match(/0x[0-9a-f]{2}/g)!.map(value => parseInt(value, 16));
       return route.fulfill({ contentType: 'text/html', body: gunzipSync(Buffer.from(bytes)).toString('utf8') });
     }
@@ -45,7 +45,7 @@ async function nodeFixture(page: Page, provisioned = false, allowed = true) {
     }
     if (['/api/v1/presets', '/api/v1/effects', '/api/v1/palettes', '/api/v1/schedules', '/api/v1/cue-lists'].includes(path)) response = [];
     if (path === '/api/v1/channels') response = { channels: [] };
-    if (path === '/api/v1/config') response = { deviceName: 'LumiGrid', limits: {}, physicalOutputs: [], fixtures: [] };
+    if (path === '/api/v1/config') response = { deviceName: 'LumiSign Control', limits: {}, physicalOutputs: [], fixtures: [] };
     if (path === '/api/v1/auth/ws-ticket') response = { ticket: 'b'.repeat(32), expiresInMs: 15000 };
     if (path === '/api/v1/auth/credentials') {
       if (body?.role) credentials[body.role + 'Configured'] = request.method() !== 'DELETE';
@@ -61,7 +61,7 @@ test('embedded first setup: visible defaults, confirmation, direct Admin session
   await page.goto('http://192.168.4.1');
   await expect(page.locator('#first-setup')).toBeVisible();
   await expect(page.locator('#normal-login')).toBeHidden();
-  await expect(page.locator('#setup-defaults')).toContainText('LumiGrid-Setup');
+  await expect(page.locator('#setup-defaults')).toContainText('LumiSign-Setup');
   await expect(page.locator('#setup-defaults')).toContainText('192.168.4.1');
   await expect(page.locator('#first-setup')).not.toContainText(/MAC|bootstrap/i);
   await page.locator('#setup-admin').fill(key);
@@ -104,9 +104,9 @@ async function openExternal(page: Page) {
 test('Svelte first setup asks for a new confirmed key and enters the wizard (K-N, P-Q)', async ({ page }) => {
   const calls = await nodeFixture(page);
   await openExternal(page);
-  await expect(page.getByText('Secure your LumiGrid')).toBeVisible();
+  await expect(page.getByText('Secure your LumiSign Control')).toBeVisible();
   await expect(page.getByPlaceholder('Node Access Key', { exact: true })).toHaveCount(0);
-  await expect(page.locator('.pin-card')).toContainText('LumiGrid-Setup');
+  await expect(page.locator('.pin-card')).toContainText('LumiSign-Setup');
   await expect(page.locator('.pin-card')).toContainText('192.168.4.1');
   await expect(page.locator('.pin-card')).not.toContainText(/MAC|bootstrap/i);
   await page.getByLabel('New Admin Access Key', { exact: true }).fill(key);
@@ -125,7 +125,7 @@ test('Svelte provisioned node shows normal access-key login (O)', async ({ page 
   await nodeFixture(page, true);
   await openExternal(page);
   await expect(page.getByPlaceholder('Node Access Key', { exact: true })).toBeVisible();
-  await expect(page.getByText('Secure your LumiGrid')).toHaveCount(0);
+  await expect(page.getByText('Secure your LumiSign Control')).toHaveCount(0);
 });
 
 test('Svelte provisioned node login connects nodeStore and renders dashboard (LG-038.7 §35)', async ({ page }) => {
@@ -144,7 +144,7 @@ test('embedded startup reveals dashboard shell immediately after status before s
     const request = route.request();
     const path = new URL(request.url()).pathname;
     if (path === '/') {
-      const asset = readFileSync(resolve('../LumigridLedNode/generated/dashboard_assets.hpp'), 'utf8');
+      const asset = readFileSync(resolve('../LumiSignControlLedNode/generated/dashboard_assets.hpp'), 'utf8');
       const bytes = asset.match(/0x[0-9a-f]{2}/g)!.map(value => parseInt(value, 16));
       return route.fulfill({ contentType: 'text/html', body: gunzipSync(Buffer.from(bytes)).toString('utf8') });
     }

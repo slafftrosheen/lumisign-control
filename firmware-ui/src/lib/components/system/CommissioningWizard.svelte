@@ -166,7 +166,7 @@
                 type="text"
                 class="field-input"
                 bind:value={config.deviceName}
-                placeholder="e.g. lumigrid-lobby"
+                placeholder="e.g. lumisign-control-lobby"
                 maxlength="64"
               />
 

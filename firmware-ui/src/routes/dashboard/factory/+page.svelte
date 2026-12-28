@@ -412,7 +412,7 @@
     <div class="identity-grid">
       <div class="identity-item">
         <span class="prop-label">Device Name / ID</span>
-        <span class="prop-value font-bold">{liveNode?.id || 'Lumigrid-Node'}</span>
+        <span class="prop-value font-bold">{liveNode?.id || 'LumiSign-Node'}</span>
       </div>
       <div class="identity-item">
         <span class="prop-label">Hardware Architecture</span>

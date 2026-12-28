@@ -820,7 +820,7 @@
 </script>
 
 <svelte:head>
-  <title>Scene Studio — LumiGrid</title>
+  <title>Scene Studio — LumiSign Control</title>
 </svelte:head>
 
 <!-- Hidden file input for single-scene import -->

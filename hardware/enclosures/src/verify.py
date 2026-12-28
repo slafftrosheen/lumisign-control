@@ -2,7 +2,7 @@
 import bpy as b, json
 from pathlib import Path
 D=Path(__file__).resolve().parents[1]
-b.ops.wm.open_mainfile(filepath=str(D/'LumiGrid.blend'))
+b.ops.wm.open_mainfile(filepath=str(D/'LumiSign-Control.blend'))
 S=b.context.scene
 images=[i for i in b.data.images if i.source=='FILE']
 assert all(i.packed_file for i in images) and len(images)>=16

@@ -1,6 +1,6 @@
 > Historical document preserved on 2026-10-21. Use the [current documentation](../../README.md) for current behavior. Results below apply only to their recorded revision.
 
-# LumiGrid Hardware Certification Specification & Bench Execution Plan (LG-037)
+# LumiSign Control Hardware Certification Specification & Bench Execution Plan (LG-037)
 
 > **Status**: Hardware certification workflow implemented.
 > **Baseline**: `main @ 80617e5d407ba0eb9474df8013071f99cfe4d918`
@@ -16,7 +16,7 @@ software passes tests
 ```
 and:
 ```text
-this specific physical LumiGrid unit
+this specific physical LumiSign Control unit
 was actually tested
 against a known certification plan
 with traceable evidence

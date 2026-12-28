@@ -1,4 +1,8 @@
-# LumiGrid
+# LumiSign Control™
+
+[Product website](https://reclamefabriek.eu/lumisign-control/) · [Brand assets](brand/) · [Website releases](website/)
+
+![LumiSign Control Compact and R10](hardware/enclosures/website/LumiSign-Control.webp)
 
 Local lighting control for an ESP32 LED node, with a device-hosted interface and a SvelteKit dashboard. The Raspberry Pi display target drives a HUB75 matrix wall for time and temperature.
 
@@ -7,17 +11,17 @@ Local lighting control for an ESP32 LED node, with a device-hosted interface and
 ### Hardware and enclosures
 
 - [All current PCBs, Gerber ZIPs, assembly BOMs and CPLs](hardware/README.md)
-- [Mini M1 and R2 hardware](hardware/mini/) with [enclosure prototypes](hardware/mini/cases/), [M1 firmware](LumigridLedNode/MINI_M1.md) and [R2 firmware](R2Remote/). The 40 A target requires physical qualification.
+- [Mini M1 and R2 hardware](hardware/mini/) with [enclosure prototypes](hardware/mini/cases/), [M1 firmware](LumiSignControlLedNode/MINI_M1.md) and [R2 firmware](R2Remote/). The 40 A target requires physical qualification.
 
 - [Compact and R10 enclosure drawings, prototype prints and fit reports](hardware/enclosures/README.md)
 - [R10 Rev A handset electronics](hardware/remote-r10/README.md) · [PET panel](hardware/remote-r10/R10-panel.svg)
-- [Public product site source](https://github.com/slafftrosheen/RFWS)
+- [Product page source and deployment](website/)
 
 ### Rev E prototype files
 
 - [KiCad project and wiring](hardware/controller-rev-e/) · [Assembly guide](hardware/controller-rev-e/assembly/README.txt) · [Power and bench checks](hardware/controller-rev-e/POWER.md)
-- JLCPCB uploads in order — [Gerbers and drills](hardware/controller-rev-e/LumiGrid-RevE-JLCPCB.zip) · [BOM](hardware/controller-rev-e/assembly/JLCPCB-BOM.csv) · [CPL](hardware/controller-rev-e/assembly/CPL.csv)
-- [Firmware ZIP](hardware/controller-rev-e/LumiGrid-RevE-firmware.zip) · [Installation and Wi-Fi test](LumigridLedNode/REV_E.md)
+- JLCPCB uploads in order — [Gerbers and drills](hardware/controller-rev-e/LumiSign-Control-RevE-JLCPCB.zip) · [BOM](hardware/controller-rev-e/assembly/JLCPCB-BOM.csv) · [CPL](hardware/controller-rev-e/assembly/CPL.csv)
+- [Firmware ZIP](hardware/controller-rev-e/LumiSign-Control-RevE-firmware.zip) · [Installation and Wi-Fi test](LumiSignControlLedNode/REV_E.md)
 
 Confirm JLCPCB part matches and rotations before assembly. Physical Wi-Fi, timing and full-load tests remain open.
 
@@ -33,16 +37,16 @@ Confirm JLCPCB part matches and rotations before assembly. Physical Wi-Fi, timin
 - [Hardware, playback, sync and UI polish — 2026-11-01](docs/qualification/2026-11-01-POLISH.md)
 - [Power accounting and editor continuity — 2026-11-01, second batch](docs/qualification/2026-11-01-POWER-CONTINUITY.md)
 - [Output recovery, cue admission and verified updates — 2026-11-01, third batch](docs/qualification/2026-11-01-RECOVERY-UPDATES.md)
-- [Raspberry Pi matrix controller — clock, temperature and local web controls](lumigrid-pi-display/README.md)
+- [Raspberry Pi matrix controller — clock, temperature and local web controls](lumisign-control-pi-display/README.md)
 
 ## Projects in this repository
 
 | Path | Responsibility |
 | --- | --- |
-| `LumigridLedNode/` | ESP-IDF firmware, PlatformIO environments and hardware validation scripts |
-| [`hardware/controller/`](hardware/controller/) | KiCad board, wiring, fabrication, assembly and electrical review for prototype qualification |
+| `LumiSignControlLedNode/` | ESP-IDF firmware, PlatformIO environments and hardware validation scripts |
+| [`hardware/controller-rev-e/`](hardware/controller-rev-e/) | KiCad board, wiring, fabrication, assembly and electrical review for prototype qualification |
 | `firmware-ui/` | Firmware dashboard, commissioning tools, local guides and embedded HTML source |
-| [`lumigrid-pi-display/`](lumigrid-pi-display/) | Raspberry Pi 4 matrix controller, scene playlist, sensor, simulator and local web controls |
+| [`lumisign-control-pi-display/`](lumisign-control-pi-display/) | Raspberry Pi 4 matrix controller, scene playlist, sensor, simulator and local web controls |
 | `docs/` | Shared current guides and historical evidence |
 | `design/` | Shared visual tokens and component guidance |
 | `scripts/` | Cross-project checks and documentation synchronization |

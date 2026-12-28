@@ -86,16 +86,16 @@
   let deviceConfig = $state<DeviceConfig | null>(null);
   let showConnInfo = $state(false);
 
-  // Derive the AP SSID the firmware will broadcast, matching LumigridRuntime.cpp logic:
-  //   valid config with non-default name -> "LumiGrid-{name}"
-  //   otherwise -> "LumiGrid-Factory" (first boot / factory state)
+  // Derive the AP SSID the firmware will broadcast, matching LumiSignControlRuntime.cpp logic:
+  //   valid config with non-default name -> "LumiSign Control-{name}"
+  //   otherwise -> "LumiSign-Factory" (first boot / factory state)
   const apSsid = $derived.by(() => {
     const name = deviceConfig?.deviceName;
     if (!deviceConfig) return 'Unavailable';
-    if (name && name.trim().length > 0 && name.trim() !== 'lumigrid') {
-      return `LumiGrid-${name.trim()}`;
+    if (name && name.trim().length > 0 && name.trim() !== 'lumigrid' && name.trim() !== 'lumisign-control') {
+      return `LumiSign-${name.trim()}`;
     }
-    return 'LumiGrid-Factory';
+    return 'LumiSign-Factory';
   });
 
   function toast(msg: string) {
@@ -269,7 +269,7 @@
   function handleAddFleetNode() {
     const address = normalizeNodeAddress(newIpInput);
     if (!address) {
-      fleetInputError = 'Enter a node address such as 192.168.1.50 or lumigrid.local.';
+      fleetInputError = 'Enter a node address such as 192.168.1.50 or lumisign-control.local.';
       return;
     }
 
@@ -447,7 +447,7 @@
 </script>
 
 <svelte:head>
-  <title>LumiGrid Operator Console</title>
+  <title>LumiSign Control Operator Console</title>
 </svelte:head>
 
 <div class="overview-page">
@@ -507,7 +507,7 @@
         <div class="add-node-form">
           <input
             type="text"
-            placeholder="Node address (192.168.1.50 or lumigrid.local)"
+            placeholder="Node address (192.168.1.50 or lumisign-control.local)"
             bind:value={newIpInput}
             aria-invalid={fleetInputError ? 'true' : undefined}
             aria-describedby={fleetInputError ? 'fleet-address-error' : undefined}

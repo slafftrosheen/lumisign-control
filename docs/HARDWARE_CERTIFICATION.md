@@ -1,6 +1,6 @@
 # Hardware acceptance workflow
 
-LumiGrid's certification service is an internal engineering acceptance workflow, not third-party regulatory certification.
+LumiSign Control's certification service is an internal engineering acceptance workflow, not third-party regulatory certification.
 
 `CertificationPlan.cpp` defines tests, categories, timeouts, evidence sources and per-profile requirement levels. Some tests require observations or external measurements. Read `/api/v1/certification/plan` rather than reusing an old list.
 
@@ -53,4 +53,4 @@ Exported `reportingFirmwareVersion` and `reportingFirmwareElfSha256` identify th
 
 See [firmware candidate and bench gates](FIRMWARE_RELEASE_CANDIDATE.md) for the current software verification scope and hardware acceptance sequence.
 
-Sources: `LumigridLedNode/components/certification/CertificationPlan.cpp`, `CertificationService.cpp`, `CertificationStore.cpp`, `include/CertificationTypes.hpp`, and `components/factory/FactoryApi.cpp`. See [validation checklist](HARDWARE_VALIDATION.md).
+Sources: `LumiSignControlLedNode/components/certification/CertificationPlan.cpp`, `CertificationService.cpp`, `CertificationStore.cpp`, `include/CertificationTypes.hpp`, and `components/factory/FactoryApi.cpp`. See [validation checklist](HARDWARE_VALIDATION.md).

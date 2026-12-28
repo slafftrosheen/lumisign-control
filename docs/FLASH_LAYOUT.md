@@ -18,7 +18,7 @@ The `littlefs` label has the CSV `spiffs` subtype; the name alone does not estab
 
 Build `factory`. Pre/post-build hooks generate embedded assets and check invariants, partition layout, ELF stack and image budget. `verify_partition_layout.py` checks layout/storage capacity.
 
-An older partition layout requires wired migration. `scripts/migrate_flash_v2.py` verifies artifact headers/table/physical flash, backs up NVS privately, writes bootloader/table/OTA initializer/application, then verifies NVS preservation. Its default build directory is historical; pass the actual fresh build and port from `LumigridLedNode/`:
+An older partition layout requires wired migration. `scripts/migrate_flash_v2.py` verifies artifact headers/table/physical flash, backs up NVS privately, writes bootloader/table/OTA initializer/application, then verifies NVS preservation. Its default build directory is historical; pass the actual fresh build and port from `LumiSignControlLedNode/`:
 
 ```powershell
 python scripts/migrate_flash_v2.py --port COM_PORT --build-dir .pio/build/factory
@@ -44,4 +44,4 @@ See [firmware candidate and bench gates](FIRMWARE_RELEASE_CANDIDATE.md) before h
 
 The web flasher provides build guidance: no verified `latest_builds/manifest.json` release bundle is supplied by this checkout.
 
-Sources: `LumigridLedNode/platformio.ini`, `partitions.factory.csv`, `scripts/pre_build.py`, `scripts/migrate_flash_v2.py`, `components/ota/`, `components/factory/FactoryApi.cpp`.
+Sources: `LumiSignControlLedNode/platformio.ini`, `partitions.factory.csv`, `scripts/pre_build.py`, `scripts/migrate_flash_v2.py`, `components/ota/`, `components/factory/FactoryApi.cpp`.

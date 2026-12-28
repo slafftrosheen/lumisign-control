@@ -42,7 +42,7 @@ export interface FleetNodesResponse {
 }
 
 /**
- * Fetch fleet nodes discovered via mDNS by the connected LumiGrid node.
+ * Fetch fleet nodes discovered via mDNS by the connected LumiSign Control node.
  * Bounded to 32 nodes max on the firmware side.
  */
 export async function getFleetNodes(

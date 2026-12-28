@@ -4,12 +4,12 @@ const a = '192.168.1.50', b = '192.168.1.60';
 const nodeId = (ip: string) => `node-${ip}`;
 const headers = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-API-Key, X-LumiGrid-Node-Id',
+  'Access-Control-Allow-Headers': 'Authorization, Content-Type, X-API-Key, X-LumiSign-Node-Id',
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
 };
 const image = { name: 'lumigrid-application.bin', mimeType: 'application/octet-stream', buffer: Buffer.from([0xe9, 1, 2, 3]) };
 const identity = (ip: string) => ({ id: nodeId(ip), name: `Node ${ip}`, family: 'led-node',
-  model: 'LumiGrid LED Node', hardwareRevision: 'A', firmwareVersion: '1.2.0' });
+  model: 'LumiSign Control LED Node', hardwareRevision: 'A', firmwareVersion: '1.2.0' });
 const ota = (ip: string) => ({ nodeId: nodeId(ip), targetBinding: true, state: 'confirmed',
   runningVersion: '1.2.0', targetVersion: '1.2.0', rolledBack: false,
   runningPartition: 'ota_0', targetPartition: 'ota_0', nextPartition: 'ota_1',
@@ -146,7 +146,7 @@ test('switching nodes cancels a pending upload result, including A to B to A', a
   await requested.promise;
   await page.locator('.node-select').selectOption(b);
   await expect(page.locator('.node-badge')).toContainText(nodeId(b));
-  await expect(page.locator('.ota-panel')).toContainText('Select a LumiGrid application image');
+  await expect(page.locator('.ota-panel')).toContainText('Select a LumiSign Control application image');
   const reads = calls.filter(call => call.ip === a && call.path === '/api/v1/ota/status').length;
   release.release(); await handled.promise;
   await page.clock.fastForward(10000);

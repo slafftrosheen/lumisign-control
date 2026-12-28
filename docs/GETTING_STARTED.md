@@ -1,12 +1,12 @@
 # Getting started
 
-**Mini M1** uses the dedicated `mini-m1` build. A1 is GPIO16, P1 is GPIO23 and GPIO25 HIGH inhibits PWM. See the [M1 bench guide](https://github.com/slafftrosheen/lumigrid/blob/main/LumigridLedNode/MINI_M1.md) and [R2 remote](https://github.com/slafftrosheen/lumigrid/tree/main/R2Remote). Use only matching firmware.
+**Mini M1** uses the dedicated `mini-m1` build. A1 is GPIO16, P1 is GPIO23 and GPIO25 HIGH inhibits PWM. See the [M1 bench guide](https://github.com/slafftrosheen/lumisign-control/blob/main/LumiSignControlLedNode/MINI_M1.md) and [R2 remote](https://github.com/slafftrosheen/lumisign-control/tree/main/R2Remote). Use only matching firmware.
 
 The target is `esp32dev` with **8 MB flash**. Verify the actual board and wiring against [LED node](LED_NODE.md). Begin commissioning with outputs disabled and a small known load.
 
 ## Build
 
-**Rev E requires `pio run -e rev-e`.** Follow the [Rev E installation and Wi-Fi test guide](https://github.com/slafftrosheen/lumigrid/blob/main/LumigridLedNode/REV_E.md) for first programming. The `factory` examples below apply only to earlier 8 + 8 boards. The two profiles use different GPIO assignments.
+**Rev E requires `pio run -e rev-e`.** Follow the [Rev E installation and Wi-Fi test guide](https://github.com/slafftrosheen/lumisign-control/blob/main/LumiSignControlLedNode/REV_E.md) for first programming. The `factory` examples below apply only to earlier 8 + 8 boards. The two profiles use different GPIO assignments.
 
 Install web dependencies first: firmware builds use the embedded asset generator.
 
@@ -14,7 +14,7 @@ Install web dependencies first: firmware builds use the embedded asset generator
 cd firmware-ui
 npm ci
 npm run build:embedded
-cd ../LumigridLedNode
+cd ../LumiSignControlLedNode
 pio run -e factory
 ```
 
@@ -31,7 +31,7 @@ Replace `COM_PORT`. These commands write hardware; they are instructions, not ev
 
 ## First access
 
-1. Read the serial setup banner: `LumiGrid-Setup`, its generated Wi-Fi key and `http://192.168.4.1`.
+1. Read the serial setup banner: `LumiSign-Setup`, its generated Wi-Fi key and `http://192.168.4.1`.
 2. Join that AP with the displayed key. There is no universal production Wi-Fi password or Admin key.
 3. Open the device page and create a permanent Admin Access Key of 16–64 characters. Store it privately.
 4. Configure channels, pixel counts/order, load ratings and supply assignments. Inspect validation results.
@@ -46,4 +46,4 @@ Use the controller's device-hosted page on its network. The external web dashboa
 
 If access fails, check power, serial diagnostics, active Wi-Fi and `/api/v1/auth/status`. A provisioned node requires its configured key. Read [Access](ACCESS.md) before using physical recovery.
 
-Sources: `LumigridLedNode/platformio.ini`, `main/LumigridRuntime.cpp`, `components/auth/AuthManager.cpp`, `components/factory/include/RuntimeServices.hpp`; web `src/lib/api/transport.ts`.
+Sources: `LumiSignControlLedNode/platformio.ini`, `main/LumiSignControlRuntime.cpp`, `components/auth/AuthManager.cpp`, `components/factory/include/RuntimeServices.hpp`; web `src/lib/api/transport.ts`.

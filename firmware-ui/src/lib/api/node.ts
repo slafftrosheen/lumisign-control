@@ -1,5 +1,5 @@
 /**
- * LumiGrid API client for LumiGrid Operator Dashboard.
+ * LumiSign Control API client for LumiSign Control Operator Dashboard.
  * All functions return typed responses; errors throw with a human-readable message.
  */
 

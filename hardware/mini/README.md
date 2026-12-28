@@ -1,4 +1,4 @@
-# LumiGrid Mini · A0 engineering review
+# LumiSign Control Mini · A0 engineering review
 
 Reclame Fabriek · 17 December 2026
 
@@ -6,11 +6,11 @@ Reclame Fabriek · 17 December 2026
 
 ## Mini files
 
-[PCB fabrication and assembly index](../README.md) · [Case drawings and print instructions](cases/README.md) · [M1 firmware](../../LumigridLedNode/MINI_M1.md) · [R2 firmware](../../R2Remote/README.md)
+[PCB fabrication and assembly index](../README.md) · [Case drawings and print instructions](cases/README.md) · [M1 firmware](../../LumiSignControlLedNode/MINI_M1.md) · [R2 firmware](../../R2Remote/README.md)
 
 ![R2 and M1 studies](review.png)
 
-[Offline R2 build](R2/LumiGrid-R2-firmware.zip) and [M1 build](M1/LumiGrid-M1-firmware.zip) are for bench evaluation. P40 is a power board with a gate driver and has no separate firmware. The M1 housing measures 70 × 65 × 41 mm to allow for screws and mounting clearance.
+[Offline R2 build](R2/LumiSign-Control-R2-firmware.zip) and [M1 build](M1/LumiSign-Control-M1-firmware.zip) are for bench evaluation. P40 is a power board with a gate driver and has no separate firmware. The M1 housing measures 70 × 65 × 41 mm to allow for screws and mounting clearance.
 
 Open [the one-page overview](review.pdf) or the individual KiCad 10 projects. Local footprints and 3D models are included. The models are indicative. Use supplier drawings to verify mechanical clearances.
 

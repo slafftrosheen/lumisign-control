@@ -3,7 +3,7 @@ Individual frame bounds are not proof of target stack safety.
 
 app_main: estimated direct-call maximum 9776 bytes
      80 app_main
-   1616 lg::LumigridRuntime::init()
+   1616 lg::LumiSignControlRuntime::init()
      64 lg::LightingRuntime::start()
    1632 lg::SceneManager::init()
      32 lg::ConfigStore::load_scene(unsigned char, lg::SceneConfig&)
@@ -20,9 +20,9 @@ app_main: estimated direct-call maximum 9776 bytes
      48 _Unwind_Find_FDE
      80 search_object
    1616 fde_radixsort
-lg::LumigridRuntime::start(): estimated direct-call maximum 7472 bytes
-    592 lg::LumigridRuntime::start()
-    560 lg::LumigridRuntime::start_network_services()
+lg::LumiSignControlRuntime::start(): estimated direct-call maximum 7472 bytes
+    592 lg::LumiSignControlRuntime::start()
+    560 lg::LumiSignControlRuntime::start_network_services()
    1648 lg::FactoryApi::start(unsigned short, unsigned short, lg::ConfigStore*, lg::LightingRuntime*, lg::Scheduler*, lg::NodeSync*, lg::DmxRouter*, lg::CueRunner*, lg::ShowTransportCoordinator*)
    1376 lg::ConfigStore::load_config(lg::DeviceConfig&)
    1168 lg::ConfigStore::load_config(lg::DeviceConfig&)::{lambda(char const*, lg::DeviceConfig&)#1}::operator()(char const*, lg::DeviceConfig&) const
@@ -34,8 +34,8 @@ lg::LumigridRuntime::start(): estimated direct-call maximum 7472 bytes
      48 _Unwind_Find_FDE
      80 search_object
    1616 fde_radixsort
-lg::LumigridRuntime::start_network_services(): estimated direct-call maximum 6880 bytes
-    560 lg::LumigridRuntime::start_network_services()
+lg::LumiSignControlRuntime::start_network_services(): estimated direct-call maximum 6880 bytes
+    560 lg::LumiSignControlRuntime::start_network_services()
    1648 lg::FactoryApi::start(unsigned short, unsigned short, lg::ConfigStore*, lg::LightingRuntime*, lg::Scheduler*, lg::NodeSync*, lg::DmxRouter*, lg::CueRunner*, lg::ShowTransportCoordinator*)
    1376 lg::ConfigStore::load_config(lg::DeviceConfig&)
    1168 lg::ConfigStore::load_config(lg::DeviceConfig&)::{lambda(char const*, lg::DeviceConfig&)#1}::operator()(char const*, lg::DeviceConfig&) const
@@ -92,14 +92,14 @@ Largest application frames:
  2064 lg::evaluate_scene_references(lg::FactoryApi*, unsigned char)
  1872 lg::(anonymous namespace)::get_info(httpd_req*)
  1744 lg::collect_runtime_snapshot(lg::FactoryApi*, unsigned long)
- 1728 lg::LumigridRuntime::execute_network_apply(lg::NetworkApplyRequest const&)
+ 1728 lg::LumiSignControlRuntime::execute_network_apply(lg::NetworkApplyRequest const&)
  1696 lg::Scheduler::evaluate(lg::Sequence const&, unsigned long long)
  1680 lg::SceneManager::activate_scene_custom(unsigned char, unsigned short, lg::TransitionCurve, unsigned long)
  1648 lg::SceneManager::prepare_manual_transition(unsigned char)
  1648 lg::SceneManager::process_frame(unsigned long)
  1648 lg::FactoryApi::start(unsigned short, unsigned short, lg::ConfigStore*, lg::LightingRuntime*, lg::Scheduler*, lg::NodeSync*, lg::DmxRouter*, lg::CueRunner*, lg::ShowTransportCoordinator*)
  1632 lg::SceneManager::init()
- 1616 lg::LumigridRuntime::init()
+ 1616 lg::LumiSignControlRuntime::init()
  1504 lg::LightingRuntime::reload_device_config()
  1472 lg::ingest_backup_package(httpd_req*, lg::ParsedBackupPackage&, lg::ConfigStore*)
  1472 lg::FactoryApi::ws_broadcast_work(void*)

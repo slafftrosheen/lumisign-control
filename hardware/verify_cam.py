@@ -11,11 +11,11 @@ warnings.filterwarnings("ignore", message=".*G90 header statement found after en
 ROOT = Path(__file__).resolve().parent
 # Width, height, plated and non-plated hole counts.
 BOARDS = {
-    "controller-rev-e/LumiGrid-RevE-JLCPCB.zip": (50, 71, 206, 0),
-    "remote-r10/LumiGrid-R10-JLCPCB.zip": (78, 138, 160, 6),
-    "mini/R2/LumiGrid-R2-JLCPCB.zip": (62, 92, 97, 4),
-    "mini/M1/LumiGrid-M1-JLCPCB.zip": (46, 55, 60, 0),
-    "mini/P40/LumiGrid-P40-JLCPCB.zip": (50, 48, 94, 0),
+    "controller-rev-e/LumiSign-Control-RevE-JLCPCB.zip": (50, 71, 206, 0),
+    "remote-r10/LumiSign-Control-R10-JLCPCB.zip": (78, 138, 160, 6),
+    "mini/R2/LumiSign-Control-R2-JLCPCB.zip": (62, 92, 97, 4),
+    "mini/M1/LumiSign-Control-M1-JLCPCB.zip": (46, 55, 60, 0),
+    "mini/P40/LumiSign-Control-P40-JLCPCB.zip": (50, 48, 94, 0),
 }
 
 def check(path, width, height, pth, npth):

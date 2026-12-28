@@ -1,0 +1,20 @@
+name: LumiSign Control website
+on:
+  push:
+    branches: [main]
+    paths: ['website/**', '.github/workflows/website.yml']
+  pull_request:
+    paths: ['website/**', '.github/workflows/website.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: website
+      - run: php -l website/page.php
+      - run: python3 website/check.py
+      - run: node --check website/site/assets/js/lumisign-control.js
+

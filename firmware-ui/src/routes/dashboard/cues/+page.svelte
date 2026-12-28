@@ -746,7 +746,7 @@
   });
 </script>
 
-<svelte:head><title>Cue Studio — LumiGrid</title></svelte:head>
+<svelte:head><title>Cue Studio — LumiSign Control</title></svelte:head>
 
 <input
   bind:this={importInput}
@@ -770,7 +770,7 @@
   {#if !nodeIp}
     <div class="empty-state">
       <div class="empty-icon">⚠️</div>
-      <p>No device selected. Select a LumiGrid node on the fleet overview to manage cue lists.</p>
+      <p>No device selected. Select a LumiSign Control node on the fleet overview to manage cue lists.</p>
     </div>
   {:else if loading}
     <div class="loading-state">

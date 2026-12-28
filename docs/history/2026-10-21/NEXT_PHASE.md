@@ -1,6 +1,6 @@
 > Historical document preserved on 2026-10-21. Use the [current documentation](../../README.md) for current behavior. Results below apply only to their recorded revision.
 
-# LumiGrid Next Phase — Operator Platform v2
+# LumiSign Control Next Phase — Operator Platform v2
 
 Baseline: `6afdf52876d31d793c1bab4780e311c69c8b0e89`.
 
@@ -131,8 +131,8 @@ All 37 verification items in the LG-036.1 specification are verified:
 29. Embedded dashboard updated to use canonical endpoints and `.lgbak`.
 30. `build:embedded` passing cleanly with updated byte array headers.
 31. `scripts/check_api_surface.py` passing with 0 route-level legacy violations.
-32. `LumigridLedNode/scripts/check_invariants.py` passing with all invariants valid.
-33. `LumigridLedNode/scripts/verify_runtime_math.py` passing all 21 runtime math tests.
+32. `LumiSignControlLedNode/scripts/check_invariants.py` passing with all invariants valid.
+33. `LumiSignControlLedNode/scripts/verify_runtime_math.py` passing all 21 runtime math tests.
 34. Vitest unit test suite passing with 0 failures (35 test files, 347 tests).
 35. `svelte-check` passing with 0 errors and 0 warnings.
 36. Vite production build passing cleanly.

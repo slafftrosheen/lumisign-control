@@ -1,16 +1,16 @@
 > Historical document preserved on 2026-10-21. Use the [current documentation](../../README.md) for current behavior. Results below apply only to their recorded revision.
 
-# LumiGrid Architecture
+# LumiSign Control Architecture
 
 > **Status:** **IMPLEMENTED** (Unless explicitly marked as PLANNED, PARTIALLY IMPLEMENTED, or CONCEPTUAL)
 
-The LumiGrid ecosystem consists of modular nodes designed for robust, real-time lighting control. Currently, the **LED Node** is the canonical implementation and the focus of the system.
+The LumiSign Control ecosystem consists of modular nodes designed for robust, real-time lighting control. Currently, the **LED Node** is the canonical implementation and the focus of the system.
 
 ## High-Level Topology
 
 ```mermaid
 graph TD
-    UI[LumiGrid Lander / Operator UI] -->|HTTP / WebSocket| Node[LED Node]
+    UI[LumiSign Control Lander / Operator UI] -->|HTTP / WebSocket| Node[LED Node]
     Node --> |RMT| LEDs[Addressable LEDs]
     Node --> |I2C| PWM[PCA9685 PWM Drivers]
     Node --> |Art-Net / sACN| DMX[DMX Output]
@@ -19,7 +19,7 @@ graph TD
 ## Internal Node Architecture
 
 ```text
-LumiGrid
+LumiSign Control
 │
 ┌──────────────┴──────────────┐
 │                             │

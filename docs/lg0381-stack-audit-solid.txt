@@ -3,8 +3,8 @@ Exception-unwind paths included. This is not a certified worst-case stack bound.
 
 app_main: 5072 bytes
      80 app_main
-    592 lg::LumigridRuntime::start()
-    560 lg::LumigridRuntime::start_network_services()
+    592 lg::LumiSignControlRuntime::start()
+    560 lg::LumiSignControlRuntime::start_network_services()
      48 lg::NodeSync::start(lg::NodeRole)
      32 lg::NodeSync::reset_config_cache()
    1360 lg::NodeSync::refresh_config_cache()
@@ -19,8 +19,8 @@ app_main: 5072 bytes
      80 search_object
    1616 fde_radixsort
 
-lg::LumigridRuntime::init(): 3984 bytes
-    320 lg::LumigridRuntime::init()
+lg::LumiSignControlRuntime::init(): 3984 bytes
+    320 lg::LumiSignControlRuntime::init()
      48 lg::ConfigStore::init()
     848 lg::ConfigStore::scene_count()
     144 lg::ConfigStore::load_scene(unsigned char, lg::SceneConfig&)
@@ -37,9 +37,9 @@ lg::LumigridRuntime::init(): 3984 bytes
      80 search_object
    1616 fde_radixsort
 
-lg::LumigridRuntime::start(): 4992 bytes
-    592 lg::LumigridRuntime::start()
-    560 lg::LumigridRuntime::start_network_services()
+lg::LumiSignControlRuntime::start(): 4992 bytes
+    592 lg::LumiSignControlRuntime::start()
+    560 lg::LumiSignControlRuntime::start_network_services()
      48 lg::NodeSync::start(lg::NodeRole)
      32 lg::NodeSync::reset_config_cache()
    1360 lg::NodeSync::refresh_config_cache()

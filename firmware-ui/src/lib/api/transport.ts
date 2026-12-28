@@ -30,7 +30,7 @@ export function authHeaders(
 
 export class TransportBlockedError extends Error {
   constructor(public nodeIp: string) {
-    super('Direct local-node access is blocked by this browser context. Open the dashboard directly from a LumiGrid node.');
+    super('Direct local-node access is blocked by this browser context. Open the dashboard directly from a LumiSign Control node.');
     this.name = 'TransportBlockedError';
   }
 }
@@ -45,7 +45,7 @@ export function isBrowserHttpsContext(): boolean {
 }
 
 /**
- * Return canonical HTTP base URL for a LumiGrid node.
+ * Return canonical HTTP base URL for a LumiSign Control node.
  * Current firmware serves plain HTTP. Does not guess HTTPS from dashboard origin.
  */
 export function getNodeHttpBase(address: string): string {
@@ -54,7 +54,7 @@ export function getNodeHttpBase(address: string): string {
 }
 
 /**
- * Return canonical WebSocket URL for a LumiGrid node.
+ * Return canonical WebSocket URL for a LumiSign Control node.
  * Current firmware serves plain WS. Does not guess WSS from dashboard origin.
  */
 export function getNodeWsUrl(address: string, path = '/ws'): string {

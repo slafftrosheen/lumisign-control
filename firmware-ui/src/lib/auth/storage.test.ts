@@ -78,9 +78,9 @@ describe('selected node storage', () => {
 
   it('normalizes operator-entered node addresses without accepting paths', () => {
     expect(normalizeNodeAddress('192.168.1.50')).toBe('192.168.1.50');
-    expect(normalizeNodeAddress(' https://lumigrid.local/ ')).toBe('lumigrid.local');
+    expect(normalizeNodeAddress(' https://lumisign-control.local/ ')).toBe('lumisign-control.local');
     expect(normalizeNodeAddress('10.0.0.4:8080')).toBe('10.0.0.4:8080');
-    expect(normalizeNodeAddress('lumigrid.local/api/v1')).toBeNull();
+    expect(normalizeNodeAddress('lumisign-control.local/api/v1')).toBeNull();
     expect(normalizeNodeAddress('192.168.1.20?x=1')).toBeNull();
     expect(normalizeNodeAddress('   ')).toBeNull();
   });
@@ -160,13 +160,13 @@ describe('selected node storage', () => {
 
     addSavedNode('192.168.1.10', 'Stage Left');
     addSavedNode('192.168.1.20', 'Stage Right');
-    addSavedNode('https://lumigrid.local/', 'Workshop');
+    addSavedNode('https://lumisign-control.local/', 'Workshop');
 
     let nodes = getSavedNodes();
     expect(nodes).toHaveLength(3);
     expect(nodes[0].name).toBe('Stage Left');
     expect(nodes[1].name).toBe('Stage Right');
-    expect(nodes[2]).toMatchObject({ ip: 'lumigrid.local', name: 'Workshop' });
+    expect(nodes[2]).toMatchObject({ ip: 'lumisign-control.local', name: 'Workshop' });
 
     renameSavedNode('192.168.1.10', 'Main Truss');
     nodes = getSavedNodes();
@@ -179,7 +179,7 @@ describe('selected node storage', () => {
     nodes = getSavedNodes();
     expect(nodes).toHaveLength(2);
     expect(nodes[0].ip).toBe('192.168.1.20');
-    expect(nodes[1].ip).toBe('lumigrid.local');
+    expect(nodes[1].ip).toBe('lumisign-control.local');
   });
 });
 

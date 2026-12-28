@@ -90,14 +90,14 @@ describe('recovery & backup/restore contracts (LG-036.1)', () => {
           status: 200,
           headers: {
             'Content-Type': 'application/x-lumigrid-backup',
-            'Content-Disposition': 'attachment; filename="lumigrid-lg-node-01-backup.lgbak"',
+            'Content-Disposition': 'attachment; filename="lumisign-control-lg-node-01-backup.lgbak"',
           },
         });
       });
 
       const res = await downloadBackup('192.168.1.50');
       expect(calledPath).toBe('/api/v1/backup');
-      expect(res.filename).toBe('lumigrid-lg-node-01-backup.lgbak');
+      expect(res.filename).toBe('lumisign-control-lg-node-01-backup.lgbak');
       const text = await res.blob.text();
       expect(text).toBe(rawNdjson);
     });
@@ -139,7 +139,7 @@ describe('recovery & backup/restore contracts (LG-036.1)', () => {
       await saveBackupFile('192.168.1.50', 'immutable-node-999');
 
       expect(createdAnchor).toBeDefined();
-      expect(createdAnchor.download).toBe('lumigrid-immutable-node-999-backup.lgbak');
+      expect(createdAnchor.download).toBe('lumisign-control-immutable-node-999-backup.lgbak');
       expect(createdAnchor.download).not.toContain('192.168.1.50');
     });
   });

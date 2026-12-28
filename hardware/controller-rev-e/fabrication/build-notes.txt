@@ -1,4 +1,4 @@
-LUMIGRID COMPACT / REV E / ENGINEERING SAMPLE
+LumiSign Control COMPACT / REV E / ENGINEERING SAMPLE
 Fabricate only after process review. Use Rev E assembly files.
 
 The profile is the centerline of main-Edge_Cuts.gbr, 50.00 x 71.00 mm.

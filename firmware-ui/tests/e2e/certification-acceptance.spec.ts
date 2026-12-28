@@ -85,7 +85,7 @@ async function fixture(page: Page, waiting = false, override?: Override) {
         schema: 'lumigrid-certification-v1', ...states[ip], state: 'incomplete', stale: true, staleReason: 'Configuration changed',
         reportingFirmwareVersion: 'exporter-v2', reportingFirmwareElfSha256: 'f'.repeat(64),
         startedMs: 12000, completedMs: 18000, testCount: 2, passedCount: 0, failedCount: 1, skippedCount: 0,
-        configFingerprint: 123, projectName: 'LumiGrid',
+        configFingerprint: 123, projectName: 'LumiSign Control',
         tests: states[ip].tests.map(test => ({ ...test, category: test.id.startsWith('BOOT') ? 'BOOT' : 'POWER', requirement: 'required',
           note: test.id === 'POWER-LIMIT-001' ? test.note || 'Method: bench meter; Notes: zero load' : test.note })), burnIn: { durationS: 0 },
       };
@@ -234,7 +234,7 @@ test('report uses uptime and zero evidence, contains its table on mobile, and re
   const downloadEvent = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download JSON' }).click();
   const download = await downloadEvent;
-  expect(download.suggestedFilename()).toBe(`lumigrid-acceptance-node-${a}-cert-${a}.json`);
+  expect(download.suggestedFilename()).toBe(`lumisign-control-acceptance-node-${a}-cert-${a}.json`);
   await page.keyboard.press('Escape'); await expect(dialog).toHaveCount(0); await expect(opener).toBeFocused();
   states[a].tests[1].errorCode = -1;
   states[a].tests[1].note = 'Factory sequence failed';

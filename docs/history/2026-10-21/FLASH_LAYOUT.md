@@ -1,8 +1,8 @@
 > Historical document preserved on 2026-10-21. Use the [current documentation](../../README.md) for current behavior. Results below apply only to their recorded revision.
 
-# LumiGrid production flash layout
+# LumiSign Control production flash layout
 
-LumiGrid production hardware uses 8 MB flash.
+LumiSign Control production hardware uses 8 MB flash.
 
 Partition Layout v2 requires one wired migration from Layout v1.
 It cannot be installed safely using normal OTA.
@@ -34,7 +34,7 @@ must never be committed. A normal `.lgbak` intentionally excludes authentication
 and network secrets.
 
 ```powershell
-Set-Location C:\Users\slavd\lumigrid\LumigridLedNode
+Set-Location C:\Users\slavd\lumigrid\LumiSignControlLedNode
 $env:PLATFORMIO_BUILD_DIR = "$PWD\.pio\build-lg0384"
 & C:\Users\slavd\AppData\Local\Programs\Python\Python312\Scripts\pio.exe run -e factory
 & C:\Users\slavd\AppData\Local\Programs\Python\Python312\python.exe scripts\migrate_flash_v2.py --port COM3

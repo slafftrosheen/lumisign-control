@@ -1,12 +1,12 @@
 # LED node hardware contract
 
-**Mini M1** uses the dedicated `mini-m1` build. A1 is GPIO16, P1 is GPIO23 and GPIO25 HIGH inhibits PWM. See the [M1 bench guide](https://github.com/slafftrosheen/lumigrid/blob/main/LumigridLedNode/MINI_M1.md) and [R2 remote](https://github.com/slafftrosheen/lumigrid/tree/main/R2Remote). Use only matching firmware.
+**Mini M1** uses the dedicated `mini-m1` build. A1 is GPIO16, P1 is GPIO23 and GPIO25 HIGH inhibits PWM. See the [M1 bench guide](https://github.com/slafftrosheen/lumisign-control/blob/main/LumiSignControlLedNode/MINI_M1.md) and [R2 remote](https://github.com/slafftrosheen/lumisign-control/tree/main/R2Remote). Use only matching firmware.
 
 Controller profiles target an ESP32 with 8 MB flash. Check the PCB revision before programming.
 
 ## Compact Rev E
 
-Build with `pio run -e rev-e`. A1–A5 use GPIO16, 4, 17, 18 and 19. P1–P5 use GPIO23, 26, 27, 32 and 33. GPIO25 HIGH inhibits PWM. GPIO21 and GPIO22 remain available for shield I²C. The device retains 16 configuration slots for compatibility. Only indices 0–4 and 8–12 can be enabled. See the [Rev E wiring and assembly files](https://github.com/slafftrosheen/lumigrid/tree/main/hardware/controller-rev-e).
+Build with `pio run -e rev-e`. A1–A5 use GPIO16, 4, 17, 18 and 19. P1–P5 use GPIO23, 26, 27, 32 and 33. GPIO25 HIGH inhibits PWM. GPIO21 and GPIO22 remain available for shield I²C. The device retains 16 configuration slots for compatibility. Only indices 0–4 and 8–12 can be enabled. See the [Rev E wiring and assembly files](https://github.com/slafftrosheen/lumisign-control/tree/main/hardware/controller-rev-e).
 
 ## Earlier 8 + 8 boards
 
@@ -36,4 +36,4 @@ Early board safety holds /OE high and addressable data low. PWM enable depends o
 
 Supply ratings, voltage, wiring, fusing, level conversion and environmental suitability must be established for the actual assembly. Power telemetry is modeled; see [configuration](CONFIGURATION.md).
 
-Sources: `LumigridLedNode/components/board/include/lg_board_pins.hpp`, `board/BoardOutputSafety.cpp`, `config/include/OutputCapabilities.hpp`, `config/include/SignageTypes.hpp`, and `output/`.
+Sources: `LumiSignControlLedNode/components/board/include/lg_board_pins.hpp`, `board/BoardOutputSafety.cpp`, `config/include/OutputCapabilities.hpp`, `config/include/SignageTypes.hpp`, and `output/`.

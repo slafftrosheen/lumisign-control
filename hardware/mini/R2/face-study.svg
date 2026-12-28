@@ -8,7 +8,7 @@
 <rect x="19" y="19" width="642" height="942" rx="55" fill="#22252b" stroke="#15171b" stroke-width="4"/>
 <g font-family="Arial,sans-serif" fill="#f3f5f8" font-weight="bold">
 <path fill="white" d="M92 55h12v12H92z M108 55h12v12h-12z M92 71h12v12H92z M108 71h12v12h-12z"/>
-<text x="132" y="84" font-size="38">LumiGrid</text><text x="586" y="84" font-size="31" text-anchor="end" fill="#c6cbd2">R2</text>
+<text x="132" y="84" font-size="38">LumiSign Control</text><text x="586" y="84" font-size="31" text-anchor="end" fill="#c6cbd2">R2</text>
 <rect x="109" y="94" width="462" height="352" rx="24" fill="#131418" stroke="#414651" stroke-width="3"/>
 <rect x="136" y="117" width="408" height="306" rx="4" fill="#06151d"/>
 <g font-size="23"><text x="159" y="164" letter-spacing="2" fill="#9faebb">M1   /   STUDIO</text>

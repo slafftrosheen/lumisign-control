@@ -4,7 +4,7 @@
 
 > **Status:** **IMPLEMENTED** (Unless explicitly marked as PLANNED, PARTIALLY IMPLEMENTED, or CONCEPTUAL)
 
-LumiGrid employs a robust persistence layer to store the node's settings, scheduling, and effect presets.
+LumiSign Control employs a robust persistence layer to store the node's settings, scheduling, and effect presets.
 
 ## Transactional Persistence
 

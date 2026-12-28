@@ -4,7 +4,7 @@
 
 > **Status:** **IMPLEMENTED** (Unless explicitly marked as PLANNED, PARTIALLY IMPLEMENTED, or CONCEPTUAL)
 
-The LumiGrid ecosystem UI (both the embedded web dashboard and the external SvelteKit lander) shares a single, portable component language.
+The LumiSign Control ecosystem UI (both the embedded web dashboard and the external SvelteKit lander) shares a single, portable component language.
 
 ## Shared Tokens
 

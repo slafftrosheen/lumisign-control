@@ -34,4 +34,4 @@ Model states are `complete`, `partial`, `unknown`; missing ratings are not zero 
 
 Modes: `ap_only`, `sta_only`, `sta_with_ap_fallback`. Apply states: `idle`, `applying`, `waiting_for_network`, `rolling_back`, `failed`. Use `/api/v1/network/config` and `/api/v1/network/status`; preserve recovery access while changing connection details. AP passwords differ from Admin keys.
 
-Sources: `LumigridLedNode/components/config/ConfigStore.cpp`, `ConfigApplyPlan.cpp`, `include/SignageTypes.hpp`, `NetworkSettings.hpp`, `ChannelConfiguration.hpp`, and `components/signage/PowerBudget.cpp`.
+Sources: `LumiSignControlLedNode/components/config/ConfigStore.cpp`, `ConfigApplyPlan.cpp`, `include/SignageTypes.hpp`, `NetworkSettings.hpp`, `ChannelConfiguration.hpp`, and `components/signage/PowerBudget.cpp`.

@@ -4,11 +4,11 @@
     <source>R2.kicad_sch</source>
     <date>2026-12-17T11:13:02</date>
     <tool>Eeschema 10.0.8</tool>
-    <textvar name="PCB_NAME">LumiGrid R2</textvar>
+    <textvar name="PCB_NAME">LumiSign Control R2</textvar>
     <textvar name="PCB_VERSION">A0</textvar>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
-        <title>LumiGrid R2    |    Mini engineering sample</title>
+        <title>LumiSign Control R2    |    Mini engineering sample</title>
         <company>Reclame Fabriek</company>
         <rev>A</rev>
         <date>2026-12-17</date>

@@ -1,10 +1,10 @@
 > Historical document preserved on 2026-10-21. Use the [current documentation](../../README.md) for current behavior. Results below apply only to their recorded revision.
 
-# LumiGrid access reference
+# LumiSign Control access reference
 
 | Situation | Access |
 | --- | --- |
-| First boot | Connect `LumiGrid-Setup`, Wi-Fi password printed on serial console (random per-device), open `http://192.168.4.1`. Create and confirm a new 16–64 character Admin Access Key. |
+| First boot | Connect `LumiSign-Setup`, Wi-Fi password printed on serial console (random per-device), open `http://192.168.4.1`. Create and confirm a new 16–64 character Admin Access Key. |
 | Initial bootstrap | `POST /api/v1/auth/bootstrap` is state-gated: open only on unprovisioned nodes (`bootstrapAllowed == true`). No universal password, no MAC-derived secret. |
 | Normal login | Enter the permanent Node Access Key in the dashboard; the node returns a browser session. |
 | Recovery | Existing permanent keys and deliberate recovery policy apply. No universal setup authentication on provisioned nodes. |

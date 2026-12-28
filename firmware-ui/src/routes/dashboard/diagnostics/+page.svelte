@@ -280,7 +280,7 @@
   });
 </script>
 
-<svelte:head><title>Diagnostics — LumiGrid</title></svelte:head>
+<svelte:head><title>Diagnostics — LumiSign Control</title></svelte:head>
 
 {#if !nodeIp}
   <div class="diag-empty">

@@ -1,10 +1,10 @@
 > Historical document preserved on 2026-10-21. Use the [current documentation](../../README.md) for current behavior. Results below apply only to their recorded revision.
 
-# LumiGrid Roadmap
+# LumiSign Control Roadmap
 
 > **Status:** **PLANNED / CONCEPTUAL**
 
-This document outlines the aspirational ecosystem vision for LumiGrid beyond the current LED Node.
+This document outlines the aspirational ecosystem vision for LumiSign Control beyond the current LED Node.
 
 > [!IMPORTANT]
 > The features and node types listed below are strictly conceptual and do not represent the current `main` branch implementation. Do not design API or UI features against these concepts until they enter active development.

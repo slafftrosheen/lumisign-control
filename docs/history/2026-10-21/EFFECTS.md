@@ -4,7 +4,7 @@
 
 > **Status:** **IMPLEMENTED** (Unless explicitly marked as PLANNED, PARTIALLY IMPLEMENTED, or CONCEPTUAL)
 
-The LumiGrid effect system is a full scene-driven lighting engine capable of multi-layered blending and timeline sequences.
+The LumiSign Control effect system is a full scene-driven lighting engine capable of multi-layered blending and timeline sequences.
 
 ## Scene Model
 

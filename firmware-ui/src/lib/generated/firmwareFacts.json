@@ -12,16 +12,16 @@
     "effects": 24
   },
   "sources": {
-    "addressable": "LumigridLedNode/components/config/include/OutputCapabilities.hpp#kRmtLanes",
-    "pwm": "LumigridLedNode/components/config/include/OutputCapabilities.hpp#kPwmChannels",
-    "pixels": "LumigridLedNode/components/config/include/SignageTypes.hpp#MAX_FIXTURE_PIXELS",
-    "scenes": "LumigridLedNode/components/config/include/SignageTypes.hpp#kMaxPresets",
-    "zones": "LumigridLedNode/components/config/include/Capabilities.hpp#kZones",
-    "layers": "LumigridLedNode/components/config/include/Capabilities.hpp#kLayersPerZone",
-    "timelineSteps": "LumigridLedNode/components/config/include/Capabilities.hpp#kTimelineSteps",
-    "cueLists": "LumigridLedNode/components/config/include/SignageTypes.hpp#kMaxCueLists",
-    "cuesPerList": "LumigridLedNode/components/config/include/SignageTypes.hpp#kMaxCuesPerList",
-    "effects": "LumigridLedNode/components/config/include/SignageTypes.hpp#kSignageEffectCount"
+    "addressable": "LumiSignControlLedNode/components/config/include/OutputCapabilities.hpp#kRmtLanes",
+    "pwm": "LumiSignControlLedNode/components/config/include/OutputCapabilities.hpp#kPwmChannels",
+    "pixels": "LumiSignControlLedNode/components/config/include/SignageTypes.hpp#MAX_FIXTURE_PIXELS",
+    "scenes": "LumiSignControlLedNode/components/config/include/SignageTypes.hpp#kMaxPresets",
+    "zones": "LumiSignControlLedNode/components/config/include/Capabilities.hpp#kZones",
+    "layers": "LumiSignControlLedNode/components/config/include/Capabilities.hpp#kLayersPerZone",
+    "timelineSteps": "LumiSignControlLedNode/components/config/include/Capabilities.hpp#kTimelineSteps",
+    "cueLists": "LumiSignControlLedNode/components/config/include/SignageTypes.hpp#kMaxCueLists",
+    "cuesPerList": "LumiSignControlLedNode/components/config/include/SignageTypes.hpp#kMaxCuesPerList",
+    "effects": "LumiSignControlLedNode/components/config/include/SignageTypes.hpp#kSignageEffectCount"
   },
   "revEOutputs": {
     "addressable": 5,

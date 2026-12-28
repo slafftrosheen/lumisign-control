@@ -1,0 +1,252 @@
+{
+ "seo": {
+  "title": {},
+  "description": {
+   "en": "The Reclame Fabriek Signage Research Department: full-scale 3D printing, decorative coatings and material imitation, next-gen LED neon tubes and in-house LED controllers.",
+   "lv": "Reclame Fabriek izkārtņu izpētes nodaļa: pilna izmēra 3D drukāšana, dekoratīvi pārklājumi un materiālu imitācija, jaunās paaudzes LED neona caurules un pašu izstrādāti LED kontrolleri.",
+   "ru": "Отдел исследований Reclame Fabriek: полноразмерная 3D-печать, декоративные покрытия и имитация материалов, LED-неон нового поколения и собственные LED-контроллеры.",
+   "nl": "De afdeling Signage Research van Reclame Fabriek: 3D-printen op ware grootte, decoratieve coatings en materiaalimitatie, LED-neonbuizen van de nieuwe generatie en eigen LED-controllers.",
+   "de": "Die Forschungsabteilung von Reclame Fabriek: 3D-Druck in Originalgröße, dekorative Beschichtungen und Materialimitationen, LED-Neon der neuen Generation und eigene LED-Controller.",
+   "sv": "Reclame Fabriks avdelning för skyltforskning: 3D-utskrift i full skala, dekorativa beläggningar och materialimitation, LED-neonrör av ny generation och egna LED-styrenheter."
+  }
+ },
+ "head": {
+  "kicker": {
+   "en": "Signage Research Department",
+   "lv": "Izkārtņu izpētes nodaļa",
+   "ru": "Отдел исследований вывесок",
+   "nl": "Afdeling Onderzoek & Ontwikkeling",
+   "de": "Abteilung Forschung & Entwicklung",
+   "sv": "Avdelningen för forskning & utveckling"
+  },
+  "title": {
+   "en": "Prototypes and custom lighting",
+   "lv": "Prototipi un individuāls apgaismojums",
+   "ru": "Прототипы и нестандартная подсветка",
+   "nl": "Prototypes en verlichting op maat",
+   "de": "Prototypen und individuelle Beleuchtung",
+   "sv": "Prototyper och specialbelysning"
+  },
+  "lead": {
+   "en": "We test materials, finishes and lighting before a sign goes into production. Show us the effect you want and where the sign will go.",
+   "lv": "Pirms ražošanas pārbaudām materiālus, apdari un apgaismojumu. Parādiet vēlamo efektu un vietu, kur paredzēts uzstādīt izkārtni.",
+   "ru": "Перед запуском в производство мы проверяем материалы, отделку и подсветку. Покажите, какого эффекта хотите добиться и где будет установлена вывеска.",
+   "nl": "We testen materialen, afwerkingen en verlichting voordat de productie begint. Laat ons het gewenste effect en de montageplek zien.",
+   "de": "Vor der Fertigung testen wir Materialien, Oberflächen und Beleuchtung. Zeigen Sie uns den gewünschten Effekt und den Montageort.",
+   "sv": "Vi testar material, ytbehandling och belysning innan vi börjar tillverka skylten. Visa oss vilken effekt du vill ha och var skylten ska sitta."
+  },
+  "image": "434575192-940810241383816-5151635588363468865-n-1"
+ },
+ "intro": {
+  "title": {
+   "en": "Custom signage development",
+   "lv": "Individuālu izkārtņu izstrāde",
+   "ru": "Разработка вывесок на заказ",
+   "nl": "Ontwikkeling van maatwerkreclame",
+   "de": "Entwicklung individueller Werbeanlagen",
+   "sv": "Utveckling av specialanpassade skyltar"
+  },
+  "body": {
+   "en": "Our Cube team develops signs for restaurants, hotels and offices. When a standard profile won’t fit, we build a sample to check the shape, surface and lighting together.\n\nWe’ve presented this work at trade fairs in Stockholm and Finland.",
+   "lv": "Mūsu Cube komanda izstrādā izkārtnes restorāniem, viesnīcām un birojiem. Ja standarta profils neder, izgatavojam paraugu, lai novērtētu, kā forma un virsma izskatās izvēlētajā apgaismojumā.\n\nŠos darbus esam prezentējuši izstādēs Stokholmā un Somijā.",
+   "ru": "Команда Cube разрабатывает вывески для ресторанов, отелей и офисов. Если стандартный профиль не подходит, мы делаем образец и проверяем, как форма и фактура выглядят при выбранной подсветке.\n\nЭти разработки мы показывали на отраслевых выставках в Стокгольме и Финляндии.",
+   "nl": "Ons Cube-team ontwikkelt reclame voor restaurants, hotels en kantoren. Als een standaardprofiel niet past, maken we een proefmodel om de vorm, afwerking en verlichting samen te beoordelen.\n\nWe hebben dit werk gepresenteerd op vakbeurzen in Stockholm en Finland.",
+   "de": "Unser Cube-Team entwickelt Werbeanlagen für Restaurants, Hotels und Büros. Wenn ein Standardprofil nicht passt, bauen wir ein Muster und prüfen, wie Form, Oberfläche und Beleuchtung zusammenwirken.\n\nDiese Arbeiten haben wir auf Fachmessen in Stockholm und Finnland vorgestellt.",
+   "sv": "Vårt Cube-team utvecklar skyltar för restauranger, hotell och kontor. När en standardprofil inte passar bygger vi en modell för att bedöma hur form, yta och ljus samspelar.\n\nVi har visat arbetet på branschmässor i Stockholm och Finland."
+  },
+  "gallery": [
+   "whatsapp-image-2024-09-27-at-12-12-23",
+   "whatsapp-image-2024-09-13-at-2-25-02-pm",
+   "20231220-1208-bilde3"
+  ]
+ },
+ "materials": {
+  "kicker": {
+   "en": "From idea to reality",
+   "lv": "No idejas līdz realitātei",
+   "ru": "От идеи к реальности",
+   "nl": "Van idee tot werkelijkheid",
+   "de": "Von der Idee zur Realität",
+   "sv": "Från idé till verklighet"
+  },
+  "title": {
+   "en": "Wood, metal and stone effects",
+   "lv": "Koka, metāla un akmens imitācija",
+   "ru": "Имитация дерева, металла и камня",
+   "nl": "Hout-, metaal- en steeneffecten",
+   "de": "Holz-, Metall- und Steinoptik",
+   "sv": "Ytor som efterliknar trä, metall och sten"
+  },
+  "text": {
+   "en": "We reproduce wood grain, polished metal and rough stone on sign surfaces. We select the finish to suit the location and exposure to weather.",
+   "lv": "Uz izkārtnēm atveidojam koka šķiedru rakstu, pulēta metāla spīdumu un raupju akmens faktūru. Apdari izvēlamies atbilstoši uzstādīšanas vietai un laikapstākļiem.",
+   "ru": "Воспроизводим на вывесках рисунок древесины, блеск полированного металла и шероховатую фактуру камня. При выборе покрытия учитываем место установки и погодные условия.",
+   "nl": "We bootsen houtnerf, gepolijst metaal en ruwe steen na. De afwerking stemmen we af op de locatie en de weersinvloeden.",
+   "de": "Wir bilden Holzmaserungen, poliertes Metall und raue Steinoberflächen nach. Die Beschichtung wählen wir passend zum Standort und zur Witterung.",
+   "sv": "Vi återskapar träådring, polerad metall och grova stenytor. Vi väljer ytbehandling efter placering och väderförhållanden."
+  },
+  "items": [
+   {
+    "title": {
+     "en": "3D printing for full-scale production",
+     "lv": "3D druka pilna mēroga ražošanai",
+     "ru": "3D-печать для серийного производства",
+     "nl": "3D-printen voor productie op ware grootte",
+     "de": "3D-Druck für die Serienfertigung",
+     "sv": "3D-utskrift för fullskalig produktion"
+    },
+    "text": {
+     "en": "Our state-of-the-art 3D printing technology at Reclame Fabriek allows us to produce custom components at full scale. What once started as prototyping has evolved into large-scale production, where we bring highly detailed and complex designs to life. This capability is especially useful in crafting intricate logos, lettering and decorative elements for both interior and exterior signage.",
+     "lv": "Mūsu modernā 3D drukas tehnoloģija Reclame Fabriek ļauj izgatavot individuālus komponentus pilnā izmērā. Tas, kas sākās kā prototipēšana, ir izaudzis par liela mēroga ražošanu, kurā īstenojam ļoti detalizētus un sarežģītus dizainus. Tas īpaši noder sarežģītu logotipu, burtu un dekoratīvo elementu izgatavošanā gan iekštelpu, gan āra izkārtnēm.",
+     "ru": "Современная технология 3D-печати в Reclame Fabriek позволяет изготавливать детали на заказ в натуральную величину. То, что начиналось как прототипирование, выросло в крупносерийное производство, где мы воплощаем очень детализированные и сложные проекты. Это особенно ценно при изготовлении сложных логотипов, букв и декоративных элементов для интерьерных и уличных вывесок.",
+     "nl": "Met onze geavanceerde 3D-printtechnologie bij Reclame Fabriek produceren we onderdelen op maat op ware grootte. Wat begon als prototyping is uitgegroeid tot productie op grote schaal, waarin we zeer gedetailleerde en complexe ontwerpen tot leven brengen. Dat is vooral handig voor ingewikkelde logo’s, letters en decoratieve elementen voor signing binnen en buiten.",
+     "de": "Mit unserer hochmodernen 3D-Drucktechnik bei Reclame Fabriek fertigen wir individuelle Bauteile in Originalgröße. Was als Prototypenbau begann, ist zur Serienfertigung gewachsen, in der wir hochdetaillierte, komplexe Entwürfe umsetzen. Besonders wertvoll ist das für filigrane Logos, Schriftzüge und Dekorelemente für Innen- und Außenanlagen.",
+     "sv": "Med vår moderna 3D-utskriftsteknik på Reclame Fabriek tillverkar vi komponenter på beställning i full skala. Det som började som prototyptillverkning har vuxit till storskalig produktion, där vi förverkligar mycket detaljerade och komplexa designer. Det är särskilt användbart för invecklade logotyper, bokstäver och dekorativa element till skyltar inomhus och utomhus."
+    },
+    "icon": "3d-print"
+   },
+   {
+    "title": {
+     "en": "Custom painting and decorative coatings",
+     "lv": "Krāsošana pēc pasūtījuma un dekoratīvie pārklājumi",
+     "ru": "Покраска на заказ и декоративные покрытия",
+     "nl": "Lakwerk op maat en decoratieve coatings",
+     "de": "Individuelle Lackierung und Dekorbeschichtungen",
+     "sv": "Lackering på beställning och dekorativa beläggningar"
+    },
+    "text": {
+     "en": "Our custom painting services at Reclame Fabriek provide any finish imaginable. We specialise in decorative coatings that range from matte, gloss or textured effects to enhance the aesthetic and durability of our signage. These coatings can include protective finishes as well as custom colours, which ensure that our signs remain vibrant and weather-resistant. We can also create material imitations, such as wood, metal and stone finishes, allowing clients to achieve the look they desire without the associated costs or weight.",
+     "lv": "Mūsu individuālās krāsošanas pakalpojumi Reclame Fabriek nodrošina jebkuru iedomājamu apdari. Specializējamies dekoratīvos pārklājumos ar matētu, spīdīgu vai tekstūras efektu, kas uzlabo izkārtņu izskatu un izturību. Pārklājumi var ietvert aizsargapdari un individuālus toņus, lai izkārtnes saglabātu spilgtumu un būtu izturīgas pret laikapstākļiem. Varam radīt arī materiālu imitācijas, piemēram, koka, metāla un akmens apdari, lai klienti iegūtu vēlamo izskatu bez ar to saistītajām izmaksām vai svara.",
+     "ru": "Наша покрасочная служба в Reclame Fabriek выполнит любую отделку, какую только можно представить. Мы специализируемся на декоративных покрытиях с матовым, глянцевым или фактурным эффектом, которые улучшают внешний вид и долговечность вывесок. Покрытия могут быть защитными и в любом цвете, чтобы вывески оставались яркими и устойчивыми к погоде. Мы также делаем имитацию материалов, например дерева, металла и камня, чтобы клиент получил нужный вид без лишних затрат и веса.",
+     "nl": "Onze spuiterij bij Reclame Fabriek levert elke denkbare afwerking. We zijn gespecialiseerd in decoratieve coatings, van mat en glanzend tot structuureffecten, die de uitstraling en duurzaamheid van onze signing verbeteren. Die coatings kunnen beschermend zijn en in elke kleur worden gemaakt, zodat de signing kleurrijk en weerbestendig blijft. We maken ook materiaalimitaties, zoals hout-, metaal- en steenafwerkingen, zodat klanten de gewenste uitstraling krijgen zonder de kosten of het gewicht.",
+     "de": "Unsere Lackiererei bei Reclame Fabriek liefert jede erdenkliche Oberfläche. Wir sind auf dekorative Beschichtungen spezialisiert, von matt und glänzend bis strukturiert, die Optik und Haltbarkeit unserer Anlagen verbessern. Die Beschichtungen können schützend wirken und in jeder Wunschfarbe ausgeführt werden, damit die Anlagen leuchtend und wetterfest bleiben. Außerdem imitieren wir Materialien wie Holz, Metall und Stein, sodass Kunden die gewünschte Optik ohne die damit verbundenen Kosten oder das Gewicht erhalten.",
+     "sv": "Vår lackering på Reclame Fabriek klarar alla tänkbara ytbehandlingar. Vi är specialiserade på dekorativa beläggningar, från matt och blank till strukturerad yta, som förbättrar skyltarnas utseende och hållbarhet. Beläggningarna kan vara skyddande och i valfri kulör, så att skyltarna förblir färgstarka och väderbeständiga. Vi kan också imitera material som trä, metall och sten, så att kunderna får det utseende de vill ha utan kostnaden eller vikten."
+    },
+    "icon": "spray"
+   },
+   {
+    "title": {
+     "en": "Next-gen LED neon tubes",
+     "lv": "Jaunās paaudzes LED neona caurules",
+     "ru": "LED-неон нового поколения",
+     "nl": "LED-neonbuizen van de nieuwe generatie",
+     "de": "LED-Neon der neuen Generation",
+     "sv": "LED-neonrör av nästa generation"
+    },
+    "text": {
+     "en": "We’ve taken traditional neon signage and upgraded it with Next-Gen LED Neon Tubes. These LED solutions offer the same vibrant glow and flexibility as classic neon, but with added durability, energy efficiency and design versatility. They’re perfect for projects requiring intricate designs or long-lasting installations, offering our clients an eye-catching and sustainable alternative to traditional neon.",
+     "lv": "Esam pilnveidojuši tradicionālās neona izkārtnes ar jaunās paaudzes LED neona caurulēm. Šie LED risinājumi nodrošina tādu pašu spilgtu mirdzumu un elastību kā klasiskais neons, bet ar lielāku izturību, energoefektivitāti un dizaina daudzpusību. Tie ir ideāli projektiem ar sarežģītu dizainu vai ilgmūžīgām instalācijām un piedāvā klientiem acīm tīkamu un ilgtspējīgu alternatīvu tradicionālajam neonam.",
+     "ru": "Мы взяли классические неоновые вывески и усовершенствовали их с помощью LED-неоновых трубок нового поколения. Они дают такое же яркое свечение и гибкость, как классический неон, но отличаются большей прочностью, энергоэффективностью и свободой дизайна. Это идеальный выбор для сложных проектов и долговечных установок: эффектная и экологичная альтернатива традиционному неону.",
+     "nl": "We hebben traditionele neonsigning vernieuwd met LED-neonbuizen van de nieuwe generatie. Deze LED-oplossingen bieden dezelfde levendige gloed en flexibiliteit als klassiek neon, maar zijn duurzamer, energiezuiniger en veelzijdiger in ontwerp. Ze zijn ideaal voor ingewikkelde ontwerpen of installaties die lang mee moeten, en bieden onze klanten een opvallend en duurzaam alternatief voor traditioneel neon.",
+     "de": "Wir haben klassische Neonwerbung mit LED-Neonröhren der neuen Generation weiterentwickelt. Diese LED-Lösungen bieten dasselbe lebendige Leuchten und dieselbe Flexibilität wie klassisches Neon, sind aber langlebiger, energieeffizienter und gestalterisch vielseitiger. Sie eignen sich ideal für filigrane Designs und langlebige Installationen und bieten unseren Kunden eine auffällige und nachhaltige Alternative zu herkömmlichem Neon.",
+     "sv": "Vi har tagit den traditionella neonskylten och uppgraderat den med LED-neonrör av nästa generation. LED-lösningarna ger samma livfulla sken och flexibilitet som klassisk neon, men med bättre hållbarhet, energieffektivitet och designfrihet. De passar perfekt för invecklade designer och långlivade installationer och ger våra kunder ett iögonfallande och hållbart alternativ till traditionell neon."
+    },
+    "icon": "neon"
+   },
+   {
+    "title": {
+     "en": "LumiSign Control™",
+     "lv": "LumiSign Control™",
+     "ru": "LumiSign Control™",
+     "nl": "LumiSign Control™",
+     "de": "LumiSign Control™",
+     "sv": "LumiSign Control™"
+    },
+    "text": {
+     "en": "Set the brightness of the letters, switch the halo on separately and save scenes for opening hours or evening use. The controller runs locally.",
+     "lv": "Regulējiet burtu spilgtumu, atsevišķi ieslēdziet aizmugurgaismu un saglabājiet dienas un vakara ainas. Kontrolleris darbojas lokāli.",
+     "ru": "Меняйте яркость букв, отдельно включайте контражур и сохраняйте сценарии для рабочего дня и вечера. Контроллер работает локально.",
+     "nl": "Stel de helderheid van de letters in, schakel de halo apart in en bewaar scènes voor overdag en ’s avonds. De controller werkt lokaal.",
+     "de": "Regeln Sie die Helligkeit der Buchstaben, schalten Sie den Halo separat ein und speichern Sie Szenen für Tag und Abend. Die Steuerung arbeitet lokal.",
+     "sv": "Justera bokstävernas ljusstyrka, tänd bakgrundsljuset separat och spara scener för dagen och kvällen. Styrenheten arbetar lokalt."
+    },
+    "icon": "controller"
+   }
+  ],
+  "tech_title": {
+   "en": "Production techniques",
+   "lv": "Ražošanas metodes",
+   "ru": "Технологии производства",
+   "nl": "Productietechnieken",
+   "de": "Fertigungsverfahren",
+   "sv": "Tillverkningsmetoder"
+  },
+  "tech_text": {
+   "en": "The process depends on the shape, the material and how the light should fall.",
+   "lv": "Ražošanas metodi izvēlamies atkarībā no formas, materiāla un vēlamā gaismas efekta.",
+   "ru": "Выбор технологии зависит от формы, материала и того, как должен распределяться свет.",
+   "nl": "De vorm, het materiaal en de gewenste lichtverdeling bepalen de techniek.",
+   "de": "Form, Material und gewünschte Lichtverteilung bestimmen das Verfahren.",
+   "sv": "Form, material och önskad ljusfördelning avgör vilken metod vi väljer."
+  }
+ },
+ "lumisign-control": {
+  "kicker": {
+   "en": "Made in-house",
+   "lv": "Mūsu pašu izstrāde",
+   "ru": "Собственная разработка",
+   "nl": "Eigen ontwikkeling",
+   "de": "Eigenentwicklung",
+   "sv": "Egen utveckling"
+  },
+  "title": {
+   "en": "LumiSign Control™",
+   "lv": "LumiSign Control™",
+   "ru": "LumiSign Control™",
+   "nl": "LumiSign Control™",
+   "de": "LumiSign Control™",
+   "sv": "LumiSign Control™"
+  },
+  "text": {
+   "en": "Try the storefront simulator to see how Led Node and Led Node Mini control illuminated letters, LED strips and lightboxes.",
+   "lv": "Izmēģiniet skatloga simulatoru un apskatiet, kā Led Node un Led Node Mini vada burtu, LED lentu un gaismas kastu apgaismojumu.",
+   "ru": "Попробуйте на виртуальной витрине управлять подсветкой букв, светодиодными лентами и световыми коробами с помощью Led Node и Led Node Mini.",
+   "nl": "Probeer de etalagesimulator en ontdek hoe Led Node en Led Node Mini verlichte letters, ledstrips en lichtbakken aansturen.",
+   "de": "Testen Sie im Schaufenstersimulator, wie Led Node und Led Node Mini Leuchtbuchstaben, LED-Streifen und Leuchtkästen steuern.",
+   "sv": "Prova skyltfönstersimulatorn och se hur Led Node och Led Node Mini styr ljusbokstäver, LED-lister och ljuslådor."
+  },
+  "button": {
+   "en": "Open the LumiSign Control page",
+   "lv": "Atvērt LumiSign Control lapu",
+   "ru": "Открыть страницу LumiSign Control",
+   "nl": "Open de LumiSign Control-pagina",
+   "de": "LumiSign Control-Seite öffnen",
+   "sv": "Öppna LumiSign Control-sidan"
+  },
+  "url": "/lumisign-control/",
+  "title2": {
+   "en": "Leading the future of signage",
+   "lv": "Izkārtņu nākotnes priekšgalā",
+   "ru": "Во главе будущего вывесок",
+   "nl": "Voorop in de toekomst van signing",
+   "de": "Vorreiter der Werbetechnik von morgen",
+   "sv": "I täten för framtidens skyltar"
+  },
+  "text2": {
+   "en": "The Signage Research Department at Reclame Fabriek isn’t just about delivering beautiful signs; it’s about leading the way in modern signage technology. We’ve combined 3D printing, decorative coatings, custom painting and our in-house developed LED technologies to create signage that sets new standards for design, durability and interaction.\n\nOur journey continues as we explore new materials, fabrication techniques and custom solutions for our clients. With our Next-Gen LED Neon Tubes, advanced LumiSign Control controllers and cutting-edge 3D printing capabilities, Cube is at the forefront of an industry that demands both creativity and technical precision.",
+   "lv": "Izkārtņu izpētes nodaļa Reclame Fabriek nav tikai skaistu izkārtņu piegāde: tā ir mūsdienu izkārtņu tehnoloģiju attīstības priekšgalā. Mēs apvienojam 3D druku, dekoratīvos pārklājumus, individuālu krāsošanu un pašu izstrādātas LED tehnoloģijas, lai radītu izkārtnes, kas nosaka jaunus dizaina, izturības un mijiedarbības standartus.\n\nMūsu ceļš turpinās, pētot jaunus materiālus, izgatavošanas paņēmienus un individuālus risinājumus klientiem. Ar jaunās paaudzes LED neona caurulēm, progresīvajiem LumiSign Control kontrolleriem un modernām 3D drukas iespējām Cube ir nozares priekšgalā, kur nepieciešama gan radošums, gan tehniska precizitāte.",
+   "ru": "Отдел исследований вывесок Reclame Fabriek — это не только красивые вывески, но и лидерство в современных технологиях. Мы объединили 3D-печать, декоративные покрытия, индивидуальную покраску и собственные LED-разработки, чтобы создавать вывески, которые задают новые стандарты дизайна, долговечности и интерактивности.\n\nНаш путь продолжается: мы осваиваем новые материалы, технологии изготовления и индивидуальные решения для клиентов. С LED-неоновыми трубками нового поколения, контроллерами LumiSign Control и передовой 3D-печатью Cube находится в авангарде отрасли, где нужны и творческий подход, и техническая точность.",
+   "nl": "De afdeling Onderzoek & Ontwikkeling van Reclame Fabriek draait niet alleen om mooie signing, maar om voorop lopen in moderne signingtechnologie. We combineren 3D-printen, decoratieve coatings, spuitwerk op maat en zelf ontwikkelde LED-technologie tot signing die nieuwe normen zet voor ontwerp, duurzaamheid en interactie.\n\nOnze reis gaat door: we verkennen nieuwe materialen, productietechnieken en oplossingen op maat voor onze klanten. Met onze LED-neonbuizen van de nieuwe generatie, geavanceerde LumiSign Control-controllers en vooruitstrevende 3D-printmogelijkheden staat Cube aan de top van een branche die zowel creativiteit als technische precisie vraagt.",
+   "de": "Bei der Abteilung Forschung & Entwicklung von Reclame Fabriek geht es nicht nur um schöne Werbeanlagen, sondern darum, die moderne Werbetechnik anzuführen. Wir verbinden 3D-Druck, dekorative Beschichtungen, individuelle Lackierung und selbst entwickelte LED-Technologien zu Anlagen, die neue Maßstäbe für Design, Langlebigkeit und Interaktion setzen.\n\nUnser Weg geht weiter: Wir erkunden neue Materialien, Fertigungstechniken und individuelle Lösungen für unsere Kunden. Mit LED-Neonröhren der neuen Generation, fortschrittlichen LumiSign Control-Controllern und modernstem 3D-Druck steht Cube an der Spitze einer Branche, die Kreativität und technische Präzision gleichermaßen verlangt.",
+   "sv": "Avdelningen för forskning och utveckling på Reclame Fabriek handlar inte bara om att leverera vackra skyltar, utan om att leda utvecklingen inom modern skyltteknik. Vi har kombinerat 3D-utskrift, dekorativa beläggningar, lackering på beställning och egenutvecklad LED-teknik för att skapa skyltar som sätter nya standarder för design, hållbarhet och interaktion.\n\nResan fortsätter när vi utforskar nya material, tillverkningstekniker och lösningar på beställning för våra kunder. Med LED-neonrör av nästa generation, avancerade LumiSign Control-styrenheter och modern 3D-utskrift ligger Cube i framkant i en bransch som kräver både kreativitet och teknisk precision."
+  }
+ },
+ "cta": {
+  "title": {
+   "en": "Need a prototype?",
+   "lv": "Nepieciešams prototips?",
+   "ru": "Нужен прототип?",
+   "nl": "Een prototype nodig?",
+   "de": "Sie brauchen einen Prototyp?",
+   "sv": "Behöver du en prototyp?"
+  },
+  "text": {
+   "en": "Send a sketch, dimensions and a reference photo. We’ll suggest materials and a way to build it.",
+   "lv": "Atsūtiet skici, izmērus un fotoattēlu ar piemēru. Ieteiksim materiālus un izgatavošanas metodi.",
+   "ru": "Пришлите эскиз, размеры и фото примера. Предложим материалы и способ изготовления.",
+   "nl": "Stuur een schets, afmetingen en een voorbeeldfoto. We adviseren u over de materialen en de uitvoering.",
+   "de": "Schicken Sie uns eine Skizze, die Maße und ein Beispielfoto. Wir schlagen Materialien und ein Fertigungsverfahren vor.",
+   "sv": "Skicka en skiss, mått och ett referensfoto. Vi föreslår material och tillverkningsmetod."
+  }
+ }
+}

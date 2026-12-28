@@ -2,7 +2,7 @@
 
 Current transport is legacy synchronous ESP-IDF `driver/i2c.h`, `I2C_NUM_0`, using `i2c_master_write_to_device` and `i2c_master_write_read_device`. New-driver I2C APIs are rejected by the invariant policy.
 
-SDA is GPIO21, SCL GPIO22, address `0x55` (A0/A2/A4 high), active-low /OE GPIO25. LumiGrid exposes eight independent PWM channels P1–P8.
+SDA is GPIO21, SCL GPIO22, address `0x55` (A0/A2/A4 high), active-low /OE GPIO25. LumiSign Control exposes eight independent PWM channels P1–P8.
 
 1. Keep /OE inhibited and loads safely limited while checking board power/wiring.
 2. Build current `factory` and verify expected pin/address constants.
@@ -13,4 +13,4 @@ SDA is GPIO21, SCL GPIO22, address `0x55` (A0/A2/A4 high), active-low /OE GPIO25
 
 I2C acknowledgement proves bus response, not correct duty or load behavior. A register write, host test or old boot log is not current physical acceptance.
 
-Sources: `LumigridLedNode/components/output/Pca9685Driver.cpp`, `OutputController.cpp`, `components/board/BoardOutputSafety.cpp`, `include/lg_board_pins.hpp`, `scripts/check_invariants.py`.
+Sources: `LumiSignControlLedNode/components/output/Pca9685Driver.cpp`, `OutputController.cpp`, `components/board/BoardOutputSafety.cpp`, `include/lg_board_pins.hpp`, `scripts/check_invariants.py`.

@@ -10,7 +10,7 @@ build/
 .svelte-kit/
 static/
 
-# PlatformIO / LumigridLedNode build artifacts
+# PlatformIO / LumiSignControlLedNode build artifacts
 .pio/
 .pioenvs/
 .piolibdeps/

@@ -1,5 +1,5 @@
 /**
- * LumiGrid Recovery Package v4 parser.
+ * LumiSign Control Recovery Package v4 parser.
  *
  * Parses bounded NDJSON (.lgbak) client-side for preflight display ONLY.
  * This does NOT reinterpret the package as a new canonical domain model.

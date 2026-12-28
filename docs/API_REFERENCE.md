@@ -1,6 +1,6 @@
 # HTTP API reference
 
-This inventory is generated from `LumigridLedNode/components/factory/FactoryApi.cpp`.
+This inventory is generated from `LumiSignControlLedNode/components/factory/FactoryApi.cpp`.
 It lists registered methods, routes and handler guards, not guessed endpoints.
 For request/response fields, read the named handler and its matching adapter in
 `firmware-ui/src/lib/api/`. The original detailed reference is retained
@@ -50,7 +50,7 @@ the server response rather than turning every error into a connectivity message.
 OTA is Admin-only, checks image/storage conditions and requires post-reboot
 verification. `GET /api/v1/ota/status` includes `nodeId`, `targetBinding`,
 `runningPartition`, `nextPartition`, `targetPartition` and `maxFirmwareBytes`.
-When `targetBinding` is true, send `X-LumiGrid-Node-Id` with the selected node's
+When `targetBinding` is true, send `X-LumiSign-Node-Id` with the selected node's
 immutable identity; an invalid or mismatched value is rejected before image
 reads or flash writes. Successful full receipts include `nodeId` and
 `targetPartition` alongside the accepted version and command/job IDs.

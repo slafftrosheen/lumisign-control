@@ -29,7 +29,7 @@ describe('config client contract (LG-036.1)', () => {
     checksum: 0x1234ABCD,
     limits: sampleLimits,
     syncTokenSet: true,
-    deviceName: 'lumigrid-node-01',
+    deviceName: 'lumisign-control-node-01',
     activePresetIndex: 0,
     fallbackPresetIndex: 0,
     watchdogTimeoutS: 60,
@@ -55,7 +55,7 @@ describe('config client contract (LG-036.1)', () => {
       const wire: DeviceConfigWire = {
         schema: 2,
         checksum: 0xDEADBEEF,
-        deviceName: 'lumigrid-01',
+        deviceName: 'lumisign-control-01',
         limits: sampleLimits,
         syncTokenSet: true,
       };
@@ -67,7 +67,7 @@ describe('config client contract (LG-036.1)', () => {
 
     it('preserves authoritative limits from firmware', () => {
       const wire: DeviceConfigWire = {
-        deviceName: 'lumigrid-01',
+        deviceName: 'lumisign-control-01',
         checksum: 1234,
         limits: {
           maxPowerMw: 120000,
@@ -86,7 +86,7 @@ describe('config client contract (LG-036.1)', () => {
 
     it('syncToken is not expected from GET (syncTokenSet is boolean)', () => {
       const wire: DeviceConfigWire = {
-        deviceName: 'lumigrid-01',
+        deviceName: 'lumisign-control-01',
         checksum: 5678,
         syncTokenSet: true,
       };

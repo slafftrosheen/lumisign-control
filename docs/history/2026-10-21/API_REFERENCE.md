@@ -1,6 +1,6 @@
 > Historical document preserved on 2026-10-21. Use the [current documentation](../../README.md) for current behavior. Results below apply only to their recorded revision.
 
-# LumiGrid LED Node API
+# LumiSign Control LED Node API
 
 > **Status:** **IMPLEMENTED** (Unless explicitly marked as PLANNED, PARTIALLY IMPLEMENTED, or CONCEPTUAL)
 
@@ -18,7 +18,7 @@ The node strictly enforces memory budgets to ensure ESP32 stability. Clients mus
 
 ## Authentication & Authorization (LG-029)
 
-LumiGrid uses node-authoritative authentication. The node is the sole authority for credentials, session lifecycle, and role assignment.
+LumiSign Control uses node-authoritative authentication. The node is the sole authority for credentials, session lifecycle, and role assignment.
 
 ### Transport Security Limitation
 
@@ -579,7 +579,7 @@ Reconfiguring Wi-Fi is an asynchronous runtime-owned operation:
 
 ## Fleet Discovery, Presence & Immutable Identity (LG-030)
 
-LumiGrid nodes automatically discover peer nodes on the local network via mDNS Zeroconf. The web dashboard connects to a single node, which queries the local subnet and reports the discovered fleet.
+LumiSign Control nodes automatically discover peer nodes on the local network via mDNS Zeroconf. The web dashboard connects to a single node, which queries the local subnet and reports the discovered fleet.
 
 ### Stable Immutable Hostname & Zeroconf Service
 
@@ -657,7 +657,7 @@ Authorization: Bearer <session-token>
 
 ## Canonical Runtime State & API v1 Cutover (LG-031)
 
-LumiGrid control plane maintains **one authoritative runtime-state model**: Schema 3 `RuntimeSnapshot`.
+LumiSign Control control plane maintains **one authoritative runtime-state model**: Schema 3 `RuntimeSnapshot`.
 
 HTTP `GET /api/v1/status` and authenticated WebSocket state streaming (`/ws`) use the **exact same serialized contract**.
 

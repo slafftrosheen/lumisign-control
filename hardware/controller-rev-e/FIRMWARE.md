@@ -1,6 +1,6 @@
 # Rev E firmware contract and test gate
 
-Use the dedicated LumigridLedNode `rev-e` environment and the [installation and bench guide](../../LumigridLedNode/REV_E.md). Do not use factory, test or rollback images built for earlier boards. The host test passed with simulated peripherals. Concurrent operation on hardware still needs measurement.
+Use the dedicated LumiSignControlLedNode `rev-e` environment and the [installation and bench guide](../../LumiSignControlLedNode/REV_E.md). Do not use factory, test or rollback images built for earlier boards. The host test passed with simulated peripherals. Concurrent operation on hardware still needs measurement.
 
 | Peripheral | Channel order | GPIO |
 |---|---|---|

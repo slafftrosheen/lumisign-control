@@ -1,8 +1,8 @@
 {
-  "LumiGrid": {
+  "LumiSign Control": {
     "width": 2240,
     "height": 1600,
-    "alt": "LumiGrid Compact controller and R10 handset in graphite, shown together.",
+    "alt": "LumiSign Control Compact controller and R10 handset in graphite, shown together.",
     "bytes": 150720
   },
   "Compact": {
@@ -26,7 +26,7 @@
   "Face": {
     "width": 2048,
     "height": 1536,
-    "alt": "Front view of the LumiGrid controller and remote.",
+    "alt": "Front view of the LumiSign Control controller and remote.",
     "bytes": 104628
   },
   "Antenna": {

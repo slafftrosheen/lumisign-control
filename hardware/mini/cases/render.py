@@ -1,4 +1,4 @@
-"""LumiGrid presentation scene. Dimensions are mm. bpy 4.5, Python 3.11."""
+"""LumiSign Control presentation scene. Dimensions are mm. bpy 4.5, Python 3.11."""
 from pathlib import Path
 import bpy as b,bmesh, math, json,sys
 from math import sin,cos,pi,radians
@@ -189,7 +189,7 @@ def raster(s,n):
 raster((D/'R2/face-study.svg').read_text(encoding='utf8').replace('68mm','680').replace('98mm','980').replace('0 0 680 980','23 23 634 934').replace('font-family="Arial,sans-serif"','font-family="Arial"'),'R2-print')
 raster("""<svg width="420" height="580" viewBox="0 0 420 580" xmlns="http://www.w3.org/2000/svg"><g font-family="Arial" font-weight="bold" fill="#ecf1f3">
 <g fill="#eaf3ff"><path d="M25 94h16v16H25z M45 94h16v16H45z M25 114h16v16H25z M45 114h16v16H45z"/></g>
-<text x="78" y="130" font-size="46">LumiGrid</text><text x="393" y="128" font-size="33" fill="#ffb356" text-anchor="end">M1</text>
+<text x="78" y="130" font-size="30">LumiSign Control</text><text x="393" y="128" font-size="33" fill="#ffb356" text-anchor="end">M1</text>
 <text x="210" y="35" text-anchor="middle" fill="#ffc670" font-size="24">▲    P1    LOAD −</text>
 <path d="M25 161h370 M25 423h370" stroke="#64717e" stroke-width="2"/>
 <path d="M26 257h49v-57h55v57h56v-57h54v57h57v-57h54v57h42" stroke="#ffb355" stroke-width="10" stroke-linejoin="round" fill="none"/>
@@ -281,4 +281,4 @@ cam.rotation_euler=(Vector((0,0,9))-cam.location).to_track_quat('-Z','Y').to_eul
 cam.data.ortho_scale=203
 S.render.resolution_y=830
 b.ops.file.pack_all()
-b.ops.wm.save_as_mainfile(filepath=str(W/'LumiGrid-Mini.blend'),compress=True)
+b.ops.wm.save_as_mainfile(filepath=str(W/'LumiSign-Control-Mini.blend'),compress=True)

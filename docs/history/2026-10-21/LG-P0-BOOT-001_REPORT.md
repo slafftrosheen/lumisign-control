@@ -4,7 +4,7 @@
 
 ## Crash evidence
 
-The supplied panic ELF SHA256 prefix `0745118e3` matches `LumigridLedNode/.pio/build/test/firmware.elf` exactly: `0745118E3DEBAD320FBA692F09323CDB27D5C8F73FDB3EAA78116E28A039395E`.
+The supplied panic ELF SHA256 prefix `0745118e3` matches `LumiSignControlLedNode/.pio/build/test/firmware.elf` exactly: `0745118E3DEBAD320FBA692F09323CDB27D5C8F73FDB3EAA78116E28A039395E`.
 
 The matching backtrace decodes to:
 
@@ -15,7 +15,7 @@ The matching backtrace decodes to:
 | `0x400ee4d9` | `RenderFrame::RenderFrame()` inlined into `LightingRuntime::LightingRuntime`, `RenderTypes.hpp:38`, `LightingRuntime.cpp:29` |
 | `0x400da8b1` | `test_dmx_source_isolation`, `RuntimeHardeningTests.cpp:314` |
 | `0x400e5e60` | `run_runtime_hardening_tests`, `RuntimeHardeningTests.cpp:7523` |
-| `0x400d8c4b` | `LumigridRuntime::init`, `LumigridRuntime.cpp:526` |
+| `0x400d8c4b` | `LumiSignControlRuntime::init`, `LumiSignControlRuntime.cpp:526` |
 | `0x400d3f6d` | `app_main`, `main.cpp:51` |
 
 This confirms the panic occurred while the boot task was running Item 13.D and constructing the large runtime, with the faulting path entering `RenderFrame`. The fixture sizes are `DmxRouter` 46,760 bytes, `LightingRuntime` 29,768 bytes, `OutputController` 2,936 bytes, and `DeviceConfig` 1,676 bytes. Those four local objects alone require 81,140 bytes, against the unchanged 10,240-byte app task stack. This is the confirmed source-level root cause for the stack corruption; the interrupt PC reflects the later failure while handling a tick after the task stack had been exhausted.
@@ -36,8 +36,8 @@ The current ESP32 diagnostic ELF measured the fixture sizes and the compiler emi
 ## Validation and remaining acceptance
 
 - `check_invariants.py`: passed after the final reserve guard edit.
-- Factory firmware build (`pio run -d LumigridLedNode -e factory`): passed.
-- Dedicated `env:test` build (`pio run -d LumigridLedNode -e test`): passed after the final reserve guard edit. The suite was not flashed or executed on a controller in this session, so Item 13.D's runtime result and device stack watermarks remain unverified.
+- Factory firmware build (`pio run -d LumiSignControlLedNode -e factory`): passed.
+- Dedicated `env:test` build (`pio run -d LumiSignControlLedNode -e test`): passed after the final reserve guard edit. The suite was not flashed or executed on a controller in this session, so Item 13.D's runtime result and device stack watermarks remain unverified.
 - The supplied panic ELF was matched and decoded as described above. The DMX integration result, five physical Ready boots, NVS preservation on hardware, and no-output activation acceptance remain open.
 - PCA9685 electrical bring-up remains open. Keep PWM unavailable and `/OE` HIGH until detection succeeds. Use the bench checklist to capture VDD/ground, SDA/SCL idle voltage and pull-ups, GPIO21/22 routing, `0x55` address straps, and a START/address/ACK-or-NACK/STOP waveform. `ESP_FAIL` alone does not establish the electrical cause.
 

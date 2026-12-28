@@ -87,13 +87,13 @@
   });
 
   const resolvedIdentity = $derived<NodeIdentity>(identity ?? {
-    id: 'Unavailable', name: 'LumiGrid Node', family: 'Unavailable', model: 'Unavailable',
+    id: 'Unavailable', name: 'LumiSign Control Node', family: 'Unavailable', model: 'Unavailable',
     hardwareRevision: 'Unavailable', firmwareVersion: 'Unavailable',
   });
 </script>
 
 <svelte:head>
-  <title>System & Recovery — LumiGrid</title>
+  <title>System & Recovery — LumiSign Control</title>
 </svelte:head>
 
 <div class="system-page">
@@ -114,7 +114,7 @@
 
   <!-- Navigation Tabs -->
   <nav class="system-tabs" aria-label="System sections">
-    <button type="button" class="tab-btn" onclick={() => window.dispatchEvent(new Event('lumigrid:open-access'))}>Access</button>
+    <button type="button" class="tab-btn" onclick={() => window.dispatchEvent(new Event('lumisign-control:open-access'))}>Access</button>
     <button
       type="button"
       class="tab-btn"

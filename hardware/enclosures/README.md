@@ -1,10 +1,10 @@
-# LumiGrid enclosures · mechanical review 02
+# LumiSign Control enclosures · mechanical review 02
 
-![Compact and R10](website/LumiGrid.webp)
+![Compact and R10](website/LumiSign-Control.webp)
 
-[Open the packed Blender scene](LumiGrid.blend) · [Website image pack](LumiGrid-web.zip) · [Controller assembly](cad/E-interfaces.step) · [Handset assembly](cad/R-interfaces.step)
+[Open the packed Blender scene](LumiSign-Control.blend) · [Website image pack](LumiSign-Control-web.zip) · [Controller assembly](cad/E-interfaces.step) · [Handset assembly](cad/R-interfaces.step)
 
-[Prototype STL kit](LumiGrid-prototypes.zip) · [Print quantities and orientation](stl/PRINT.md) · [Tooling review kit](LumiGrid-tooling.zip)
+[Prototype STL kit](LumiSign-Control-prototypes.zip) · [Print quantities and orientation](stl/PRINT.md) · [Tooling review kit](LumiSign-Control-tooling.zip)
 
 **Prototype review only. Hold tool cutting.** Both products use the photographed style of bulkhead cable. The round mounting hole is provisional. Match a sample before ordering fixtures. Neither PCB was changed.
 
@@ -12,7 +12,7 @@
 
 Blender 4.5 LTS, Cycles, metric, one scene unit per mm. Frame 1 shows the pair. Frame 70 switches cameras and separates the parts for inspection. Use the Outliner to isolate either product or a layer, and move each product with its assembly root. Use F12 for the final material appearance. The exploded view illustrates order, without simulating flexible cable motion or screw removal.
 
-[Hero](website/LumiGrid.png) · [Controller](website/Compact.png) · [Handset](website/R10.png) · [Fronts](website/Face.png) · [Antenna detail](website/Antenna.png) · [Inside](website/Boards.png) · [Exploded](website/Exploded.png)
+[Hero](website/LumiSign-Control.png) · [Controller](website/Compact.png) · [Handset](website/R10.png) · [Fronts](website/Face.png) · [Antenna detail](website/Antenna.png) · [Inside](website/Boards.png) · [Exploded](website/Exploded.png)
 
 Use WebP for the site, PNG for the master images. Compact, R10, Face and Exploded have alpha backgrounds. [Dimensions and suggested alternative text](website/images.json). The renders are product concepts. The graphic interface, bought-in components, connector termination, battery, flex folds, feet and cable dress are representative. The board textures and package locations come from the KiCad projects. Use the STEP parts for dimensions. The Blender components use simplified geometry, including the knob interiors, mating threads, board drills and plated contacts.
 
@@ -95,6 +95,6 @@ The STEP interface check tests solid intersections at nominal rest using boundin
 
 1. Run src/placements.py with KiCad 10 Python. Export each PCB F.Silkscreen with kicad-cli pcb export svg using --mode-single --page-size-mode 2 --layers F.Silkscreen --exclude-drawing-sheet and outputs work/E.svg and work/R.svg respectively.
 2. Use build123d 0.13.0 with bd_materials from the cad environment. Run src/shells.py then src/interfaces.py. Review placements and update the mechanical constants when PCB or connector dimensions change. Recheck each blank in cad/mould with cad step dfm, --process molding, --material abs and --pull=-z or --pull=z as above.
-3. With Python 3.11, bpy 4.5.3, numpy 1.26, Pillow 13, resvg-py 0.5 and Windows Segoe UI installed, run src/ink.py and then src/studio.py LumiGrid Boards R10 Compact Antenna Face Exploded. A tilde before a shot name makes a small preview in work. The shell mesh comes from the same solids as the STEP exports.
+3. With Python 3.11, bpy 4.5.3, numpy 1.26, Pillow 13, resvg-py 0.5 and Windows Segoe UI installed, run src/ink.py and then src/studio.py LumiSign Control Boards R10 Compact Antenna Face Exploded. A tilde before a shot name makes a small preview in work. The shell mesh comes from the same solids as the STEP exports.
 4. Run src/stage.py once on the new master to set the inspection view, then src/verify.py and src/web.py. Verify the images visually.
 5. Run src/prototype.py in the CAD environment. Run src/verify_stl.py with trimesh, numpy and manifold3d. Refresh the reports with cad stl dfm using the settings in [PRINT.md](stl/PRINT.md), and save the fit and interface logs. Run src/package.py last. [File hashes](SHA256SUMS) cover the exported assets and reports.

@@ -1,4 +1,4 @@
-LUMIGRID COMPACT / REV E / PCA-FREE FIRST ARTICLE
+LumiSign Control COMPACT / REV E / PCA-FREE FIRST ARTICLE
 
 Use only the Rev E fabrication archive and the Rev E BOM and CPL.
 The JLCPCB preview pair is JLCPCB-BOM.csv and CPL.csv. The LCSC

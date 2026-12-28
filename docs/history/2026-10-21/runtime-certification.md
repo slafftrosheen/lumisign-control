@@ -1,6 +1,6 @@
 > Historical document preserved on 2026-10-21. Use the [current documentation](../../README.md) for current behavior. Results below apply only to their recorded revision.
 
-# LumiGrid Runtime Certification Status
+# LumiSign Control Runtime Certification Status
 
 > **Target Base Commit**: `ea586e39aca19df0d051e2534cf336c73316f582`
 > **Date**: October 2026
@@ -101,9 +101,9 @@
 ## 2. Invariant Detail & Verification Results
 
 ### 2.1 Lifecycle & Shutdown Safety
-- **Synchronous Lifecycle**: `LumigridRuntime::start()` executes synchronous network wait, API startup, mDNS discovery, protocol listeners (Art-Net/sACN), and background services sequentially. Any failure halts progression, executes reverse-order teardown via `rollback_services()`, blackouts outputs, enters `Faulted` state, and returns the error code without crashing the MCU.
+- **Synchronous Lifecycle**: `LumiSignControlRuntime::start()` executes synchronous network wait, API startup, mDNS discovery, protocol listeners (Art-Net/sACN), and background services sequentially. Any failure halts progression, executes reverse-order teardown via `rollback_services()`, blackouts outputs, enters `Faulted` state, and returns the error code without crashing the MCU.
 - **Cooperative Shutdown**: `LightingRuntime::stop()` sets `shutting_down_ = true`, aborts blocking delays, waits for the task to complete via `shutdown_sem_`, and only then safely deletes runtime-owned synchronization primitives.
-- **No Double-Start**: Both `LumigridRuntime` and `LightingRuntime` reject repeated `start()` invocations with `ESP_ERR_INVALID_STATE`. Multiple calls to `stop()` are idempotent.
+- **No Double-Start**: Both `LumiSignControlRuntime` and `LightingRuntime` reject repeated `start()` invocations with `ESP_ERR_INVALID_STATE`. Multiple calls to `stop()` are idempotent.
 
 ### 2.2 Protocol Correctness & Serialization
 - **Art-Net 4 Spec Adherence**: ArtPollReply serialization strictly formats 15-bit Port-Addresses:

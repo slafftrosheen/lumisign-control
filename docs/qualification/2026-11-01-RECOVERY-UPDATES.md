@@ -22,7 +22,7 @@ The harness compiles the full production CueRunner/ShowTransport and the exact c
 
 ## Firmware update continuity
 
-The upload endpoint optionally binds the request to `X-LumiGrid-Node-Id`, rejecting malformed or mismatched identity before reading the application image or writing flash. Full accepted receipts include immutable node ID and target partition. Status advertises `targetBinding: true`, its identity, running/next/target partitions and capacity. No stored OTA schema or signature-provisioning settings change.
+The upload endpoint optionally binds the request to `X-LumiSign-Node-Id`, rejecting malformed or mismatched identity before reading the application image or writing flash. Full accepted receipts include immutable node ID and target partition. Status advertises `targetBinding: true`, its identity, running/next/target partitions and capacity. No stored OTA schema or signature-provisioning settings change.
 
 The dashboard accepts only a complete positive receipt. Non-JSON, partial or malformed successful HTTP responses remain unconfirmed; connection loss does not become synthetic acceptance. A specific update is confirmed only after fresh identity and status match its original node, accepted version and accepted target partition, the running partition is that target, and the node reports confirmed without rollback. An earlier same-version update's status cannot satisfy the new candidate.
 
@@ -90,4 +90,4 @@ No board was flashed or physically measured in this session. Source review, sani
 
 Signed OTA capability already follows the effective build setting and is disabled by default. The roadmap now records the remaining production signing/provisioning work instead of an already resolved advertised-flag mismatch. No signing keys, secure boot or irreversible eFuse settings are provisioned by this batch.
 
-The latest hosted run observed on the source baseline, [41288861129](https://github.com/slafftrosheen/lumigrid/actions/runs/41288861129), ended in `startup_failure` before any jobs or check runs existed. Its cause was unavailable through the connector. Local evidence is separate; the published commit's hosted result must be checked independently.
+The latest hosted run observed on the source baseline, [41288861129](https://github.com/slafftrosheen/lumisign-control/actions/runs/41288861129), ended in `startup_failure` before any jobs or check runs existed. Its cause was unavailable through the connector. Local evidence is separate; the published commit's hosted result must be checked independently.

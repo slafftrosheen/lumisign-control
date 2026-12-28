@@ -82,4 +82,4 @@ This batch provides source review, host regressions, rendered browser checks, ta
 
 Positive budgets cannot fully constrain unknown-rated PWM loads. Brightness scaling cannot remove fixed addressable idle. An unconfirmed I/O operation cannot establish physical consumption. The dashboard therefore presents command estimates and their completeness, not current measurements or a CE result.
 
-The latest hosted run observed on the source baseline, [41286129799](https://github.com/slafftrosheen/lumigrid/actions/runs/41286129799), ended in `startup_failure` before any jobs or check runs existed. The connector did not expose a cause. Local build/test passes above are separate evidence; the newly published commit's hosted result must be checked independently.
+The latest hosted run observed on the source baseline, [41286129799](https://github.com/slafftrosheen/lumisign-control/actions/runs/41286129799), ended in `startup_failure` before any jobs or check runs existed. The connector did not expose a cause. Local build/test passes above are separate evidence; the newly published commit's hosted result must be checked independently.

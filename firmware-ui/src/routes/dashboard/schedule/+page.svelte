@@ -135,7 +135,7 @@
   });
 </script>
 
-<svelte:head><title>Schedule — LumiGrid</title></svelte:head>
+<svelte:head><title>Schedule — LumiSign Control</title></svelte:head>
 
 {#if !nodeIp}
   <p class="loading">No node selected. Add a node IP in the sidebar.</p>

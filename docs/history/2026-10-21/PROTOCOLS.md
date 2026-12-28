@@ -4,7 +4,7 @@
 
 > **Status:** **IMPLEMENTED** (Unless explicitly marked as PLANNED, PARTIALLY IMPLEMENTED, or CONCEPTUAL)
 
-LumiGrid supports multiple networking protocols for integration and synchronization.
+LumiSign Control supports multiple networking protocols for integration and synchronization.
 
 ## WebSocket API
 
@@ -15,14 +15,14 @@ The node serves a WebSocket endpoint at `ws://<ip>/ws`.
 
 ## Transport Responsibilities: HTTP vs WebSocket
 
-LumiGrid strictly separates control mutation from state propagation:
+LumiSign Control strictly separates control mutation from state propagation:
 - **HTTP (`PUT` / `DELETE` / `POST`):** Authoritative transport for state mutations and control leases, including acquiring, updating targets for, renewing (heartbeating), and releasing manual control (`/api/v1/manual`), activating scenes, and controlling Show Transport. HTTP provides synchronous acknowledgement, error status codes (`400`, `401`, `403`, `409`, `503`), and atomic contract negotiation (lease duration, verified acquired channel mask).
 - **WebSocket (`ws://<ip>/ws`):** Strictly read-only event telemetry and state broadcast stream. Transmits periodic node telemetry (`status`, `health`, per-channel arbitration owners, show transport state, and manual lease state).
 - **Manual State Non-Modeling:** Manual control state must **never** be modeled as a command channel or mutated over WebSocket. WebSockets only reflect the authoritative runtime state currently resolved on the hardware node. Clients must never infer control lease ownership from WebSocket broadcast messages; leases are established exclusively through synchronous HTTP responses and reconciled against read-only telemetry.
 
 ## Sync Protocol (UDP port 6455) — NodeSync Protocol v6
 
-The LumiGrid sync protocol ensures frame-accurate, coordinated show playback across multiple nodes using UDP broadcasts on port 6455.
+The LumiSign Control sync protocol ensures frame-accurate, coordinated show playback across multiple nodes using UDP broadcasts on port 6455.
 - **Leader Election:** Nodes in `auto` role elect a leader using priority and MAC address tie-breakers. Explicit `master` and `worker` roles bypass election. Cluster topology truth is evaluated by verifying exactly one active master node (`activeRole === 'master'`).
 - **Packet Structure (76 Bytes Packed):**
   - Header: Magic (`0x4C475359`), `version = 6`, `type` (1=Heartbeat, 2=Ack), `sequence`, `flags`, `reserved`, `global_clock_ms`, `sent_monotonic_ms`, `sender_mac`, `token`.

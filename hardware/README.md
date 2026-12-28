@@ -4,11 +4,11 @@ The four current products use five PCBs. The M1 controller requires both M1 and 
 
 | Product | Board | JLCPCB Gerbers and drills | Assembly BOM | Placement | Assembly pack |
 |---|---|---|---|---|---|
-| Compact | [Rev E](controller-rev-e/) | [Download PCB ZIP](https://raw.githubusercontent.com/slafftrosheen/lumigrid/main/hardware/controller-rev-e/LumiGrid-RevE-JLCPCB.zip) | [BOM](controller-rev-e/assembly/JLCPCB-BOM.csv) | [CPL](controller-rev-e/assembly/CPL.csv) | [ZIP](controller-rev-e/LumiGrid-RevE-assembly.zip) |
-| R10 | [R10](remote-r10/) | [Download PCB ZIP](https://raw.githubusercontent.com/slafftrosheen/lumigrid/main/hardware/remote-r10/LumiGrid-R10-JLCPCB.zip) | [BOM](remote-r10/assembly/JLCPCB-BOM.csv) | [CPL](remote-r10/assembly/CPL.csv) | [ZIP](remote-r10/LumiGrid-R10-assembly.zip) |
-| M1 logic | [M1](mini/M1/) | [Download PCB ZIP](https://raw.githubusercontent.com/slafftrosheen/lumigrid/main/hardware/mini/M1/LumiGrid-M1-JLCPCB.zip) | [BOM](mini/M1/assembly/JLCPCB-BOM.csv) | [CPL](mini/M1/assembly/CPL.csv) | [ZIP](mini/M1/LumiGrid-M1-assembly.zip) |
-| M1 power | [P40](mini/P40/) | [Download PCB ZIP](https://raw.githubusercontent.com/slafftrosheen/lumigrid/main/hardware/mini/P40/LumiGrid-P40-JLCPCB.zip) | [BOM](mini/P40/assembly/JLCPCB-BOM.csv) | [CPL](mini/P40/assembly/CPL.csv) | [ZIP](mini/P40/LumiGrid-P40-assembly.zip) |
-| R2 | [R2](mini/R2/) | [Download PCB ZIP](https://raw.githubusercontent.com/slafftrosheen/lumigrid/main/hardware/mini/R2/LumiGrid-R2-JLCPCB.zip) | [BOM](mini/R2/assembly/JLCPCB-BOM.csv) | [CPL](mini/R2/assembly/CPL.csv) | [ZIP](mini/R2/LumiGrid-R2-assembly.zip) |
+| Compact | [Rev E](controller-rev-e/) | [Download PCB ZIP](https://raw.githubusercontent.com/slafftrosheen/lumigrid/main/hardware/controller-rev-e/LumiSign-Control-RevE-JLCPCB.zip) | [BOM](controller-rev-e/assembly/JLCPCB-BOM.csv) | [CPL](controller-rev-e/assembly/CPL.csv) | [ZIP](controller-rev-e/LumiSign-Control-RevE-assembly.zip) |
+| R10 | [R10](remote-r10/) | [Download PCB ZIP](https://raw.githubusercontent.com/slafftrosheen/lumigrid/main/hardware/remote-r10/LumiSign-Control-R10-JLCPCB.zip) | [BOM](remote-r10/assembly/JLCPCB-BOM.csv) | [CPL](remote-r10/assembly/CPL.csv) | [ZIP](remote-r10/LumiSign-Control-R10-assembly.zip) |
+| M1 logic | [M1](mini/M1/) | [Download PCB ZIP](https://raw.githubusercontent.com/slafftrosheen/lumigrid/main/hardware/mini/M1/LumiSign-Control-M1-JLCPCB.zip) | [BOM](mini/M1/assembly/JLCPCB-BOM.csv) | [CPL](mini/M1/assembly/CPL.csv) | [ZIP](mini/M1/LumiSign-Control-M1-assembly.zip) |
+| M1 power | [P40](mini/P40/) | [Download PCB ZIP](https://raw.githubusercontent.com/slafftrosheen/lumigrid/main/hardware/mini/P40/LumiSign-Control-P40-JLCPCB.zip) | [BOM](mini/P40/assembly/JLCPCB-BOM.csv) | [CPL](mini/P40/assembly/CPL.csv) | [ZIP](mini/P40/LumiSign-Control-P40-assembly.zip) |
+| R2 | [R2](mini/R2/) | [Download PCB ZIP](https://raw.githubusercontent.com/slafftrosheen/lumigrid/main/hardware/mini/R2/LumiSign-Control-R2-JLCPCB.zip) | [BOM](mini/R2/assembly/JLCPCB-BOM.csv) | [CPL](mini/R2/assembly/CPL.csv) | [ZIP](mini/R2/LumiSign-Control-R2-assembly.zip) |
 
 The download links serve the current main branch. Select the unopened file ending in `-JLCPCB.zip` at the PCB upload step. Wait for the preview and verify **four copper layers** and the [board dimensions](ASSEMBLY.md). The assembly ZIP contains the BOM and placement CSVs for the later assembly step. M1 and P40 each need their own upload.
 
@@ -25,8 +25,8 @@ To regenerate just the four newer boards with KiCad 10.0.8 on PATH, run `python 
 
 ## Firmware
 
-- [Compact Rev E](../LumigridLedNode/REV_E.md) uses five A and five P outputs.
-- [M1](../LumigridLedNode/MINI_M1.md) uses A1 and P1. [R2](../R2Remote/README.md) is a separate offline-first bench build with optional unicast control.
+- [Compact Rev E](../LumiSignControlLedNode/REV_E.md) uses five A and five P outputs.
+- [M1](../LumiSignControlLedNode/MINI_M1.md) uses A1 and P1. [R2](../R2Remote/README.md) is a separate offline-first bench build with optional unicast control.
 - R10 has a [hardware interface](remote-r10/README.md#firmware-interface). There is no R10 firmware image in this release. The R2 image is incompatible.
 
 The [Mini engineering review](mini/README.md) explains the 40 A target, independent protection and qualification requirements. No component or case file establishes a continuous-current rating.

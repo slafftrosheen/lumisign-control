@@ -1,10 +1,10 @@
-# LumiGrid R10 · Rev A
+# LumiSign Control R10 · Rev A
 
 **Routed prototype, 16 December 2026.** Open [R10.kicad_pro](R10.kicad_pro) in KiCad 10 with this folder intact. [PCB](R10.kicad_pcb) · [Schematic](R10.kicad_sch) · [Schematic PDF](R10-schematic.pdf) · [BOM](R10-BOM.csv) · [Front](review/R10-front.png) · [Back](review/R10-back.png) · [Face alignment](review/R10-fit.svg)
 
 The board uses the same ESP32-WROOM-32UE-N8 as the Compact Rev E. Use a panel-mount pigtail and compatible external antenna for the [enclosure prototype](../enclosures/README.md). Verify the sample jack and cable before machining. The [PET panel](R10-panel.svg) needs a sample fit check.
 
-[JLCPCB fabrication ZIP](LumiGrid-R10-JLCPCB.zip) · [Assembly BOM](assembly/JLCPCB-BOM.csv) · [CPL](assembly/CPL.csv) · [Assembly instructions](../ASSEMBLY.md)
+[JLCPCB fabrication ZIP](LumiSign-Control-R10-JLCPCB.zip) · [Assembly BOM](assembly/JLCPCB-BOM.csv) · [CPL](assembly/CPL.csv) · [Assembly instructions](../ASSEMBLY.md)
 
 There are 78 fitted components. The LCD, RF kit, overlay, protected pack and knob caps are separate. The 12 test contacts and six mounting holes need no component purchase. The [layout audit](review/R10-placement.csv) uses footprint origins. Upload the assembly CPL with its corrected encoder axes and J3 body center.
 

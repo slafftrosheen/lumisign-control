@@ -4,7 +4,7 @@
 
 **Status**: Implemented & Certified  
 **Scope**: Classic ESP32 (Dual Core Xtensa LX6 @ 240MHz, 8MB SPI Flash)  
-**Document Owner**: LumiGrid Embedded Firmware Architecture Team  
+**Document Owner**: LumiSign Control Embedded Firmware Architecture Team  
 **Predecessor**: [LG-HW-001 — Deterministic Hardware Coexistence Foundation](file:///c:/Users/slavd/lumigrid/docs/LG-HW-001-RMT-WIFI-PCA-COEXISTENCE.md)
 
 ---
@@ -109,7 +109,7 @@ Previously, any initialization failure in `WifiService` (`ESP_ERR_NVS_NO_FREE_PA
 
 In LG-HW-002:
 - `components/storage/NvsRuntime` is the single centralized authority for NVS initialization.
-- Subsystems (`ConfigStore`, `WifiService`, `LumigridRuntime`) call `NvsRuntime::initialise()` idempotently.
+- Subsystems (`ConfigStore`, `WifiService`, `LumiSignControlRuntime`) call `NvsRuntime::initialise()` idempotently.
 - `nvs_flash_erase()` is completely removed from all automated startup sequences.
 - If NVS is corrupted or lacks free pages, `NvsRuntime` sets `destructive_recovery_required_ = true` and logs:
   `STORAGE_NVS init_failed reason=... destructiveRecoveryRequired=1`.

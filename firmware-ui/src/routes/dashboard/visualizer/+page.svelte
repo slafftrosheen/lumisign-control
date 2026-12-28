@@ -217,7 +217,7 @@
   }
 </script>
 
-<svelte:head><title>Live Visualizer — LumiGrid</title></svelte:head>
+<svelte:head><title>Live Visualizer — LumiSign Control</title></svelte:head>
 
 <div class="viz-root">
   <div class="viz-toolbar">

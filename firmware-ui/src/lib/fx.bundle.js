@@ -1,4 +1,4 @@
-// FX & UI helpers for LumiGrid (SvelteKit)
+// FX & UI helpers for LumiSign Control (SvelteKit)
 
 const noop = () => {};
 const cleanupNoop = () => {};

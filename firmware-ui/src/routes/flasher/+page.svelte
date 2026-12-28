@@ -3,12 +3,12 @@
 </script>
 
 <svelte:head>
-  <title>LED Node setup and updates · LumiGrid</title>
-  <meta name="description" content="First-time setup and safe software update guidance for LumiGrid LED Node." />
+  <title>LED Node setup and updates · LumiSign Control</title>
+  <meta name="description" content="First-time setup and safe software update guidance for LumiSign Control LED Node." />
 </svelte:head>
 
 <div class="container section" lang="en">
-  <a href={`${base}/`}>← LumiGrid LED Node</a>
+  <a href={`${base}/`}>← LumiSign Control LED Node</a>
   <p class="eyebrow">INSTALLER INFORMATION</p>
   <h1>LED Node setup and updates</h1>
   <p>This page is for installers and advanced maintenance. A verified one-click installer is not available here. Use the guides to prepare a compatible update and keep saved settings intact.</p>

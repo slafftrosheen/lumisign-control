@@ -3,7 +3,7 @@ const path = require('path');
 
 const DESIGN_DIR = path.join(__dirname, '../design');
 const LANDER_OUT = path.join(__dirname, '../firmware-ui/src/lib/tokens.ts');
-const NODE_OUT = path.join(__dirname, '../LumigridLedNode/main/html/css/tokens.css');
+const NODE_OUT = path.join(__dirname, '../LumiSignControlLedNode/main/html/css/tokens.css');
 
 function loadJson(filename) {
     return JSON.parse(fs.readFileSync(path.join(DESIGN_DIR, filename), 'utf8'));
@@ -58,7 +58,7 @@ ${flattenObj(mergedTokens)}
 }
 `;
 
-// Ensure css directory exists in LumigridLedNode
+// Ensure css directory exists in LumiSignControlLedNode
 const cssDir = path.dirname(NODE_OUT);
 if (!fs.existsSync(cssDir)) {
     fs.mkdirSync(cssDir, { recursive: true });

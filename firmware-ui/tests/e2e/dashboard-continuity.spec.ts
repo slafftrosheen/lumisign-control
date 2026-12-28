@@ -11,7 +11,7 @@ const headers = {
   'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
 };
 const config = (ip: string) => ({ mode: 'sta_with_ap_fallback', ssid: `Venue-${ip === a ? 'A' : 'B'}`,
-  passwordSet: true, apName: `LumiGrid-${ip === a ? 'A' : 'B'}`, apChannel: 6 });
+  passwordSet: true, apName: `LumiSign-${ip === a ? 'A' : 'B'}`, apChannel: 6 });
 const network = (ip: string) => ({ state: 'connected', mode: 'sta_with_ap_fallback', staConnected: true,
   staSsid: config(ip).ssid, staRssi: -52, staIp: ip, apActive: false, apIp: '', retryCount: 0,
   applyState: 'idle', pendingCommandId: null, lastApplyError: null, lastDisconnectReason: 0,

@@ -20,7 +20,7 @@ npm run build
 
 ## Firmware
 
-After web dependencies are installed, from `LumigridLedNode/`:
+After web dependencies are installed, from `LumiSignControlLedNode/`:
 
 ```powershell
 pio run -e factory
@@ -38,8 +38,8 @@ CMake also prepares and verifies the locked managed dependencies. For the exact 
 To exercise the production effect renderer and catalogue API on a host, run from the repository root:
 
 ```powershell
-python LumigridLedNode/scripts/test_effects.py
-python LumigridLedNode/scripts/test_effect_catalog_api.py
+python LumiSignControlLedNode/scripts/test_effects.py
+python LumiSignControlLedNode/scripts/test_effect_catalog_api.py
 ```
 
 The renderer harness requires Python and a C++17 compiler (`g++` by default, or the compiler named by `CXX`). AddressSanitizer and UndefinedBehaviorSanitizer are enabled by default; `--no-sanitize` is available for hosts without those runtimes. It builds the production renderer and catalogue with a minimal GPIO enum stub. The API harness additionally requires a host C compiler (`cc` by default, or `CC`) and the repository's managed cJSON sources. It exercises catalogue responses, palette-ID validation, bounded JSON allocation, and error handling on the host. Host results are separate from a full ESP-IDF/PlatformIO build and physical RGB/RGBW/PWM output validation. Report which commands and sanitizer mode were actually run.

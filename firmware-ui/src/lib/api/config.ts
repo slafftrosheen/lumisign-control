@@ -326,7 +326,7 @@ export function normalizeDeviceConfig(wire: DeviceConfigWire): DeviceConfig {
     limits,
     syncTokenSet: wire.syncTokenSet ?? false,
 
-    deviceName: wire.deviceName || 'lumigrid',
+    deviceName: wire.deviceName || 'lumisign-control',
     serialNumber: wire.serialNumber ?? '',
     hardwareRevision: wire.hardwareRevision ?? 'v1.0',
     siteLabel: wire.siteLabel ?? '',

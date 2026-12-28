@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="LumiGrid OS Node Controller - Configure, operate, and monitor your lighting node in real-time.">
-    <title>LumiGrid OS — Node Controller</title>
+    <meta name="description" content="LumiSign Control Node Controller - Configure, operate, and monitor your lighting node in real-time.">
+    <title>LumiSign Control — Node Controller</title>
     <style>
         /* ═══════════════════════════════════════════════════════
-           LUMIGRID OS — DESIGN SYSTEM (Dark Glassmorphism)
+           LumiSign Control — DESIGN SYSTEM (Dark Glassmorphism)
            ═══════════════════════════════════════════════════════ */
         :root {
             --bg: #050505;
@@ -447,7 +447,7 @@
     </style>
     <script>
         window.lg = window.lg || {
-            connect: function() { console.warn('LumiGrid scripts loading...'); }
+            connect: function() { console.warn('LumiSign Control scripts loading...'); }
         };
     </script>
 </head>
@@ -463,7 +463,7 @@
                 <div class="brand-mark" style="width: 2rem; height: 2rem;">
                     <svg width="18" height="18" viewBox="0 0 22 22" fill="none"><rect x="2" y="2" width="6" height="6" rx="1.5" fill="white"/><rect x="12" y="2" width="6" height="6" rx="1.5" fill="white" opacity=".6"/><rect x="2" y="12" width="6" height="6" rx="1.5" fill="white" opacity=".6"/><rect x="12" y="12" width="6" height="6" rx="1.5" fill="white"/></svg>
                 </div>
-                <p class="eyebrow">LumiGrid Node Operator</p>
+                <p class="eyebrow">LumiSign Control Node Operator</p>
             </div>
             <h1 id="login-title">Make light<br>feel alive.</h1>
             <p class="muted" style="margin-bottom: 1.25rem;">Connect securely to monitor live LED strips, patch DMX universes, and orchestrate scenes.</p>
@@ -476,10 +476,10 @@
             <button id="connect-button" class="button-primary" type="submit" style="width: 100%; margin-top: 1.25rem; min-height: 2.5rem;">Connect to Node</button>
         </form>
         <form id="first-setup" hidden onsubmit="lg.secureNode(); return false;">
-            <h1>Welcome to LumiGrid</h1>
+            <h1>Welcome to LumiSign Control</h1>
             <p>This controller has not been set up yet.</p>
-            <p id="setup-defaults">Wi-Fi: <strong>LumiGrid-Setup</strong><br>Wi-Fi key: (printed on device serial console)<br>Open: http://192.168.4.1</p>
-            <h2>Secure your LumiGrid</h2>
+            <p id="setup-defaults">Wi-Fi: <strong>LumiSign-Setup</strong><br>Wi-Fi key: (printed on device serial console)<br>Open: http://192.168.4.1</p>
+            <h2>Secure your LumiSign Control</h2>
             <p>Create an Admin Access Key (16–64 characters) to secure your node.</p>
             <label for="setup-admin">New Admin Access Key</label>
             <input id="setup-admin" type="password" autocomplete="new-password" minlength="16" maxlength="64" required>
@@ -502,7 +502,7 @@
 <main id="product-app" hidden>
     <div class="app-shell">
         <section id="setup-wizard" hidden>
-            <h2>Setup LumiGrid — Network</h2>
+            <h2>Setup LumiSign Control — Network</h2>
             <p>Your Admin Access Key is configured. Wi-Fi passwords and Node Access Keys are separate.</p>
             <form onsubmit="lg.saveSetupNetwork(); return false;">
                 <label for="setup-ssid">Wi-Fi network name</label>
@@ -529,7 +529,7 @@
                     </div>
                     <div>
                         <div style="display:flex; align-items:center; gap:0.5rem;">
-                            <p class="eyebrow">LumiGrid OS</p>
+                            <p class="eyebrow">LumiSign Control</p>
                             <span id="connection-state" class="online-pill" data-state="connecting" role="status">Connecting</span>
                         </div>
                         <h2 id="experience-node-name">LIGHTING NODE</h2>
@@ -1694,7 +1694,7 @@ window.lg = (() => {
             if (state.token) saveNodeSession();
             await openDashboard(generation);
             if (generation !== connectionGeneration) return;
-            toast('Connected to LumiGrid node.');
+            toast('Connected to LumiSign Control node.');
         } catch (e) {
             if (generation !== connectionGeneration) return;
             const status = e.status || 0;
@@ -3259,7 +3259,7 @@ window.lg = (() => {
             const blob = await operation.request('/api/v1/backup', {}, 'blob', uploadTimeoutMs);
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = 'lumigrid_backup.lgbak';
+            a.href = url; a.download = 'lumisign-control_backup.lgbak';
             a.click(); URL.revokeObjectURL(url);
             toast('Streaming backup (.lgbak) downloaded.');
         } catch (error) { if (operation.current()) toast(error.message, true); }

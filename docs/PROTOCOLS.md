@@ -28,4 +28,4 @@ With MQTT enabled and a broker configured, `MqttService` publishes `<prefix>/sta
 
 The reviewed service does not wire dedicated username/password or certificate provisioning. Do not describe it as a secured cloud fleet service. Validate broker/command integration separately.
 
-Sources: `LumigridLedNode/components/protocols/`, `sync/NodeSync.cpp`, `sync/include/NodeSync.hpp`, `discovery/include/FleetDiscoveryService.hpp`, `network/MqttService.cpp`, and `main/LumigridRuntime.cpp`.
+Sources: `LumiSignControlLedNode/components/protocols/`, `sync/NodeSync.cpp`, `sync/include/NodeSync.hpp`, `discovery/include/FleetDiscoveryService.hpp`, `network/MqttService.cpp`, and `main/LumiSignControlRuntime.cpp`.

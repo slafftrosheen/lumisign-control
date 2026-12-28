@@ -436,7 +436,7 @@
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
-    anchor.download = `lumigrid-acceptance-${report.nodeId}-${report.certificationId}.json`.replace(/[^a-zA-Z0-9._-]/g, '_');
+    anchor.download = `lumisign-control-acceptance-${report.nodeId}-${report.certificationId}.json`.replace(/[^a-zA-Z0-9._-]/g, '_');
     anchor.click(); URL.revokeObjectURL(url);
   }
 
@@ -453,7 +453,7 @@
   onDestroy(() => { disposed = true; ++workspaceGeneration; ++dataEpoch; });
 </script>
 
-<svelte:head><title>LumiGrid | Hardware Acceptance Bench</title></svelte:head>
+<svelte:head><title>LumiSign Control | Hardware Acceptance Bench</title></svelte:head>
 
 <div class="cert-container">
   {#if hasSessionWork || outputReportedActive}
@@ -648,7 +648,7 @@
 {/if}
 
 {#if activeModal === 'report_modal' && reportData}
-  <OperatorDialog open title="LumiGrid Hardware Acceptance Report" description={`Internal test evidence · Session ${reportData.certificationId}`} oncancel={closeDialog}>
+  <OperatorDialog open title="LumiSign Control Hardware Acceptance Report" description={`Internal test evidence · Session ${reportData.certificationId}`} oncancel={closeDialog}>
     <div class="cert-dialog-content cert-report">
       <div class="header-actions"><button type="button" data-dialog-cancel class="cert-btn cert-btn-outline" onclick={closeDialog}>Close</button><button type="button" class="cert-btn cert-btn-outline" onclick={() => window.print()}>Print</button><button type="button" class="cert-btn cert-btn-primary" onclick={downloadReportJson}>Download JSON</button></div>
       <div class="report-meta-table">
