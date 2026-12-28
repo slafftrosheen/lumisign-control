@@ -18,7 +18,10 @@ LIVE = BASE / 'current'
 RELEASES = BASE / 'releases'
 STATE = BASE / 'lumisign'
 SITE_REF = 'release/rf27-lumisign'
-SITE_SHA = '0b461a188de56229c21acd939392f84d2257dc4d'
+SITE_SHA = '2bad6de38296d75dc7df1cd8a4932f5dcc2bfb34'
+LOGO = b'/assets/brand/rf-logo-original-512.png'
+NEW_PROFILES = ('profile-2-neon-ng', 'profile-5s', 'profile-7s', 'profile-7b',
+                'profile-8p', 'profile-9', 'profile-a10-20-30', 'profile-anl', 'retro-circus')
 PRODUCT = 'slafftrosheen/lumisign-control'
 FILES = ('index.php', 'app/core.php', 'admin/schema.php', 'admin/lib.php',
          'app/views.php', 'data/settings.json', 'data/pages/home.json',
@@ -69,10 +72,15 @@ def stage(old, folder, rev, install):
     if install:
         site = fetch('slafftrosheen/RFWS', SITE_REF, SITE_SHA,
                      ['site/'+f for f in FILES]+['site/data/profiles','site/assets/css/site.css',
-                      'site/assets/css/site.min.css', 'site/uploads/rf27-p-*.webp'])/'site'
+                      'site/assets/css/site.min.css'])/'site'
         updates.update({f:(site/f).read_bytes() for f in FILES})
         updates.update({str(f.relative_to(site)):f.read_bytes() for f in (site/'data/profiles').glob('*.json')})
-    shutil.copytree(old, folder, symlinks=True)
+    # Omit withdrawn catalogue images from the new public directory only.
+    def exclude(path, names):
+        if install and Path(path) == old/'public/uploads':
+            return [n for n in names if re.fullmatch(r'rf27-p-[a-z0-9-]+\.webp', n)]
+        return []
+    shutil.copytree(old, folder, symlinks=True, ignore=exclude)
     with zipfile.ZipFile(old/'rfws-app.zip') as before, zipfile.ZipFile(folder/'rfws-app.zip','w',zipfile.ZIP_DEFLATED) as after:
         views = (updates.get('app/views.php') or before.read('app/views.php')).decode()
         require(views.count('const LG_PWM_OK') == 1, 'RFWS integration required')
@@ -94,10 +102,7 @@ def stage(old, folder, rev, install):
     if install:
         for css in ['site.css','site.min.css']:
             write_static(folder,'assets/css/'+css,site/'assets/css'/css)
-        photos = list((site/'uploads').glob('rf27-p-*.webp'))
-        require(len(photos)==45, 'Incomplete profile media')
-        for f in photos:
-            write_static(folder,'uploads/'+f.name,f)
+        require(not list((folder/'public/uploads').glob('rf27-p-*.webp')), 'Unexpected profile imagery')
     for f in (data/'assets').rglob('*'):
         if not f.is_file():
             continue
@@ -112,8 +117,10 @@ def verify(folder):
     tests = [('/',b'Sign Product Range'),('/signage-research/',b'id="led-glass-neon"'),
              ('/product-profiles/',b'profile-7b'),('/profile-4/',b'an-frame'),
              ('/profile-5/',b'GemTrim'),('/profile-8/',b'profile-section'),
-             ('/profile-7b/',b'RAL 7016'),('/profile-anl/',b'rf27-p-anl-1'),
+             ('/profile-7b/',b'RAL 7016'),
              ('/search.json',b'lumisign-control'),('/admin/',b'password'),('/contact/',b'id="quote"')]
+    for slug in NEW_PROFILES:
+        tests.append(('/'+slug+'/',b'class="prod-img"><span class="profile-placeholder"><img src="'+LOGO+b'"'))
     for lang in ('','lv/','nl/','sv/','de/','ru/'):
         tests.append(('/'+lang+'lumisign-control/',b'data-pane="remote"'))
     for path,match in tests:
@@ -124,7 +131,7 @@ def verify(folder):
         res=sp.check_output(['/usr/bin/cgi-fcgi','-bind','-connect','/run/php/rfws.sock'],
                             env=env,stdin=sp.DEVNULL,timeout=30)
         hdr,_,body=res.partition(b'\r\n\r\n')
-        require(match in body and not re.search(b'Status: [45]',hdr) and not re.search(b'lumigrid|cube[ -]led[ -]digi',body,re.I),path)
+        require(match in body and not re.search(b'Status: [45]',hdr) and not re.search(b'lumigrid|cube[ -]led[ -]digi|rf27-p-|concept render',body,re.I),path)
     print(len(tests),'PHP-FPM checks passed', flush=True)
 
 def switch(folder):
@@ -136,7 +143,7 @@ def switch(folder):
 
 def smoke():
     for path,match in [('/lumisign-control/',b'data-pane="effects"'),('/product-profiles/',b'profile-5s'),
-                       ('/uploads/rf27-p-5s-1-400.webp',b'RIFF'),('/assets/lumisign-control/R10.glb',b'glTF')]:
+                       (LOGO.decode(),b'\x89PNG'),('/assets/lumisign-control/R10.glb',b'glTF')]:
         response=sp.check_output(['curl','-fsS','--max-time','15','--resolve','reclamefabriek.eu:443:127.0.0.1','https://reclamefabriek.eu'+path])
         require(match in response,path)
 
@@ -156,7 +163,8 @@ def main():
             switch(RELEASES/(old/'lumisign.previous').read_text().strip())
             return
         if a.action=='install':
-            require(old.name=='20261228-rf27','Base release has changed')
+            require(old.name=='20261228-rf27' or (old/'lumisign.commit').read_text().strip() ==
+                    '408eb1adc18001f40aaaff807b701cf40d918fb0', 'Base release has changed')
         folder=RELEASES/('lumisign-'+a.revision[:12]+'-'+os.urandom(3).hex())
         stage(old,folder,a.revision,a.action=='install')
         verify(folder)
