@@ -18,7 +18,10 @@ LIVE = BASE / 'current'
 RELEASES = BASE / 'releases'
 STATE = BASE / 'lumisign'
 SITE_REF = 'release/rf27-lumisign'
-SITE_SHA = '2bad6de38296d75dc7df1cd8a4932f5dcc2bfb34'
+SITE_SHA = '7ad6d2afcaa0e61136c1bd474eb07c4e467200df'
+TYPE_FILES = ('assets/css/fonts.css', 'assets/fonts/OFL-Sofia-Sans.txt',
+              'assets/fonts/sofia-sans-cyrillic-wght-normal.woff2',
+              'assets/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2')
 LOGO = b'/assets/brand/rf-logo-original-512.png'
 NEW_PROFILES = ('profile-2-neon-ng', 'profile-5s', 'profile-7s', 'profile-7b',
                 'profile-8p', 'profile-9', 'profile-a10-20-30', 'profile-anl', 'retro-circus')
@@ -71,7 +74,7 @@ def stage(old, folder, rev, install):
     require(module.startswith('<?php\nconst LG_PWM_OK') and 'function page_lumisign_control()' in module, 'Incomplete template')
     if install:
         site = fetch('slafftrosheen/RFWS', SITE_REF, SITE_SHA,
-                     ['site/'+f for f in FILES]+['site/data/profiles','site/assets/css/site.css',
+                     ['site/'+f for f in FILES + TYPE_FILES]+['site/data/profiles','site/assets/css/site.css',
                       'site/assets/css/site.min.css'])/'site'
         updates.update({f:(site/f).read_bytes() for f in FILES})
         updates.update({str(f.relative_to(site)):f.read_bytes() for f in (site/'data/profiles').glob('*.json')})
@@ -100,8 +103,10 @@ def stage(old, folder, rev, install):
         os.chown(folder/f,0,grp.getgrnam('rfws').gr_gid)
         (folder/f).chmod(0o640)
     if install:
-        for css in ['site.css','site.min.css']:
-            write_static(folder,'assets/css/'+css,site/'assets/css'/css)
+        for rel in ('assets/css/site.css','assets/css/site.min.css') + TYPE_FILES:
+            if rel.endswith('.woff2'):
+                require((site/rel).read_bytes()[:4] == b'wOF2', 'Invalid font')
+            write_static(folder, rel, site/rel)
         require(not list((folder/'public/uploads').glob('rf27-p-*.webp')), 'Unexpected profile imagery')
     for f in (data/'assets').rglob('*'):
         if not f.is_file():
@@ -119,6 +124,7 @@ def verify(folder):
              ('/profile-5/',b'GemTrim'),('/profile-8/',b'profile-section'),
              ('/profile-7b/',b'RAL 7016'),
              ('/search.json',b'lumisign-control'),('/admin/',b'password'),('/contact/',b'id="quote"')]
+    tests.append(('/ru/product-profiles/', b'sofia-sans-condensed-cyrillic-wght-normal.woff2'))
     for slug in NEW_PROFILES:
         tests.append(('/'+slug+'/',b'class="prod-img"><span class="profile-placeholder"><img src="'+LOGO+b'"'))
     for lang in ('','lv/','nl/','sv/','de/','ru/'):
@@ -143,7 +149,8 @@ def switch(folder):
 
 def smoke():
     for path,match in [('/lumisign-control/',b'data-pane="effects"'),('/product-profiles/',b'profile-5s'),
-                       (LOGO.decode(),b'\x89PNG'),('/assets/lumisign-control/R10.glb',b'glTF')]:
+                       (LOGO.decode(),b'\x89PNG'),('/assets/lumisign-control/R10.glb',b'glTF'),
+                       ('/'+TYPE_FILES[2],b'wOF2'),('/'+TYPE_FILES[3],b'wOF2')]:
         response=sp.check_output(['curl','-fsS','--max-time','15','--resolve','reclamefabriek.eu:443:127.0.0.1','https://reclamefabriek.eu'+path])
         require(match in response,path)
 
@@ -164,7 +171,7 @@ def main():
             return
         if a.action=='install':
             require(old.name=='20261228-rf27' or (old/'lumisign.commit').read_text().strip() ==
-                    '408eb1adc18001f40aaaff807b701cf40d918fb0', 'Base release has changed')
+                    '1445afb766fb6e912f40326ab8a4d4739e5ee04e', 'Base release has changed')
         folder=RELEASES/('lumisign-'+a.revision[:12]+'-'+os.urandom(3).hex())
         stage(old,folder,a.revision,a.action=='install')
         verify(folder)
