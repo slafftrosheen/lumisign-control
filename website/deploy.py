@@ -18,22 +18,26 @@ LIVE = BASE / 'current'
 RELEASES = BASE / 'releases'
 STATE = BASE / 'lumisign'
 SITE_REF = 'release/rf27-lumisign'
-SITE_SHA = '588e788bbee5d78fa963115d5f63979fa94a5457'
+SITE_SHA = '30a671c524d7ed98e8509986a9c281447656483a'
 TYPE_FILES = ('assets/css/fonts.css', 'assets/fonts/OFL-Sofia-Sans.txt',
               'assets/fonts/sofia-sans-cyrillic-wght-normal.woff2',
               'assets/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2')
 LOGO = b'/assets/brand/rf-logo-original-512.png'
-PLACEHOLDERS = ('profile-2-neon-ng', 'profile-9', 'profile-a10-20-30', 'retro-circus')
-# Only the 12 supplied photos, never the withdrawn concept art.
-PHOTO_IDS = {'5s': (1, 2, 4, 3, 5), '7s': (2, 1), '7b': (1, 2), '8p': (1, 2), 'anl': (1,)}
+PLACEHOLDERS = ('profile-9', 'profile-a10-20-30', 'retro-circus')
+# Only approved photographs. Unnumbered concept files stay excluded.
+PHOTO_IDS = {'5s': (1, 2, 4, 3, 5), '7s': (2, 1), '7b': (1, 2), '8p': (1, 2), 'anl': (1,),
+             '2-neon-ng': tuple(range(1, 22))}
+NEON_SIZES = {8: 1440, 9: 1440, 13: 903, 14: 1440, 15: 1440}
 PHOTO_FILES = tuple(f'uploads/rf27-p-{key}-{n}-{size}.webp'
                     for key, ids in PHOTO_IDS.items() for n in ids
                     for size in (400, 800, {'5s': 1600, '7s': 1448, '7b': 1448,
-                                            '8p': 1600 if n == 1 else 1590, 'anl': 1086}[key]))
+                                            '8p': 1600 if n == 1 else 1590, 'anl': 1086,
+                                            '2-neon-ng': NEON_SIZES.get(n, 1600)}[key]))
+DETAIL_FILES = ('uploads/rf27-neon-detail-400.webp', 'uploads/rf27-neon-detail-614.webp')
 PRODUCT = 'slafftrosheen/lumisign-control'
 FILES = ('index.php', 'app/core.php', 'admin/schema.php', 'admin/lib.php',
          'app/views.php', 'data/settings.json', 'data/pages/home.json',
-         'data/pages/product-profiles.json', 'data/media.json', 'data/ui.json',
+         'data/pages/product-profiles.json', 'data/pages/led-glass-neon.json', 'data/media.json', 'data/ui.json',
          'data/redirects.json')
 PRODUCT_PAGES = ('data/pages/lumisign-control.json', 'data/pages/signage-research.json')
 
@@ -79,7 +83,7 @@ def stage(old, folder, rev, install):
     require(module.startswith('<?php\nconst LG_PWM_OK') and 'function page_lumisign_control()' in module, 'Incomplete template')
     if install:
         site = fetch('slafftrosheen/RFWS', SITE_REF, SITE_SHA,
-                     ['site/'+f for f in FILES + TYPE_FILES + PHOTO_FILES]+['site/data/profiles','site/assets/css/site.css',
+                     ['site/'+f for f in FILES + TYPE_FILES + PHOTO_FILES + DETAIL_FILES]+['site/data/profiles','site/assets/css/site.css',
                       'site/assets/css/site.min.css','site/assets/css/admin-mobile.css'])/'site'
         updates.update({f:(site/f).read_bytes() for f in FILES})
         updates.update({str(f.relative_to(site)):f.read_bytes() for f in (site/'data/profiles').glob('*.json')})
@@ -112,11 +116,12 @@ def stage(old, folder, rev, install):
             if rel.endswith('.woff2'):
                 require((site/rel).read_bytes()[:4] == b'wOF2', 'Invalid font')
             write_static(folder, rel, site/rel)
-        for rel in PHOTO_FILES:
+        for rel in PHOTO_FILES + DETAIL_FILES:
             with (site/rel).open('rb') as photo:
                 require(photo.read(12)[8:] == b'WEBP', 'Invalid profile photo')
             write_static(folder, rel, site/rel)
-        require(len(list((folder/'public/uploads').glob('rf27-p-*.webp'))) == 36, 'Unexpected profile imagery')
+        actual = {f.name for f in (folder/'public/uploads').glob('rf27-p-*.webp')}
+        require(actual == {Path(f).name for f in PHOTO_FILES}, 'Unexpected profile imagery')
     for f in (data/'assets').rglob('*'):
         if not f.is_file():
             continue
@@ -144,6 +149,10 @@ def verify(folder):
         tests.append(('/'+slug+'/',b'class="prod-img"><span class="profile-placeholder"><img src="'+LOGO+b'"'))
     for lang in ('','lv/','nl/','sv/','de/','ru/'):
         tests.append(('/'+lang+'lumisign-control/',b'data-pane="remote"'))
+        tests.append(('/'+lang+'led-glass-neon/', b'rf27-neon-detail-614.webp'))
+    tests.append(('/led-glass-neon/', b'Cube Laboratory'))
+    tests.append(('/', b'aria-current="page">Home</a>'))
+    allowed = {Path(f).name.encode() for f in PHOTO_FILES}
     for path,match in tests:
         env = dict(SCRIPT_FILENAME=str(folder/'entry.php'),REQUEST_METHOD='GET',SCRIPT_NAME='/entry.php',
                    SERVER_NAME='reclamefabriek.eu',HTTP_HOST='reclamefabriek.eu',SERVER_PORT='443',
@@ -152,7 +161,8 @@ def verify(folder):
         res=sp.check_output(['/usr/bin/cgi-fcgi','-bind','-connect','/run/php/rfws.sock'],
                             env=env,stdin=sp.DEVNULL,timeout=30)
         hdr,_,body=res.partition(b'\r\n\r\n')
-        require(match in body and not re.search(b'Status: [45]',hdr) and not re.search(b'lumigrid|cube[ -]led[ -]digi|rf27-p-(?!(?:5s|7s|7b|8p|anl)-[1-5])|concept render',body,re.I),path)
+        require(set(re.findall(rb'rf27-p-[a-z0-9-]+\.webp', body)) <= allowed, path)
+        require(match in body and not re.search(b'Status: [45]',hdr) and not re.search(b'lumigrid|cube[ -]led[ -]digi|concept render',body,re.I),path)
     print(len(tests),'PHP-FPM checks passed', flush=True)
 
 def switch(folder):
@@ -166,6 +176,8 @@ def smoke():
     for path,match in [('/lumisign-control/',b'data-pane="effects"'),('/product-profiles/',b'profile-5s'),
                        (LOGO.decode(),b'\x89PNG'),('/assets/lumisign-control/R10.glb',b'glTF'),
                        ('/assets/css/admin-mobile.css',b'.ltabs'),
+                       ('/led-glass-neon/', b'Cube Laboratory'), ('/'+DETAIL_FILES[-1], b'RIFF'),
+                       ('/uploads/rf27-p-2-neon-ng-1-800.webp', b'RIFF'),
                        ('/'+PHOTO_FILES[0],b'RIFF'), ('/ru/',b'class="lang-flag"'),
                        ('/'+TYPE_FILES[2],b'wOF2'),('/'+TYPE_FILES[3],b'wOF2')]:
         response=sp.check_output(['curl','-fsS','--max-time','15','--resolve','reclamefabriek.eu:443:127.0.0.1','https://reclamefabriek.eu'+path])
@@ -188,7 +200,7 @@ def main():
             return
         if a.action=='install':
             require((old/'lumisign.commit').read_text().strip() ==
-                    '1537ccac229cd7255da29377b63007a60871f965', 'Base release has changed')
+                    '70057c9b78bb0d678c2cb1a50e5bf2e146af6c3e', 'Base release has changed')
         folder=RELEASES/('lumisign-'+a.revision[:12]+'-'+os.urandom(3).hex())
         stage(old,folder,a.revision,a.action=='install')
         verify(folder)
