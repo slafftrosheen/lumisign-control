@@ -18,13 +18,18 @@ LIVE = BASE / 'current'
 RELEASES = BASE / 'releases'
 STATE = BASE / 'lumisign'
 SITE_REF = 'release/rf27-lumisign'
-SITE_SHA = '7ad6d2afcaa0e61136c1bd474eb07c4e467200df'
+SITE_SHA = 'afb704210b103ba546fea8ee1840785d8a2e51a8'
 TYPE_FILES = ('assets/css/fonts.css', 'assets/fonts/OFL-Sofia-Sans.txt',
               'assets/fonts/sofia-sans-cyrillic-wght-normal.woff2',
               'assets/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2')
 LOGO = b'/assets/brand/rf-logo-original-512.png'
-NEW_PROFILES = ('profile-2-neon-ng', 'profile-5s', 'profile-7s', 'profile-7b',
-                'profile-8p', 'profile-9', 'profile-a10-20-30', 'profile-anl', 'retro-circus')
+PLACEHOLDERS = ('profile-2-neon-ng', 'profile-9', 'profile-a10-20-30', 'retro-circus')
+# Only the 12 supplied photos, never the withdrawn concept art.
+PHOTO_IDS = {'5s': (1, 2, 4, 3, 5), '7s': (2, 1), '7b': (1, 2), '8p': (1, 2), 'anl': (1,)}
+PHOTO_FILES = tuple(f'uploads/rf27-p-{key}-{n}-{size}.webp'
+                    for key, ids in PHOTO_IDS.items() for n in ids
+                    for size in (400, 800, {'5s': 1600, '7s': 1448, '7b': 1448,
+                                            '8p': 1600 if n == 1 else 1590, 'anl': 1086}[key]))
 PRODUCT = 'slafftrosheen/lumisign-control'
 FILES = ('index.php', 'app/core.php', 'admin/schema.php', 'admin/lib.php',
          'app/views.php', 'data/settings.json', 'data/pages/home.json',
@@ -74,7 +79,7 @@ def stage(old, folder, rev, install):
     require(module.startswith('<?php\nconst LG_PWM_OK') and 'function page_lumisign_control()' in module, 'Incomplete template')
     if install:
         site = fetch('slafftrosheen/RFWS', SITE_REF, SITE_SHA,
-                     ['site/'+f for f in FILES + TYPE_FILES]+['site/data/profiles','site/assets/css/site.css',
+                     ['site/'+f for f in FILES + TYPE_FILES + PHOTO_FILES]+['site/data/profiles','site/assets/css/site.css',
                       'site/assets/css/site.min.css'])/'site'
         updates.update({f:(site/f).read_bytes() for f in FILES})
         updates.update({str(f.relative_to(site)):f.read_bytes() for f in (site/'data/profiles').glob('*.json')})
@@ -107,7 +112,11 @@ def stage(old, folder, rev, install):
             if rel.endswith('.woff2'):
                 require((site/rel).read_bytes()[:4] == b'wOF2', 'Invalid font')
             write_static(folder, rel, site/rel)
-        require(not list((folder/'public/uploads').glob('rf27-p-*.webp')), 'Unexpected profile imagery')
+        for rel in PHOTO_FILES:
+            with (site/rel).open('rb') as photo:
+                require(photo.read(12)[8:] == b'WEBP', 'Invalid profile photo')
+            write_static(folder, rel, site/rel)
+        require(len(list((folder/'public/uploads').glob('rf27-p-*.webp'))) == 36, 'Unexpected profile imagery')
     for f in (data/'assets').rglob('*'):
         if not f.is_file():
             continue
@@ -125,7 +134,13 @@ def verify(folder):
              ('/profile-7b/',b'RAL 7016'),
              ('/search.json',b'lumisign-control'),('/admin/',b'password'),('/contact/',b'id="quote"')]
     tests.append(('/ru/product-profiles/', b'sofia-sans-condensed-cyrillic-wght-normal.woff2'))
-    for slug in NEW_PROFILES:
+    tests += [('/', b'CNC press brake 100 ton / 3100 mm'),
+              ('/', b'Robotic SMT/SMD Component Placement Machine'),
+              ('/ru/', b'class="lang-flag"')]
+    for key, ids in PHOTO_IDS.items():
+        for n in ids:
+            tests.append((f'/profile-{key}/', f'rf27-p-{key}-{n}-'.encode()))
+    for slug in PLACEHOLDERS:
         tests.append(('/'+slug+'/',b'class="prod-img"><span class="profile-placeholder"><img src="'+LOGO+b'"'))
     for lang in ('','lv/','nl/','sv/','de/','ru/'):
         tests.append(('/'+lang+'lumisign-control/',b'data-pane="remote"'))
@@ -137,7 +152,7 @@ def verify(folder):
         res=sp.check_output(['/usr/bin/cgi-fcgi','-bind','-connect','/run/php/rfws.sock'],
                             env=env,stdin=sp.DEVNULL,timeout=30)
         hdr,_,body=res.partition(b'\r\n\r\n')
-        require(match in body and not re.search(b'Status: [45]',hdr) and not re.search(b'lumigrid|cube[ -]led[ -]digi|rf27-p-|concept render',body,re.I),path)
+        require(match in body and not re.search(b'Status: [45]',hdr) and not re.search(b'lumigrid|cube[ -]led[ -]digi|rf27-p-(?!(?:5s|7s|7b|8p|anl)-[1-5])|concept render',body,re.I),path)
     print(len(tests),'PHP-FPM checks passed', flush=True)
 
 def switch(folder):
@@ -150,6 +165,7 @@ def switch(folder):
 def smoke():
     for path,match in [('/lumisign-control/',b'data-pane="effects"'),('/product-profiles/',b'profile-5s'),
                        (LOGO.decode(),b'\x89PNG'),('/assets/lumisign-control/R10.glb',b'glTF'),
+                       ('/'+PHOTO_FILES[0],b'RIFF'), ('/ru/',b'class="lang-flag"'),
                        ('/'+TYPE_FILES[2],b'wOF2'),('/'+TYPE_FILES[3],b'wOF2')]:
         response=sp.check_output(['curl','-fsS','--max-time','15','--resolve','reclamefabriek.eu:443:127.0.0.1','https://reclamefabriek.eu'+path])
         require(match in response,path)
@@ -170,8 +186,8 @@ def main():
             switch(RELEASES/(old/'lumisign.previous').read_text().strip())
             return
         if a.action=='install':
-            require(old.name=='20261228-rf27' or (old/'lumisign.commit').read_text().strip() ==
-                    '1445afb766fb6e912f40326ab8a4d4739e5ee04e', 'Base release has changed')
+            require((old/'lumisign.commit').read_text().strip() ==
+                    'cd0ab1363470a8f0995abc7a49c933dc2d2418e5', 'Base release has changed')
         folder=RELEASES/('lumisign-'+a.revision[:12]+'-'+os.urandom(3).hex())
         stage(old,folder,a.revision,a.action=='install')
         verify(folder)
