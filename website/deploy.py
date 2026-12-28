@@ -18,7 +18,7 @@ LIVE = BASE / 'current'
 RELEASES = BASE / 'releases'
 STATE = BASE / 'lumisign'
 SITE_REF = 'release/rf27-lumisign'
-SITE_SHA = 'afb704210b103ba546fea8ee1840785d8a2e51a8'
+SITE_SHA = '588e788bbee5d78fa963115d5f63979fa94a5457'
 TYPE_FILES = ('assets/css/fonts.css', 'assets/fonts/OFL-Sofia-Sans.txt',
               'assets/fonts/sofia-sans-cyrillic-wght-normal.woff2',
               'assets/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2')
@@ -80,7 +80,7 @@ def stage(old, folder, rev, install):
     if install:
         site = fetch('slafftrosheen/RFWS', SITE_REF, SITE_SHA,
                      ['site/'+f for f in FILES + TYPE_FILES + PHOTO_FILES]+['site/data/profiles','site/assets/css/site.css',
-                      'site/assets/css/site.min.css'])/'site'
+                      'site/assets/css/site.min.css','site/assets/css/admin-mobile.css'])/'site'
         updates.update({f:(site/f).read_bytes() for f in FILES})
         updates.update({str(f.relative_to(site)):f.read_bytes() for f in (site/'data/profiles').glob('*.json')})
     # Omit withdrawn catalogue images from the new public directory only.
@@ -108,7 +108,7 @@ def stage(old, folder, rev, install):
         os.chown(folder/f,0,grp.getgrnam('rfws').gr_gid)
         (folder/f).chmod(0o640)
     if install:
-        for rel in ('assets/css/site.css','assets/css/site.min.css') + TYPE_FILES:
+        for rel in ('assets/css/site.css','assets/css/site.min.css','assets/css/admin-mobile.css') + TYPE_FILES:
             if rel.endswith('.woff2'):
                 require((site/rel).read_bytes()[:4] == b'wOF2', 'Invalid font')
             write_static(folder, rel, site/rel)
@@ -165,6 +165,7 @@ def switch(folder):
 def smoke():
     for path,match in [('/lumisign-control/',b'data-pane="effects"'),('/product-profiles/',b'profile-5s'),
                        (LOGO.decode(),b'\x89PNG'),('/assets/lumisign-control/R10.glb',b'glTF'),
+                       ('/assets/css/admin-mobile.css',b'.ltabs'),
                        ('/'+PHOTO_FILES[0],b'RIFF'), ('/ru/',b'class="lang-flag"'),
                        ('/'+TYPE_FILES[2],b'wOF2'),('/'+TYPE_FILES[3],b'wOF2')]:
         response=sp.check_output(['curl','-fsS','--max-time','15','--resolve','reclamefabriek.eu:443:127.0.0.1','https://reclamefabriek.eu'+path])
@@ -187,7 +188,7 @@ def main():
             return
         if a.action=='install':
             require((old/'lumisign.commit').read_text().strip() ==
-                    'cd0ab1363470a8f0995abc7a49c933dc2d2418e5', 'Base release has changed')
+                    '1537ccac229cd7255da29377b63007a60871f965', 'Base release has changed')
         folder=RELEASES/('lumisign-'+a.revision[:12]+'-'+os.urandom(3).hex())
         stage(old,folder,a.revision,a.action=='install')
         verify(folder)
