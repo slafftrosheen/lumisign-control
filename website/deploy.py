@@ -18,7 +18,7 @@ LIVE = BASE / 'current'
 RELEASES = BASE / 'releases'
 STATE = BASE / 'lumisign'
 SITE_REF = 'release/rf27-lumisign'
-SITE_SHA = 'c32e7a3cd8a5ab351d5f2fd4ee7e10eb458d7769'
+SITE_SHA = '09c3d8b7d58e896620645eba5a8a00809665d82a'
 TYPE_FILES = ('assets/css/fonts.css', 'assets/fonts/OFL-Sofia-Sans.txt',
               'assets/fonts/sofia-sans-cyrillic-wght-normal.woff2',
               'assets/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2')
@@ -26,15 +26,19 @@ LOGO = b'/assets/brand/rf-logo-original-512.png'
 PLACEHOLDERS = ('profile-a10-20-30', 'retro-circus')
 # Only approved photographs. Unnumbered concept files stay excluded.
 PHOTO_IDS = {'5s': (1, 2, 4, 3, 5), '7s': (2, 1), '7b': (1, 2), '8p': (1, 2), 'anl': (1,),
-             '2-neon-ng': tuple(range(1, 22)), '9': tuple(range(1, 20))}
+             '2-neon-ng': tuple(range(1, 22)), '9': tuple(range(1, 20)),
+             'flex': tuple(range(1, 9))}
+PROFILE_SLUGS = {'flex': 'profile-flexible-led-neon'}
 NEON_SIZES = {8: 1440, 9: 1440, 13: 903, 14: 1440, 15: 1440}
 PROFILE_9_SIZES = {6: 1263, 9: 1165, 11: 1240, 13: 960}
+FLEX_SIZES = {2: 1280, 3: 960, 4: 960, 5: 1280, 6: 960}
 PHOTO_FILES = tuple(f'uploads/rf27-p-{key}-{n}-{size}.webp'
                     for key, ids in PHOTO_IDS.items() for n in ids
                     for size in (400, 800, {'5s': 1600, '7s': 1448, '7b': 1448,
                                             '8p': 1600 if n == 1 else 1590, 'anl': 1086,
                                             '2-neon-ng': NEON_SIZES.get(n, 1600),
-                                            '9': PROFILE_9_SIZES.get(n, 1280)}[key]))
+                                            '9': PROFILE_9_SIZES.get(n, 1280),
+                                            'flex': FLEX_SIZES.get(n, 1600)}[key]))
 DETAIL_FILES = ('uploads/rf27-neon-detail-400.webp', 'uploads/rf27-neon-detail-614.webp')
 PRODUCT = 'slafftrosheen/lumisign-control'
 FILES = ('index.php', 'app/core.php', 'admin/schema.php', 'admin/lib.php',
@@ -145,13 +149,17 @@ def verify(folder):
               ('/', b'Robotic SMT/SMD Component Placement Machine'),
               ('/ru/', b'class="lang-flag"')]
     for key, ids in PHOTO_IDS.items():
+        slug = PROFILE_SLUGS.get(key, 'profile-' + key)
         for n in ids:
-            tests.append((f'/profile-{key}/', f'rf27-p-{key}-{n}-'.encode()))
+            tests.append((f'/{slug}/', f'rf27-p-{key}-{n}-'.encode()))
     for slug in PLACEHOLDERS:
         tests.append(('/'+slug+'/',b'class="prod-img"><span class="profile-placeholder"><img src="'+LOGO+b'"'))
     for lang in ('','lv/','nl/','sv/','de/','ru/'):
         for page in ('', 'product-profiles/', 'profile-9/', 'search.json'):
             tests.append(('/'+lang+page, b'rf27-p-9-1-'))
+        for page in ('', 'product-profiles/', 'profile-flexible-led-neon/', 'search.json'):
+            tests.append(('/'+lang+page, b'rf27-p-flex-1-'))
+        tests.append(('/'+lang+'contact/', b'value="profile-flexible-led-neon"'))
         tests.append(('/'+lang+'lumisign-control/',b'data-pane="remote"'))
         tests.append(('/'+lang+'led-glass-neon/', b'rf27-neon-detail-614.webp'))
         for page in ('product-profiles/', 'led-glass-neon/', 'profile-2-neon-ng/'):
@@ -187,6 +195,8 @@ def smoke():
                        ('/uploads/rf27-p-2-neon-ng-1-800.webp', b'RIFF'),
                        ('/profile-9/', b'rf27-p-9-19-1280.webp'),
                        ('/profile-9/', b'Ideal for one-off production and small production runs.'),
+                       ('/profile-flexible-led-neon/', b'Profile Flexible LED Neon'),
+                       ('/uploads/rf27-p-flex-1-800.webp', b'RIFF'),
                        ('/uploads/rf27-p-9-1-800.webp', b'RIFF'),
                        ('/'+PHOTO_FILES[0],b'RIFF'), ('/ru/',b'class="lang-flag"'),
                        ('/'+TYPE_FILES[2],b'wOF2'),('/'+TYPE_FILES[3],b'wOF2')]:
