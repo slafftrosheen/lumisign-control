@@ -18,7 +18,7 @@ LIVE = BASE / 'current'
 RELEASES = BASE / 'releases'
 STATE = BASE / 'lumisign'
 SITE_REF = 'release/rf27-lumisign'
-SITE_SHA = 'b8069ff4f7adec330f6774190b398391e6fb6521'
+SITE_SHA = 'c32e7a3cd8a5ab351d5f2fd4ee7e10eb458d7769'
 TYPE_FILES = ('assets/css/fonts.css', 'assets/fonts/OFL-Sofia-Sans.txt',
               'assets/fonts/sofia-sans-cyrillic-wght-normal.woff2',
               'assets/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2')
@@ -157,6 +157,7 @@ def verify(folder):
         for page in ('product-profiles/', 'led-glass-neon/', 'profile-2-neon-ng/'):
             tests.append(('/'+lang+page, b'Profile LED Glass Neon'))
     tests.append(('/led-glass-neon/', b'Cube Laboratory'))
+    tests.append(('/profile-9/', b'without the need for expensive moulds'))
     tests.append(('/', b'aria-current="page">Home</a>'))
     allowed = {Path(f).name.encode() for f in PHOTO_FILES}
     for path,match in tests:
@@ -185,6 +186,7 @@ def smoke():
                        ('/led-glass-neon/', b'Cube Laboratory'), ('/'+DETAIL_FILES[-1], b'RIFF'),
                        ('/uploads/rf27-p-2-neon-ng-1-800.webp', b'RIFF'),
                        ('/profile-9/', b'rf27-p-9-19-1280.webp'),
+                       ('/profile-9/', b'Ideal for one-off production and small production runs.'),
                        ('/uploads/rf27-p-9-1-800.webp', b'RIFF'),
                        ('/'+PHOTO_FILES[0],b'RIFF'), ('/ru/',b'class="lang-flag"'),
                        ('/'+TYPE_FILES[2],b'wOF2'),('/'+TYPE_FILES[3],b'wOF2')]:
@@ -208,7 +210,7 @@ def main():
             return
         if a.action=='install':
             require((old/'lumisign.commit').read_text().strip() ==
-                    '9c8ea2299c86deb7ce1cb0245f5d0638deec2097', 'Base release has changed')
+                    'd3bbab58902a5b60bbdb9f0d9557ecc4a1b02f4f', 'Base release has changed')
         folder=RELEASES/('lumisign-'+a.revision[:12]+'-'+os.urandom(3).hex())
         stage(old,folder,a.revision,a.action=='install')
         verify(folder)
