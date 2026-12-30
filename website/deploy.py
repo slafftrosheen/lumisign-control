@@ -18,7 +18,7 @@ LIVE = BASE / 'current'
 RELEASES = BASE / 'releases'
 STATE = BASE / 'lumisign'
 SITE_REF = 'release/rf27-lumisign'
-SITE_SHA = '4955655924f8d9ee491e54b4260a6c5531ff0e8b'
+SITE_SHA = 'c788e6aaf871bad499baf5893de481a35072232a'
 TYPE_FILES = ('assets/css/fonts.css', 'assets/fonts/OFL-Sofia-Sans.txt',
               'assets/fonts/sofia-sans-cyrillic-wght-normal.woff2',
               'assets/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2')
@@ -165,7 +165,7 @@ def verify(folder):
         tests.append(('/'+lang+'retro-circus/', b'data-yt="m3vnFaYIJ6Y"'))
         for page in ('', 'product-profiles/', 'profile-a10-20-30/', 'search.json'):
             tests.append(('/'+lang+page, b'rf27-p-a10-20-30-1-'))
-        tests.append(('/'+lang+'profile-a10-20-30/', b'RGB, RGBW'))
+        tests.append(('/'+lang+'profile-a10-20-30/', '3000–9000 K, RGB, RGBW'.encode()))
         tests.append(('/'+lang+'lumisign-control/',b'data-pane="remote"'))
         tests.append(('/'+lang+'led-glass-neon/', b'rf27-neon-detail-614.webp'))
         for page in ('product-profiles/', 'led-glass-neon/', 'profile-2-neon-ng/'):
@@ -209,6 +209,7 @@ def smoke():
                        ('/retro-circus/', b'data-yt="m3vnFaYIJ6Y"'),
                        ('/uploads/rf27-p-circus-1-800.webp', b'RIFF'),
                        ('/profile-a10-20-30/', b'<dt>Warranty</dt><dd>Body 10 years'),
+                       ('/profile-a10-20-30/', '3000–9000 K, RGB, RGBW'.encode()),
                        ('/uploads/rf27-p-a10-20-30-1-800.webp', b'RIFF'),
                        ('/uploads/rf27-p-9-1-800.webp', b'RIFF'),
                        ('/'+PHOTO_FILES[0],b'RIFF'), ('/ru/',b'class="lang-flag"'),
@@ -233,7 +234,7 @@ def main():
             return
         if a.action=='install':
             require((old/'lumisign.commit').read_text().strip() ==
-                    '2dec459b7b012fcf45315aae5f6d2d01c7526ef6', 'Base release has changed')
+                    'b6859641f979540c17539945db6a2f9885a7c5a1', 'Base release has changed')
         folder=RELEASES/('lumisign-'+a.revision[:12]+'-'+os.urandom(3).hex())
         stage(old,folder,a.revision,a.action=='install')
         verify(folder)
