@@ -18,16 +18,16 @@ LIVE = BASE / 'current'
 RELEASES = BASE / 'releases'
 STATE = BASE / 'lumisign'
 SITE_REF = 'release/rf27-lumisign'
-SITE_SHA = '81dbe1c1f5f542f5471fd84c5f9f5b1b95a25d68'
+SITE_SHA = '4955655924f8d9ee491e54b4260a6c5531ff0e8b'
 TYPE_FILES = ('assets/css/fonts.css', 'assets/fonts/OFL-Sofia-Sans.txt',
               'assets/fonts/sofia-sans-cyrillic-wght-normal.woff2',
               'assets/fonts/sofia-sans-condensed-cyrillic-wght-normal.woff2')
 LOGO = b'/assets/brand/rf-logo-original-512.png'
-PLACEHOLDERS = ('profile-a10-20-30',)
 # Only approved photographs. Unnumbered concept files stay excluded.
 PHOTO_IDS = {'5s': (1, 2, 4, 3, 5), '7s': (2, 1), '7b': (1, 2), '8p': (1, 2), 'anl': (1,),
              '2-neon-ng': tuple(range(1, 22)), '9': tuple(range(1, 20)),
-             'flex': tuple(range(1, 9)), 'circus': tuple(range(1, 10))}
+             'flex': tuple(range(1, 9)), 'circus': tuple(range(1, 10)),
+             'a10-20-30': (1, 2, 3)}
 PROFILE_SLUGS = {'flex': 'profile-flexible-led-neon', 'circus': 'retro-circus'}
 NEON_SIZES = {8: 1440, 9: 1440, 13: 903, 14: 1440, 15: 1440}
 PROFILE_9_SIZES = {6: 1263, 9: 1165, 11: 1240, 13: 960}
@@ -39,7 +39,8 @@ PHOTO_FILES = tuple(f'uploads/rf27-p-{key}-{n}-{size}.webp'
                                             '2-neon-ng': NEON_SIZES.get(n, 1600),
                                             '9': PROFILE_9_SIZES.get(n, 1280),
                                             'flex': FLEX_SIZES.get(n, 1600),
-                                            'circus': 1500 if n == 6 else 1600}[key]))
+                                            'circus': 1500 if n == 6 else 1600,
+                                            'a10-20-30': 1600}[key]))
 DETAIL_FILES = ('uploads/rf27-neon-detail-400.webp', 'uploads/rf27-neon-detail-614.webp')
 PRODUCT = 'slafftrosheen/lumisign-control'
 FILES = ('index.php', 'app/core.php', 'admin/schema.php', 'admin/lib.php',
@@ -153,8 +154,6 @@ def verify(folder):
         slug = PROFILE_SLUGS.get(key, 'profile-' + key)
         for n in ids:
             tests.append((f'/{slug}/', f'rf27-p-{key}-{n}-'.encode()))
-    for slug in PLACEHOLDERS:
-        tests.append(('/'+slug+'/',b'class="prod-img"><span class="profile-placeholder"><img src="'+LOGO+b'"'))
     for lang in ('','lv/','nl/','sv/','de/','ru/'):
         for page in ('', 'product-profiles/', 'profile-9/', 'search.json'):
             tests.append(('/'+lang+page, b'rf27-p-9-1-'))
@@ -164,12 +163,18 @@ def verify(folder):
         for page in ('', 'product-profiles/', 'retro-circus/', 'search.json'):
             tests.append(('/'+lang+page, b'rf27-p-circus-1-'))
         tests.append(('/'+lang+'retro-circus/', b'data-yt="m3vnFaYIJ6Y"'))
+        for page in ('', 'product-profiles/', 'profile-a10-20-30/', 'search.json'):
+            tests.append(('/'+lang+page, b'rf27-p-a10-20-30-1-'))
+        tests.append(('/'+lang+'profile-a10-20-30/', b'RGB, RGBW'))
         tests.append(('/'+lang+'lumisign-control/',b'data-pane="remote"'))
         tests.append(('/'+lang+'led-glass-neon/', b'rf27-neon-detail-614.webp'))
         for page in ('product-profiles/', 'led-glass-neon/', 'profile-2-neon-ng/'):
             tests.append(('/'+lang+page, b'Profile LED Glass Neon'))
     tests.append(('/led-glass-neon/', b'Cube Laboratory'))
     tests.append(('/profile-9/', b'without the need for expensive moulds'))
+    tests.append(('/profile-a10-20-30/', b'Solid Acrylic Illuminated Letters'))
+    tests.append(('/profile-a10-20-30/', b'<dt>LED components</dt><dd>LED modules or LED strip'))
+    tests.append(('/profile-a10-20-30/', b'<dt>Warranty</dt><dd>Body 10 years, LEDs 2 years, power supply 3 or 5 years.'))
     tests.append(('/', b'aria-current="page">Home</a>'))
     allowed = {Path(f).name.encode() for f in PHOTO_FILES}
     for path,match in tests:
@@ -203,6 +208,8 @@ def smoke():
                        ('/uploads/rf27-p-flex-1-800.webp', b'RIFF'),
                        ('/retro-circus/', b'data-yt="m3vnFaYIJ6Y"'),
                        ('/uploads/rf27-p-circus-1-800.webp', b'RIFF'),
+                       ('/profile-a10-20-30/', b'<dt>Warranty</dt><dd>Body 10 years'),
+                       ('/uploads/rf27-p-a10-20-30-1-800.webp', b'RIFF'),
                        ('/uploads/rf27-p-9-1-800.webp', b'RIFF'),
                        ('/'+PHOTO_FILES[0],b'RIFF'), ('/ru/',b'class="lang-flag"'),
                        ('/'+TYPE_FILES[2],b'wOF2'),('/'+TYPE_FILES[3],b'wOF2')]:
@@ -226,7 +233,7 @@ def main():
             return
         if a.action=='install':
             require((old/'lumisign.commit').read_text().strip() ==
-                    '8d1d52da3e593f6c1ac5ff80bee3035afba3b31e', 'Base release has changed')
+                    '2dec459b7b012fcf45315aae5f6d2d01c7526ef6', 'Base release has changed')
         folder=RELEASES/('lumisign-'+a.revision[:12]+'-'+os.urandom(3).hex())
         stage(old,folder,a.revision,a.action=='install')
         verify(folder)
